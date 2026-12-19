@@ -376,5 +376,114 @@ test("PlayerState tracks item-based quests (Mallet of Zul'Farrak & Cozy Sleeping
     end
 end)
 
+-- 10. Regression: No pointless same-zone hub-center travel when heading straight to outdoor objectives,
+--     and same-zone hub travel uses hub name (e.g. Gadgetzan) instead of zone name (Tanaris)
+test("Same-zone hub travel skips unnecessary hub detour and labels by hub name", function()
+    local state = makeState(ns, {
+        level = 45,
+        faction = "A",
+        mapId = 1446, -- Tanaris (Waterspring Field)
+        x = 63.0,
+        y = 36.6,
+        completedQuests = {
+            [1690] = true, [1691] = true, [2768] = true, [2865] = true, [3042] = true,
+            [3520] = true, [3527] = true, [1707] = true, [2872] = true, [2945] = true,
+        },
+        activeQuests = {
+            [8365] = { isComplete = false, objectives = {} }, -- Pirate Hats Ahoy!
+            [8366] = { isComplete = false, objectives = {} }, -- Southsea Shakedown
+            [2875] = { isComplete = false, objectives = {} }, -- WANTED: Andre Firebeard
+        },
+    })
+    local route = ns.RoutePlanner:PlanSync(state, {}, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = false,
+    })
+    assert(route and route.steps and #route.steps > 0, "Expected non-empty Tanaris route")
+    assert(route.steps[1].type ~= "travel", "Should not emit a same-zone hub travel step when no pickups are needed, got: " .. tostring(route.steps[1].title))
+
+    -- When a pickup IS needed in Gadgetzan from far away in Tanaris, travel step should say Gadgetzan, not Tanaris
+    local pickupState = makeState(ns, {
+        level = 45,
+        faction = "A",
+        mapId = 1446,
+        x = 70.0,
+        y = 50.0,
+        completedQuests = {},
+        activeQuests = {},
+    })
+    local pickupRoute = ns.RoutePlanner:PlanSync(pickupState, {}, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = false,
+    })
+    assert(pickupRoute and pickupRoute.steps and #pickupRoute.steps > 0, "Expected non-empty pickup route")
+    if pickupRoute.steps[1].type == "travel" then
+        assert(pickupRoute.steps[1].title:find("Gadgetzan", 1, true), "Expected same-zone travel title to name hub 'Gadgetzan', got: " .. tostring(pickupRoute.steps[1].title))
+    end
+end)
+
+-- 11. Straight to dungeon mode skips unrelated open-world quests until pinned dungeon is ready
+test("Straight to dungeon mode routes only pinned dungeon prep quests before dungeon_ready", function()
+    local state = makeState(ns, {
+        level = 45,
+        faction = "A",
+        mapId = 1446, -- Tanaris
+        x = 63.0,
+        y = 36.6,
+        completedQuests = { [29990] = true }, -- Mallet of Zul'Farrak owned
+        activeQuests = {
+            [2768] = { isComplete = false, objectives = {} }, -- Divino-matic Rod
+            [2770] = { isComplete = false, objectives = {} }, -- Gahz'rilla
+            [2846] = { isComplete = false, objectives = {} }, -- Tiara of the Deep
+            [2865] = { isComplete = false, objectives = {} }, -- Scarab Shells
+            [3042] = { isComplete = false, objectives = {} }, -- Troll Temper
+            [3520] = { isComplete = false, objectives = {} }, -- Screecher Spirits (ZF prereq)
+            -- Unrelated open-world Tanaris quests that should be skipped in Straight-to-Dungeon mode:
+            [8365] = { isComplete = false, objectives = {} }, -- Pirate Hats Ahoy!
+            [8366] = { isComplete = false, objectives = {} }, -- Southsea Shakedown
+            [2875] = { isComplete = false, objectives = {} }, -- WANTED: Andre Firebeard
+        },
+    })
+    local route = ns.RoutePlanner:PlanSync(state, { ZF = true }, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+        straightToDungeon = true,
+    })
+    assert(route and route.steps and #route.steps > 0, "Expected non-empty straightToDungeon route")
+
+    local dungeonReadyIdx = nil
+    local seenBeforeReady = {}
+    for i, step in ipairs(route.steps) do
+        if step.type == "dungeon_ready" and step.goalKey == "ZF" then
+            dungeonReadyIdx = i
+            break
+        end
+        if step.questId then
+            seenBeforeReady[step.questId] = true
+        end
+        if step.substeps then
+            for _, sub in ipairs(step.substeps) do
+                if sub.questId then
+                    seenBeforeReady[sub.questId] = true
+                end
+            end
+        end
+    end
+    assert(dungeonReadyIdx, "Expected ZF dungeon_ready step in straightToDungeon mode")
+    assert(seenBeforeReady[3520], "Expected Screecher Spirits (3520) before dungeon_ready")
+    assert(seenBeforeReady[3527], "Expected The Prophecy of Mosh'aru (3527) before dungeon_ready")
+    assert(seenBeforeReady[96770], "Expected The Witch Doctor's Head (96770) before dungeon_ready")
+    assert(seenBeforeReady[2991], "Expected Nekrum's Medallion (2991) before dungeon_ready")
+    for _, unrelatedQid in ipairs({ 8365, 8366, 2875 }) do
+        assert(not seenBeforeReady[unrelatedQid], "Unrelated open-world quest " .. unrelatedQid .. " should not be routed before dungeon_ready in straightToDungeon mode")
+    end
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

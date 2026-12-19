@@ -136,6 +136,7 @@ Init.CHAR_DB_DEFAULTS = {
         avoidZones = {},
         restedGrindThreshold = 0.5,
         includeDungeons = true,
+        straightToDungeon = false,
     },
     activeStepIndex = 1,
 }
