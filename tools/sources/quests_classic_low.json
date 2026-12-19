@@ -496,7 +496,8 @@
     "turnin": { "npcId": 215881, "npcName": "Burned-Out Remains (Southern Barrens)", "mapId": 1413, "x": 46.4, "y": 74.0 },
     "objectives": [
       { "type": "interact", "text": "Investigate the Burned-Out Remains south of Camp Taurajo in The Barrens", "mapId": 1413, "x": 46.4, "y": 74.0, "mobLevel": 18, "count": 1 }
-    ]
+    ],
+    "completionItemId": 211527
   },
   {
     "id": 79008,
@@ -517,7 +518,8 @@
     "turnin": { "npcId": 215880, "npcName": "Burned-Out Remains (Alexston Farmstead)", "mapId": 1436, "x": 37.4, "y": 50.8 },
     "objectives": [
       { "type": "interact", "text": "Investigate the Burned-Out Remains at Alexston Farmstead in Westfall", "mapId": 1436, "x": 37.4, "y": 50.8, "mobLevel": 16, "count": 1 }
-    ]
+    ],
+    "completionItemId": 211527
   },
   {
     "id": 79192,
@@ -538,7 +540,8 @@
     "turnin": { "npcId": 215883, "npcName": "Heap of Rubble (Stonetalon)", "mapId": 1442, "x": 40.7, "y": 52.5 },
     "objectives": [
       { "type": "interact", "text": "Follow the trail to the Heap of Rubble north of Sun Rock Retreat", "mapId": 1442, "x": 40.7, "y": 52.5, "mobLevel": 20, "count": 1 }
-    ]
+    ],
+    "completionItemId": 211527
   },
   {
     "id": 79974,
@@ -559,7 +562,8 @@
     "turnin": { "npcId": 215884, "npcName": "Carved Figurine (Stonewrought Dam)", "mapId": 1432, "x": 49.4, "y": 12.8 },
     "objectives": [
       { "type": "interact", "text": "Inspect the Carved Figurine atop Stonewrought Dam in Loch Modan", "mapId": 1432, "x": 49.4, "y": 12.8, "mobLevel": 18, "count": 1 }
-    ]
+    ],
+    "completionItemId": 211527
   },
   {
     "id": 79975,
@@ -580,7 +584,8 @@
     "turnin": { "npcId": 215885, "npcName": "Messenger Bag (Thoradin's Wall)", "mapId": 1424, "x": 87.3, "y": 49.6 },
     "objectives": [
       { "type": "interact", "text": "Retrieve the Cozy Sleeping Bag from the Messenger Bag at Thoradin's Wall (awards +3% XP portable rested item)", "mapId": 1424, "x": 87.3, "y": 49.6, "mobLevel": 24, "count": 1 }
-    ]
+    ],
+    "completionItemId": 211527
   },
   {
     "id": 224,

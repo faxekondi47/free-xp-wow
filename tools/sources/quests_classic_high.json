@@ -601,7 +601,9 @@
       { "type": "collect", "text": "Loot Sacred Mallet from Qiaga the Keeper atop Altar of Zul in Hinterlands", "mapId": 1425, "x": 49.2, "y": 68.4, "mobLevel": 48, "count": 1 },
       { "type": "interact", "text": "Imbue the Sacred Mallet at the summit altar of Jintha'Alor to craft Mallet of Zul'Farrak", "mapId": 1425, "x": 59.0, "y": 79.6, "mobLevel": 49, "count": 1 }
     ],
-    "itemUse": 9241
+    "itemUse": 9241,
+    "activeItemId": 9241,
+    "completionItemId": 9240
   },
   {
     "id": 1690,

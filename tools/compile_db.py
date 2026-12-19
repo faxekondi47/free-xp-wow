@@ -464,6 +464,8 @@ def compile_database(questiedb_json: Path | None = None, questiedb_lua: Path | N
             "turnin": q["turnin"],
             "objectives": q.get("objectives", []),
             "itemUse": q.get("itemUse"),
+            "activeItemId": q.get("activeItemId"),
+            "completionItemId": q.get("completionItemId"),
         }
         quests_lines.append(f"  [{qid}] = {lua_val(ordered_q, 1)},")
     quests_lines.append("}")
