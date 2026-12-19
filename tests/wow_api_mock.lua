@@ -450,6 +450,15 @@ function MockWoW.InstallGlobals()
         local n = MockWoW.state.discoveredTaxiNodes[i]
         return n and n.x or 0, n and n.y or 0
     end
+    _G.GetTaxiMapID = function() return MockWoW.state.taxiMapId end
+    _G.C_TaxiMap = {
+        GetAllTaxiNodes = function(mapId)
+            if MockWoW.state.taxiMapNodes and MockWoW.state.taxiMapNodes[mapId] then
+                return MockWoW.state.taxiMapNodes[mapId]
+            end
+            return {}
+        end,
+    }
 
     -- Modern 12.x C_QuestLog
     _G.C_QuestLog = {
@@ -517,6 +526,12 @@ function MockWoW.InstallGlobals()
         end,
         GetMapInfo = function(mapId)
             return { mapID = mapId, name = "Zone " .. tostring(mapId), parentMapID = 947 }
+        end,
+        GetWorldPosFromMapPos = function(mapId, mapPos)
+            if MockWoW.state.worldPosResolver then
+                return MockWoW.state.worldPosResolver(mapId, mapPos)
+            end
+            return nil, nil
         end,
     }
 

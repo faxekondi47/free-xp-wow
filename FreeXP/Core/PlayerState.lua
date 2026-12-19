@@ -168,6 +168,8 @@ function PlayerState:GetHearthstoneCooldown()
         startTime, duration = SafeCall(_G.C_Container.GetItemCooldown, HEARTHSTONE_ITEM_ID)
     elseif _G.C_Item and type(_G.C_Item.GetItemCooldown) == "function" then
         startTime, duration = SafeCall(_G.C_Item.GetItemCooldown, HEARTHSTONE_ITEM_ID)
+    elseif type(_G.GetItemCooldown) == "function" then
+        startTime, duration = SafeCall(_G.GetItemCooldown, HEARTHSTONE_ITEM_ID)
     end
 
     if not IsSafeValue(startTime) or not IsSafeValue(duration) then

@@ -507,7 +507,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
         hearthBindZone = state.hearthBindZone,
         hearthCD = state.hearthCD or 0,
         buffs = state.buffs or {},
-        discoveredFPs = state.discoveredFPs or {},
+        discoveredFPs = CopySet(state.discoveredFPs),
         assumeAllFPs = state.assumeAllFPs,
         avoidMapIds = avoidMapIds,
     }
@@ -882,20 +882,70 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 or (needsHubVisit and Dist2D(curX, curY, hub.x, hub.y) > 15)
             )
             if shouldTravelToHub then
+                local travelNodes = (ns.Data and ns.Data.Travel and ns.Data.Travel.nodes) or {}
+                local function PushGetFPStep(fpNode, isOnTheWay)
+                    if not fpNode or not fpNode.id or simState.discoveredFPs[fpNode.id] then
+                        return
+                    end
+                    simState.discoveredFPs[fpNode.id] = true
+                    PushStep({
+                        type = "travel",
+                        title = "Get Flight Path: " .. (fpNode.name or fpNode.id),
+                        subtitle = isOnTheWay and ("On the way to " .. (hub.name or hub.zone or "destination")) or (hub.zone or ""),
+                        mapId = fpNode.mapId,
+                        x = fpNode.x or 50,
+                        y = fpNode.y or 50,
+                        estXP = 0,
+                        estTimeSec = 20,
+                        goalKey = chosen.topGoalKey,
+                        travelMode = "get_fp",
+                        fpNodeId = fpNode.id,
+                        reason = isOnTheWay
+                            and string_format("Pick up %s flight path while passing through so future routes can fly here.", fpNode.name or fpNode.id)
+                            or string_format("Pick up %s flight path on arrival so future routes can fly here.", fpNode.name or fpNode.id),
+                        substeps = {
+                            { text = "Talk to Flight Master at " .. (fpNode.name or fpNode.id), done = false },
+                        },
+                    })
+                end
+
                 local path = ns.TravelGraph and ns.TravelGraph:FindPath(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
                 if path and path.legs and #path.legs > 0 then
                     local emittedAny = false
                     for _, leg in ipairs(path.legs) do
+                        local onTheWayFPs = {}
+                        local destZoneFPs = {}
+                        if (leg.mode == "walk" or leg.mode == "ride") and not simState.assumeAllFPs and ns.TravelGraph and ns.TravelGraph.FindUndiscoveredFPsOnLeg then
+                            local preferredFp = (leg.mapId == hub.zoneMapId) and hub.fpNodeId or nil
+                            local foundFPs = ns.TravelGraph:FindUndiscoveredFPsOnLeg(leg, simState.discoveredFPs, simState.faction, avoidMapIds, preferredFp)
+                            for _, fp in ipairs(foundFPs) do
+                                if fp.mapId ~= leg.mapId then
+                                    table_insert(onTheWayFPs, fp)
+                                else
+                                    table_insert(destZoneFPs, fp)
+                                end
+                            end
+                        end
+
+                        for _, fp in ipairs(onTheWayFPs) do
+                            PushGetFPStep(fp, true)
+                            emittedAny = true
+                        end
+
                         if leg.timeSec >= 15 or leg.mode == "fp" or leg.mode == "boat" or leg.mode == "zeppelin" or leg.mode == "skyboat" or leg.mode == "hearthstone" or leg.mode == "portal" then
                             local modeLabel = MakeTravelModeLabel(leg.mode)
                             local destName = leg.toName or hub.name or "Hub"
-                            if leg.mode == "walk" and curMapId == hub.zoneMapId and leg.mapId == hub.zoneMapId and hub.name and hub.name ~= "" then
+                            if (leg.mode == "walk" or leg.mode == "ride") and leg.mapId == hub.zoneMapId and hub.name and hub.name ~= "" then
                                 destName = hub.name
+                            end
+                            local subtitle = hub.zone or ""
+                            if leg.mode == "fp" and leg.fromName and leg.fromName ~= "" then
+                                subtitle = "From " .. leg.fromName
                             end
                             PushStep({
                                 type = "travel",
                                 title = modeLabel .. " to " .. destName,
-                                subtitle = hub.zone or "",
+                                subtitle = subtitle,
                                 mapId = leg.mapId or hub.zoneMapId,
                                 x = leg.x or hub.x or 50,
                                 y = leg.y or hub.y or 50,
@@ -911,6 +961,14 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                     { text = modeLabel .. " -> " .. destName, done = false },
                                 },
                             })
+                            if leg.mode == "hearthstone" then
+                                simState.hearthCD = 3600
+                            end
+                            emittedAny = true
+                        end
+
+                        for _, fp in ipairs(destZoneFPs) do
+                            PushGetFPStep(fp, false)
                             emittedAny = true
                         end
                     end
@@ -930,6 +988,22 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         })
                     end
                 end
+
+                -- Ensure destination hub's own same-zone FP is picked up if not yet discovered
+                if not simState.assumeAllFPs and hub.fpNodeId and not simState.discoveredFPs[hub.fpNodeId] then
+                    local hubFp = travelNodes[hub.fpNodeId]
+                    if hubFp and hubFp.type == "fp" and hubFp.mapId == hub.zoneMapId
+                        and IsFactionAllowed(hubFp.faction, simState.faction) then
+                        PushGetFPStep({
+                            id = hub.fpNodeId,
+                            name = hubFp.name or hub.fpNodeId,
+                            mapId = hubFp.mapId,
+                            x = hubFp.x,
+                            y = hubFp.y,
+                        }, false)
+                    end
+                end
+
                 curMapId = hub.zoneMapId
                 curX = hub.x or 50
                 curY = hub.y or 50

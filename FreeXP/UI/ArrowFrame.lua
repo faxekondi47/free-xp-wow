@@ -9,6 +9,7 @@ ns.UI.ArrowFrame = ArrowFrame
 local TWO_PI = math.pi * 2
 local UPDATE_INTERVAL = 0.05
 local DEFAULT_MAP_YARDS = 3200
+local atan2 = math.atan2 or math.atan
 
 local function NormalizeAngle(angle)
     angle = angle % TWO_PI
@@ -48,6 +49,47 @@ local function EstimateMapSizeYards(mapId)
         end
     end
     return DEFAULT_MAP_YARDS, DEFAULT_MAP_YARDS * 0.667
+end
+
+local function MakeVector2D(x, y)
+    if type(CreateVector2D) == "function" then
+        return CreateVector2D(x, y)
+    end
+    return {
+        x = x,
+        y = y,
+        GetXY = function(self) return self.x, self.y end,
+    }
+end
+
+local function GetWorldPosition(mapId, nx, ny)
+    if not mapId or not nx or not ny then
+        return nil, nil, nil
+    end
+    if not (C_Map and type(C_Map.GetWorldPosFromMapPos) == "function") then
+        return nil, nil, nil
+    end
+    local ok, contId, worldPos = pcall(C_Map.GetWorldPosFromMapPos, mapId, MakeVector2D(nx, ny))
+    if not ok or not contId or not worldPos then
+        return nil, nil, nil
+    end
+    local wx, wy
+    if type(worldPos.GetXY) == "function" then
+        wx, wy = worldPos:GetXY()
+    elseif type(worldPos) == "table" then
+        wx, wy = worldPos.x, worldPos.y
+    end
+    if type(wx) == "number" and type(wy) == "number" then
+        return contId, wx, wy
+    end
+    return nil, nil, nil
+end
+
+local function FormatDistanceYards(distYards)
+    if distYards >= 1000 then
+        return string.format("%.1fk yds", distYards / 1000)
+    end
+    return string.format("%d yds", math.floor(distYards + 0.5))
 end
 
 function ArrowFrame:Init()
@@ -284,20 +326,6 @@ function ArrowFrame:UpdateArrow()
     local playerMapId = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
     local targetZoneName = GetMapDisplayName(target.mapId, target.zoneName)
 
-    -- Different zone warning
-    if playerMapId and target.mapId and playerMapId ~= target.mapId then
-        if self.frame.arrowTex then
-            if self.frame.arrowTex.SetRotation then
-                self.frame.arrowTex:SetRotation(0)
-            end
-            self.frame.arrowTex:SetVertexColor(Theme.Colors.warning[1], Theme.Colors.warning[2], Theme.Colors.warning[3], 1)
-        end
-        self.frame.distText:SetTextColor(Theme.Colors.warning[1], Theme.Colors.warning[2], Theme.Colors.warning[3], 1)
-        self.frame.distText:SetText("Wrong Zone")
-        self.frame.zoneText:SetText("Go to: " .. targetZoneName)
-        return
-    end
-
     local pos = playerMapId and C_Map and C_Map.GetPlayerMapPosition and C_Map.GetPlayerMapPosition(playerMapId, "player")
     local px, py
     if pos and pos.GetXY then
@@ -309,20 +337,63 @@ function ArrowFrame:UpdateArrow()
     local tx = NormalizeCoord(target.x)
     local ty = NormalizeCoord(target.y)
 
-    if not px or not py or not tx or not ty then
-        self.frame.distText:SetTextColor(Theme.Colors.textMuted[1], Theme.Colors.textMuted[2], Theme.Colors.textMuted[3], 1)
-        self.frame.distText:SetText(string.format("%.1f, %.1f", target.x or 0, target.y or 0))
-        self.frame.zoneText:SetText(targetZoneName)
-        return
+    local dxYards, dyYards
+    local differentZone = (playerMapId and target.mapId and playerMapId ~= target.mapId)
+
+    -- Prefer exact world-space coordinates (works seamlessly across zone borders on the same continent!)
+    if playerMapId and target.mapId and px and py and tx and ty then
+        local pContId, pWorldX, pWorldY = GetWorldPosition(playerMapId, px, py)
+        local tContId, tWorldX, tWorldY = GetWorldPosition(target.mapId, tx, ty)
+        if pContId and tContId then
+            if pContId ~= tContId then
+                if self.frame.arrowTex then
+                    if self.frame.arrowTex.SetRotation then
+                        self.frame.arrowTex:SetRotation(0)
+                    end
+                    self.frame.arrowTex:SetVertexColor(Theme.Colors.warning[1], Theme.Colors.warning[2], Theme.Colors.warning[3], 1)
+                end
+                self.frame.distText:SetTextColor(Theme.Colors.warning[1], Theme.Colors.warning[2], Theme.Colors.warning[3], 1)
+                self.frame.distText:SetText("Other Continent")
+                self.frame.zoneText:SetText("Go to: " .. targetZoneName)
+                return
+            end
+            -- WoW world coords: +X is North, +Y is West (so +East is -Y)
+            dxYards = pWorldY - tWorldY
+            dyYards = tWorldX - pWorldX
+        end
     end
 
-    local mapW, mapH = EstimateMapSizeYards(target.mapId)
-    local dxYards = (tx - px) * mapW
-    local dyYards = (py - ty) * mapH -- +North
+    -- Fallback when world position is unavailable
+    if not dxYards or not dyYards then
+        if differentZone then
+            if self.frame.arrowTex then
+                if self.frame.arrowTex.SetRotation then
+                    self.frame.arrowTex:SetRotation(0)
+                end
+                self.frame.arrowTex:SetVertexColor(Theme.Colors.warning[1], Theme.Colors.warning[2], Theme.Colors.warning[3], 1)
+            end
+            self.frame.distText:SetTextColor(Theme.Colors.warning[1], Theme.Colors.warning[2], Theme.Colors.warning[3], 1)
+            self.frame.distText:SetText("Wrong Zone")
+            self.frame.zoneText:SetText("Go to: " .. targetZoneName)
+            return
+        end
+
+        if not px or not py or not tx or not ty then
+            self.frame.distText:SetTextColor(Theme.Colors.textMuted[1], Theme.Colors.textMuted[2], Theme.Colors.textMuted[3], 1)
+            self.frame.distText:SetText(string.format("%.1f, %.1f", target.x or 0, target.y or 0))
+            self.frame.zoneText:SetText(targetZoneName)
+            return
+        end
+
+        local mapW, mapH = EstimateMapSizeYards(target.mapId)
+        dxYards = (tx - px) * mapW
+        dyYards = (py - ty) * mapH -- +North
+    end
+
     local distYards = math.sqrt(dxYards * dxYards + dyYards * dyYards)
 
     local facing = (GetPlayerFacing and GetPlayerFacing()) or 0
-    local targetAngle = math.atan2(-dxYards, dyYards)
+    local targetAngle = atan2(-dxYards, dyYards)
     local relAngle = NormalizeAngle(targetAngle - facing)
 
     if self.frame.arrowTex then
@@ -330,7 +401,7 @@ function ArrowFrame:UpdateArrow()
             self.frame.arrowTex:SetRotation(relAngle)
         end
         local absRel = math.abs(relAngle)
-        if distYards <= 12 then
+        if distYards <= 12 and not differentZone then
             self.frame.arrowTex:SetVertexColor(Theme.Colors.success[1], Theme.Colors.success[2], Theme.Colors.success[3], 1)
         elseif absRel < 0.35 then
             self.frame.arrowTex:SetVertexColor(Theme.Colors.success[1], Theme.Colors.success[2], Theme.Colors.success[3], 1)
@@ -341,12 +412,12 @@ function ArrowFrame:UpdateArrow()
         end
     end
 
-    if distYards <= 12 then
+    if distYards <= 12 and not differentZone then
         self.frame.distText:SetTextColor(Theme.Colors.success[1], Theme.Colors.success[2], Theme.Colors.success[3], 1)
         self.frame.distText:SetText("Arrived!")
     else
         self.frame.distText:SetTextColor(Theme.Colors.textPrimary[1], Theme.Colors.textPrimary[2], Theme.Colors.textPrimary[3], 1)
-        self.frame.distText:SetText(string.format("%d yds", math.floor(distYards + 0.5)))
+        self.frame.distText:SetText(FormatDistanceYards(distYards))
     end
 
     self.frame.zoneText:SetText(string.format("%s (%.1f, %.1f)", targetZoneName, target.x, target.y))

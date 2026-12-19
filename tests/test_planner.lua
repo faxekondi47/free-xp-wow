@@ -485,5 +485,242 @@ test("Straight to dungeon mode routes only pinned dungeon prep quests before dun
     end
 end)
 
+-- 12. Hearthstone step advances and replans route immediately when used
+test("Hearthstone completion triggers route replan and clears hearthstone step", function()
+    MockWoW.ResetState({
+        level = 30,
+        faction = "Alliance",
+        mapId = 1446, -- Tanaris (far from EK)
+        x = 50,
+        y = 50,
+        bindLocation = "Southshore",
+        hearthCDStart = 0,
+        hearthCDDuration = 0,
+        time = 1000,
+    })
+
+    -- Simulate a route whose current step is a Hearthstone step to Southshore
+    local mockRoute = {
+        steps = {
+            {
+                id = "step_hearth_1",
+                type = "travel",
+                travelMode = "hearthstone",
+                title = "Use Hearthstone to Southshore Inn",
+                mapId = 1424,
+                x = 51.2,
+                y = 58.9,
+                itemUse = 6948,
+                substeps = { { text = "Use Hearthstone -> Southshore Inn", done = false } },
+            },
+            {
+                id = "step_after_2",
+                type = "travel",
+                travelMode = "walk",
+                title = "Travel to Southshore",
+                mapId = 1424,
+                x = 49.3,
+                y = 52.3,
+                substeps = {},
+            },
+        },
+        goalProgress = {},
+    }
+    ns.StepTracker:SetRoute(mockRoute, ns.PlayerState:Snapshot())
+    local cur = ns.StepTracker:GetCurrentStep()
+    assert(cur and cur.travelMode == "hearthstone", "Expected current step to be hearthstone before casting")
+
+    -- Player uses Hearthstone: arrives in Hillsbrad (even slightly >12 units from inn coords) and Hearthstone goes on cooldown
+    MockWoW.state.mapId = 1424
+    MockWoW.state.x = 51.0
+    MockWoW.state.y = 58.5
+    MockWoW.state.hearthCDStart = 1000
+    MockWoW.state.hearthCDDuration = 3600
+
+    MockWoW.FireEvent("UNIT_SPELLCAST_SUCCEEDED", "player", "cast-guid-1", 8690)
+    MockWoW.FireEvent("ZONE_CHANGED")
+    MockWoW.FlushTimers()
+
+    local afterStep = ns.StepTracker:GetCurrentStep()
+    assert(afterStep, "Expected a replanned step after using Hearthstone")
+    assert(afterStep.travelMode ~= "hearthstone", "Route should have replanned past Hearthstone step once Hearthstone is on cooldown, got: " .. tostring(afterStep.title))
+
+    -- Also verify TravelGraph never emits "Hearthstone to Hearthstone to ..."
+    local hsPath = ns.TravelGraph:FindPath(1446, 50, 50, 1424, 49.3, 52.3, {
+        faction = "A",
+        mountSpeed = 1.6,
+        hearthBindZone = "Southshore",
+        hearthCD = 0,
+        discoveredFPs = {},
+    })
+    assert(hsPath and hsPath.legs and #hsPath.legs > 0, "Expected hearthstone path from Tanaris to Southshore")
+    assert(hsPath.legs[1].mode == "hearthstone", "Expected first leg to be hearthstone")
+    assert(not tostring(hsPath.legs[1].toName):find("Hearthstone to", 1, true),
+        "Hearthstone leg toName should not repeat 'Hearthstone to', got: " .. tostring(hsPath.legs[1].toName))
+end)
+
+-- 13. Cross-zone ArrowFrame shows direction & distance on same continent (Southshore -> Dalaran)
+test("ArrowFrame shows live direction and distance across zone borders on the same continent", function()
+    local arrow = ns.UI.ArrowFrame
+    arrow:Init()
+
+    -- Mock world positions: Southshore (1424) at (X=100, Y=200), Dalaran/Alterac (1416) at (X=900, Y=200) -> 800 yds due North on EK (contId 0)
+    MockWoW.ResetState({
+        level = 32,
+        faction = "Alliance",
+        mapId = 1424, -- Hillsbrad Foothills (Southshore)
+        x = 49.3,
+        y = 52.3,
+        facing = 0.0, -- Facing North
+        worldPosResolver = function(mapId, pos)
+            if mapId == 1424 then
+                return 0, { x = 100, y = 200, GetXY = function(s) return s.x, s.y end }
+            elseif mapId == 1416 then
+                return 0, { x = 900, y = 200, GetXY = function(s) return s.x, s.y end }
+            elseif mapId == 1446 then
+                return 1, { x = -7000, y = -3500, GetXY = function(s) return s.x, s.y end }
+            end
+            return nil, nil
+        end,
+    })
+
+    arrow:SetTarget({
+        type = "objective",
+        title = "Dalaran City",
+        mapId = 1416, -- Alterac Mountains
+        x = 20.4,
+        y = 78.2,
+        zoneName = "Alterac Mountains",
+    })
+
+    local distText = arrow.frame.distText:GetText()
+    assert(distText == "800 yds", "Expected cross-zone same-continent distance '800 yds', got: " .. tostring(distText))
+    assert(math.abs((arrow.frame.arrowTex._rotation or 99)) < 0.01,
+        "Expected arrow pointing due North (rotation ~0), got: " .. tostring(arrow.frame.arrowTex._rotation))
+
+    -- Now test target on a different continent (Kalimdor, contId 1)
+    arrow:SetTarget({
+        type = "objective",
+        title = "Gadgetzan",
+        mapId = 1446, -- Tanaris
+        x = 51.0,
+        y = 29.3,
+        zoneName = "Tanaris",
+    })
+    local otherContText = arrow.frame.distText:GetText()
+    assert(otherContText == "Other Continent", "Expected 'Other Continent' for cross-continent target, got: " .. tostring(otherContText))
+end)
+
+-- 14. Flight path routing & discovery: uses known FPs (merges multi-hop) instead of riding across continent
+test("TravelGraph uses known flight paths (merged single flight) and AutoHelper records all reachable FPs", function()
+    -- Test AutoHelper:RecordFlightPaths with GetTaxiMapID() + NumTaxiNodes()
+    MockWoW.ResetState({
+        level = 40,
+        faction = "Alliance",
+        mapId = 1424, -- Hillsbrad
+        taxiMapId = 1415, -- EK continent taxi map
+        taxiMapNodes = {
+            [1415] = {
+                { name = "Southshore, Hillsbrad", state = 0 }, -- Current
+                { name = "Ironforge, Dun Morogh", state = 1 }, -- Reachable
+                { name = "Light's Hope Chapel, Eastern Plaguelands", state = 2 }, -- Unreachable
+            },
+        },
+        discoveredTaxiNodes = {
+            { name = "Thelsamar, Loch Modan", type = "REACHABLE" },
+        },
+    })
+    FreeXPCharDB.discoveredFPs = {}
+    local newly = ns.AutoHelper:RecordFlightPaths()
+    assert(#newly == 3, "Expected 3 newly discovered FPs (Southshore, Ironforge, Thelsamar), got " .. #newly)
+    assert(FreeXPCharDB.discoveredFPs["fp_southshore"] == true, "Expected fp_southshore recorded")
+    assert(FreeXPCharDB.discoveredFPs["fp_ironforge"] == true, "Expected fp_ironforge recorded")
+    assert(FreeXPCharDB.discoveredFPs["fp_thelsamar"] == true, "Expected fp_thelsamar recorded")
+    assert(not FreeXPCharDB.discoveredFPs["fp_lightshope"], "Unreachable FP should not be recorded")
+
+    -- Test TravelGraph: Southshore -> Badlands (1418) with 60% mount and known FPs should fly Southshore -> Thelsamar (merged), then ride to Badlands
+    local path = ns.TravelGraph:FindPath(1424, 49.3, 52.3, 1418, 53.8, 43.3, {
+        faction = "A",
+        mountSpeed = 1.6,
+        discoveredFPs = {
+            fp_southshore = true,
+            fp_ironforge = true,
+            fp_thelsamar = true,
+        },
+    })
+    assert(path and path.reachable and path.legs and #path.legs >= 2, "Expected multi-leg FP + ride path to Badlands")
+
+    local fpLegs = {}
+    for _, leg in ipairs(path.legs) do
+        if leg.mode == "fp" then
+            table.insert(fpLegs, leg)
+        end
+    end
+    assert(#fpLegs == 1, "Expected consecutive flight hops (Southshore -> Ironforge -> Thelsamar) to merge into 1 FP leg, got " .. #fpLegs)
+    assert(fpLegs[1].toName == "Thelsamar", "Expected merged flight to land at Thelsamar, got: " .. tostring(fpLegs[1].toName))
+    assert(path.legs[#path.legs].mapId == 1418, "Expected final leg to end in Badlands (1418)")
+end)
+
+-- 15. First-time overland travel emits Get Flight Path steps on the way and completes on FP discovery
+test("Overland travel without FPs emits Get Flight Path steps on the way and completes on discovery", function()
+    -- Alliance running from Ironforge (1455) to Badlands (1418) with NO discovered FPs should pass through Loch Modan (1432) and pick up Thelsamar FP
+    local stateNoFPs = {
+        faction = "A",
+        mountSpeed = 1.6,
+        discoveredFPs = {},
+    }
+    local path = ns.TravelGraph:FindPath(1455, 55.6, 47.8, 1418, 53.8, 43.3, stateNoFPs)
+    assert(path and path.legs and #path.legs >= 1, "Expected overland path from Ironforge to Badlands")
+    local firstLeg = path.legs[1]
+    local fpsOnWay = ns.TravelGraph:FindUndiscoveredFPsOnLeg(firstLeg, {}, "A", nil, nil)
+    local foundThelsamar = false
+    for _, fp in ipairs(fpsOnWay) do
+        if fp.id == "fp_thelsamar" then
+            foundThelsamar = true
+            break
+        end
+    end
+    assert(foundThelsamar, "Expected fp_thelsamar to be detected as an undiscovered FP on the way from Ironforge to Badlands")
+
+    -- Verify StepTracker completes a get_fp step as soon as the FP is discovered
+    local fpRoute = {
+        steps = {
+            {
+                id = "step_get_fp_thelsamar",
+                type = "travel",
+                travelMode = "get_fp",
+                fpNodeId = "fp_thelsamar",
+                title = "Get Flight Path: Thelsamar",
+                mapId = 1432,
+                x = 33.9,
+                y = 50.9,
+                substeps = { { text = "Talk to Flight Master at Thelsamar", done = false } },
+            },
+            {
+                id = "step_ride_badlands",
+                type = "travel",
+                travelMode = "ride",
+                title = "Ride to Badlands",
+                mapId = 1418,
+                x = 53.8,
+                y = 43.3,
+                substeps = {},
+            },
+        },
+        goalProgress = {},
+    }
+    MockWoW.ResetState({ level = 38, faction = "Alliance", mapId = 1432, x = 33.9, y = 50.9 })
+    FreeXPCharDB.discoveredFPs = {}
+    ns.StepTracker:SetRoute(fpRoute, ns.PlayerState:Snapshot())
+    local stepBefore = ns.StepTracker:GetCurrentStep()
+    assert(stepBefore and stepBefore.fpNodeId == "fp_thelsamar", "Expected get_fp step to remain active before discovering FP")
+
+    -- Discover fp_thelsamar and evaluate progress
+    FreeXPCharDB.discoveredFPs["fp_thelsamar"] = true
+    ns.StepTracker:EvaluateProgress(ns.PlayerState:Snapshot())
+    local stepAfter = ns.StepTracker:GetCurrentStep()
+    assert(stepAfter and stepAfter.id == "step_ride_badlands", "Expected StepTracker to advance past get_fp step once fp_thelsamar is discovered")
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

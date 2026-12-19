@@ -28,8 +28,19 @@ local TRACKED_EVENTS = {
     "QUEST_LOG_UPDATE",
     "PLAYER_XP_UPDATE",
     "PLAYER_LEVEL_UP",
+    "ZONE_CHANGED",
+    "ZONE_CHANGED_INDOORS",
     "ZONE_CHANGED_NEW_AREA",
     "PLAYER_ENTERING_WORLD",
+    "UNIT_SPELLCAST_SUCCEEDED",
+    "BAG_UPDATE_COOLDOWN",
+    "SPELL_UPDATE_COOLDOWN",
+    "TAXIMAP_OPENED",
+}
+
+local HEARTH_SPELLS = {
+    [8690] = true, -- Hearthstone
+    [556]  = true, -- Astral Recall
 }
 
 local function FireEvent(eventName, ...)
@@ -159,6 +170,39 @@ local function EvaluateStep(step, state)
         return false
 
     elseif stype == "travel" then
+        if step.travelMode == "get_fp" and step.fpNodeId then
+            local discovered = state.discoveredFPs and state.discoveredFPs[step.fpNodeId] == true
+            if discovered then
+                if step.substeps then
+                    for _, sub in ipairs(step.substeps) do
+                        sub.done = true
+                    end
+                end
+                return true
+            end
+            return false
+        end
+
+        if step.travelMode == "hearthstone" then
+            local usedHearth = (state.hearthCD and state.hearthCD > 0)
+            local atTarget = false
+            if step.mapId and state.mapId and step.mapId == state.mapId then
+                atTarget = true
+                if step.x and step.y and state.x and state.y then
+                    atTarget = Dist2D(state.x, state.y, step.x, step.y) <= 20
+                end
+            end
+            if usedHearth or atTarget then
+                if step.substeps then
+                    for _, sub in ipairs(step.substeps) do
+                        sub.done = true
+                    end
+                end
+                return true
+            end
+            return false
+        end
+
         if step.mapId and state.mapId and step.mapId == state.mapId then
             local closeEnough = true
             if step.x and step.y and state.x and state.y then
@@ -507,6 +551,29 @@ end
 function StepTracker:OnEvent(event, ...)
     if event == "PLAYER_ENTERING_WORLD" then
         self:ForceReplan(false)
+    elseif event == "UNIT_SPELLCAST_SUCCEEDED" then
+        local unit, _, spellID = ...
+        if unit == "player" and spellID and HEARTH_SPELLS[spellID] then
+            if C_Timer and C_Timer.After then
+                if not self._hearthReplanPending then
+                    self._hearthReplanPending = true
+                    C_Timer.After(0.4, function()
+                        StepTracker._hearthReplanPending = false
+                        StepTracker:ForceReplan(false)
+                    end)
+                end
+            else
+                self:ForceReplan(false)
+            end
+        end
+    elseif event == "BAG_UPDATE_COOLDOWN" or event == "SPELL_UPDATE_COOLDOWN" then
+        local curStep = self:GetCurrentStep()
+        if curStep and curStep.type == "travel" and curStep.travelMode == "hearthstone" then
+            local state = GetSnapshot()
+            if state.hearthCD and state.hearthCD > 0 then
+                self:ForceReplan(false, state)
+            end
+        end
     elseif event == "PLAYER_LEVEL_UP" or event == "QUEST_TURNED_IN" then
         -- Level up or turn-in may unlock new quests/prereqs; evaluate and replan if needed
         local state = GetSnapshot()
@@ -517,7 +584,24 @@ function StepTracker:OnEvent(event, ...)
             -- Refresh goal progress & potential newly unlocked follow-ups
             self:ForceReplan(false, state)
         end
-    elseif event == "QUEST_ACCEPTED" or event == "QUEST_LOG_UPDATE" or event == "PLAYER_XP_UPDATE" or event == "ZONE_CHANGED_NEW_AREA" then
+    elseif event == "ZONE_CHANGED" or event == "ZONE_CHANGED_INDOORS" or event == "ZONE_CHANGED_NEW_AREA" then
+        local state = GetSnapshot()
+        if not self.activeRoute then
+            self:ForceReplan(false, state)
+        else
+            local curStep = self:GetCurrentStep()
+            if curStep and curStep.type == "travel" and curStep.travelMode == "hearthstone"
+                and ((state.hearthCD and state.hearthCD > 0) or EvaluateStep(curStep, state)) then
+                self:ForceReplan(false, state)
+            else
+                self:EvaluateProgress(state)
+            end
+        end
+    elseif event == "TAXIMAP_OPENED" then
+        if self.activeRoute then
+            self:EvaluateProgress()
+        end
+    elseif event == "QUEST_ACCEPTED" or event == "QUEST_LOG_UPDATE" or event == "PLAYER_XP_UPDATE" then
         if not self.activeRoute then
             self:ForceReplan(false)
         else
@@ -544,9 +628,29 @@ function StepTracker:Init()
         self.eventFrame = frame
     end
 
+    if C_Timer and C_Timer.NewTicker then
+        self.travelTicker = C_Timer.NewTicker(0.5, function()
+            if StepTracker.isPlanning or not StepTracker.activeRoute then
+                return
+            end
+            local curStep = StepTracker:GetCurrentStep()
+            if curStep and curStep.type == "travel" and curStep.travelMode ~= "get_fp" then
+                local state = GetSnapshot()
+                if curStep.travelMode == "hearthstone" and state.hearthCD and state.hearthCD > 0 then
+                    StepTracker:ForceReplan(false, state)
+                elseif EvaluateStep(curStep, state) then
+                    StepTracker:EvaluateProgress(state)
+                end
+            end
+        end)
+    end
+
     -- Listen to core initialization and reset/replan requests
     if ns.RegisterCallback then
         ns:RegisterCallback("ADDON_READY", function()
+            StepTracker:ForceReplan(false)
+        end)
+        ns:RegisterCallback("FP_DISCOVERED", function()
             StepTracker:ForceReplan(false)
         end)
         ns:RegisterCallback("ROUTE_REPLAN_REQUESTED", function(reason)
