@@ -243,6 +243,24 @@ function Init:HandleSlashCommand(msg)
         elseif planner and planner.Replan then
             planner:Replan()
         end
+    elseif cmd == "unskip" then
+        local tracker = ns.StepTracker or (ns.Engine and ns.Engine.StepTracker)
+        if rest:lower() == "all" then
+            if tracker and tracker.ClearSkippedQuests then
+                tracker:ClearSkippedQuests()
+            else
+                ns.charDB.skippedQuests = {}
+                ns:Fire("ROUTE_REPLAN_REQUESTED", "unskip_all")
+            end
+            ns:Print("Cleared all skipped steps/quests and replanned route.")
+        else
+            local undone = tracker and tracker.UnskipLastStep and tracker:UnskipLastStep()
+            if undone then
+                ns:Print("Undid last skipped step and replanned route.")
+            else
+                ns:Print("No skipped steps to undo.")
+            end
+        end
     elseif cmd == "reset" then
         local full = (rest:lower() == "all")
         self:ResetDB(full)
@@ -272,7 +290,7 @@ function Init:HandleSlashCommand(msg)
             ))
         end
     else
-        ns:Print("Commands: /fxp <show|hide|goals|replan|reset|debug>")
+        ns:Print("Commands: /fxp <show|hide|goals|replan|unskip [all]|reset|debug>")
     end
 end
 

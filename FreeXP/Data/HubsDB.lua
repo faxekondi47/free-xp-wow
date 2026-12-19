@@ -726,7 +726,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_gadgetzan",
     innNodeId = "inn_gadgetzan",
-    questIds = { 3520, 2865, 3042, 2768, 3527 },
+    questIds = { 992, 1690, 1707, 3520, 2865, 2875, 3042, 8365, 8366, 2768, 2605, 5863, 1691, 3527 },
   },
   ["teldrassil_dolanaar"] = {
     id = "teldrassil_dolanaar",

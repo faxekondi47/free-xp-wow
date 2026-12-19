@@ -201,14 +201,29 @@ function MainFrame:Init()
     lockBtn.tooltipText = "Lock or unlock window dragging and resizing."
     f.lockBtn = lockBtn
 
-    local skipBtn = Theme:CreateButton(header, nil, "Skip", 34, 20, function()
-        if ns.StepTracker and ns.StepTracker.SkipCurrentStep then
-            ns.StepTracker:SkipCurrentStep()
+    local skipBtn = Theme:CreateButton(header, nil, "Skip", 34, 20, function(_, button)
+        if button == "RightButton" then
+            if IsShiftKeyDown and IsShiftKeyDown() then
+                if ns.StepTracker and ns.StepTracker.ClearSkippedQuests then
+                    ns.StepTracker:ClearSkippedQuests()
+                end
+            else
+                if ns.StepTracker and ns.StepTracker.UnskipLastStep then
+                    ns.StepTracker:UnskipLastStep()
+                end
+            end
+        else
+            if ns.StepTracker and ns.StepTracker.SkipCurrentStep then
+                ns.StepTracker:SkipCurrentStep()
+            end
         end
     end)
+    if skipBtn.RegisterForClicks then
+        skipBtn:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+    end
     skipBtn:SetPoint("RIGHT", lockBtn, "LEFT", -3, 0)
-    skipBtn.tooltipTitle = "Skip Step"
-    skipBtn.tooltipText = "Skip the current step and immediately replan."
+    skipBtn.tooltipTitle = "Skip / Unskip Step"
+    skipBtn.tooltipText = "Left-click: Skip current step and replan.\nRight-click: Undo last skip.\nShift+Right-click: Unskip all skipped steps."
     f.skipBtn = skipBtn
 
     local replanBtn = Theme:CreateButton(header, nil, "Plan", 34, 20, function()

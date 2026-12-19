@@ -224,5 +224,122 @@ test("StepTracker: SkipCurrentStep() replans cleanly & UI respects InCombatLockd
     assert(afterStep, "Expected a valid current step after SkipCurrentStep()")
 end)
 
+-- 6. Regression: ZF Prep with active dungeon quests never routes into dungeon before all pre-quests
+test("ZF Prep at Lv45 with active dungeon quests gathers all pre-quests before dungeon_ready", function()
+    local state = makeState(ns, {
+        level = 45,
+        faction = "Alliance",
+        mapId = 1446,
+        x = 51.7,
+        y = 28.4,
+        activeQuests = {
+            [2865] = { isComplete = false, objectives = {} }, -- Scarab Shells (dungeon)
+            [3042] = { isComplete = false, objectives = {} }, -- Troll Temper (dungeon)
+            [2768] = { isComplete = false, objectives = {} }, -- Divino-matic Rod (dungeon)
+            [3520] = { isComplete = false, objectives = {} }, -- Screecher Spirits (pre-quest)
+        },
+    })
+
+    local route = ns.RoutePlanner:PlanSync(state, { ZF = true }, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+    })
+    assert(route and route.steps and #route.steps > 0, "RoutePlanner produced empty route for Lv45 ZF Prep")
+
+    local dungeonReadyIdx = nil
+    local seenPrepQuests = {}
+    for idx, step in ipairs(route.steps) do
+        if step.type == "objective" and step.questId then
+            local q = ns.Data.Quests[step.questId]
+            assert(not (q and q.isDungeon),
+                string.format("Step %d prematurely routed dungeon-interior quest %d (%s) as outdoor objective!",
+                    idx, step.questId, q and q.name or "?"))
+        end
+        if step.type == "dungeon_ready" and step.goalKey == "ZF" then
+            dungeonReadyIdx = idx
+        else
+            if step.questId and not seenPrepQuests[step.questId] then
+                seenPrepQuests[step.questId] = idx
+            end
+            if step.substeps then
+                for _, sub in ipairs(step.substeps) do
+                    if sub.questId and not seenPrepQuests[sub.questId] then
+                        seenPrepQuests[sub.questId] = idx
+                    end
+                end
+            end
+        end
+    end
+
+    assert(dungeonReadyIdx, "Expected ZF dungeon_ready step after completing all pre-quests")
+    assert(seenPrepQuests[3520] and seenPrepQuests[3520] < dungeonReadyIdx, "Screecher Spirits must be routed before dungeon_ready")
+    assert(seenPrepQuests[3527] and seenPrepQuests[3527] < dungeonReadyIdx, "The Prophecy of Mosh'aru must be picked up before dungeon_ready")
+    assert(seenPrepQuests[2846] and seenPrepQuests[2846] < dungeonReadyIdx, "Tiara of the Deep must be picked up before dungeon_ready")
+    assert(seenPrepQuests[2770] and seenPrepQuests[2770] < dungeonReadyIdx, "Gahz'rilla must be picked up before dungeon_ready")
+    assert(seenPrepQuests[29990] and seenPrepQuests[29990] < dungeonReadyIdx, "Mallet of Zul'Farrak must be completed before dungeon_ready")
+end)
+
+-- 7. Regression: Level-appropriate Tanaris routing at Lv45 does not send player to Lv49 Searing Gorge
+test("Lv45 player in Tanaris routes level-appropriate Tanaris quests and avoids Lv49 Searing Gorge", function()
+    local state = makeState(ns, {
+        level = 45,
+        faction = "Alliance",
+        mapId = 1446,
+        x = 51.7,
+        y = 28.4,
+        completedQuests = { [1690] = true },
+        activeQuests = {
+            [1691] = { isComplete = false, objectives = {} }, -- More Wastewander Justice
+            [8365] = { isComplete = false, objectives = {} }, -- Pirate Hats Ahoy!
+            [8366] = { isComplete = false, objectives = {} }, -- Southsea Shakedown
+            [2875] = { isComplete = false, objectives = {} }, -- WANTED: Andre Firebeard
+        },
+    })
+
+    local route = ns.RoutePlanner:PlanSync(state, {}, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+    })
+    assert(route and route.steps and #route.steps > 0, "Expected non-empty Tanaris route at Lv45")
+    assert(route.steps[1].mapId == 1446, "First step at Lv45 in Tanaris should stay in Tanaris, got map " .. tostring(route.steps[1].mapId))
+
+    for _, step in ipairs(route.steps) do
+        assert(step.questId ~= 7723, "Lv45 player should not be routed to Lv49 Searing Gorge quest 7723 (Curse These Fat Fingers)")
+    end
+end)
+
+-- 8. StepTracker: UnskipLastStep() and ClearSkippedQuests() restore skipped steps cleanly
+test("StepTracker: UnskipLastStep() and ClearSkippedQuests() restore skipped steps", function()
+    MockWoW.ResetState({ level = 12, faction = "Alliance", mapId = 1436, x = 56, y = 52 })
+    ns.StepTracker:ClearSkippedQuests()
+    MockWoW.FlushTimers()
+    local origStep = ns.StepTracker:GetCurrentStep()
+    assert(origStep and origStep.questId, "Expected initial quest step")
+    local origQuestId = origStep.questId
+
+    assert(ns.StepTracker:SkipCurrentStep() == true, "SkipCurrentStep should return true")
+    MockWoW.FlushTimers()
+    assert(ns.StepTracker:GetSkippedCount() >= 1, "Expected skipped count >= 1 after skip")
+    local afterSkip = ns.StepTracker:GetCurrentStep()
+    assert(not afterSkip or afterSkip.questId ~= origQuestId, "Skipped quest should not remain current step")
+
+    assert(ns.StepTracker:UnskipLastStep() == true, "UnskipLastStep should return true")
+    MockWoW.FlushTimers()
+    assert(ns.StepTracker:GetSkippedCount() == 0, "Expected skipped count == 0 after undoing only skip")
+    local afterUndo = ns.StepTracker:GetCurrentStep()
+    assert(afterUndo and afterUndo.questId == origQuestId, "Expected original quest step to be restored after UnskipLastStep()")
+
+    -- Skip twice, then ClearSkippedQuests
+    ns.StepTracker:SkipCurrentStep()
+    ns.StepTracker:SkipCurrentStep()
+    assert(ns.StepTracker:GetSkippedCount() >= 2, "Expected skipped count >= 2 after two skips")
+    ns.StepTracker:ClearSkippedQuests()
+    assert(ns.StepTracker:GetSkippedCount() == 0, "Expected skipped count == 0 after ClearSkippedQuests()")
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end
