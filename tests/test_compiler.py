@@ -280,6 +280,17 @@ def test_forever_zones_dungeons_zf_and_sleeping_bag():
             assert q.get("isDungeon") or qid not in prereqs_in_goal, (
                 f"Dungeon goal '{gkey}' includes non-dungeon prereq {qid} in questIds"
             )
+        gfac = goal.get("faction", "B")
+        if gfac in ("A", "B"):
+            a_qs = [qid for qid in gqids if (quests.get(str(qid)) or {}).get("faction") in ("A", "B")]
+            assert len(a_qs) > 0, f"Dungeon goal '{gkey}' (faction={gfac}) has no Alliance-eligible quests"
+        if gfac in ("H", "B"):
+            h_qs = [qid for qid in gqids if (quests.get(str(qid)) or {}).get("faction") in ("H", "B")]
+            assert len(h_qs) > 0, f"Dungeon goal '{gkey}' (faction={gfac}) has no Horde-eligible quests"
+    assert 96770 in zf_qids and (quests.get("96770") or {}).get("faction") == "A", "Missing Alliance ZF quest 96770 (The Witch Doctor's Head)"
+    assert 96775 in zf_qids and (quests.get("96775") or {}).get("faction") == "H", "Missing Horde ZF quest 96775 (Zum'rah's Head)"
+    assert 2991 in zf_qids and (quests.get("2991") or {}).get("faction") == "A", "Nekrum's Medallion (2991) must be Alliance"
+    assert 2936 in zf_qids and (quests.get("2936") or {}).get("faction") == "H", "The Spider God (2936) must be Horde"
 
     # 4. Verify Cozy Sleeping Bag milestone exists
     has_bag = any(

@@ -31,7 +31,7 @@ ns.Data.DungeonGoals = {
     mapId = 1440,
     x = 14.5,
     y = 14,
-    questIds = { 971, 6561 },
+    questIds = { 6564, 971, 1198, 1275, 1200, 6561, 1199, 6921 },
     description = "Twilight's Hammer and Naga temple on the northwestern coast of Ashenvale.",
   },
   ["BLACKMAW"] = {
@@ -61,7 +61,7 @@ ns.Data.DungeonGoals = {
     mapId = 1428,
     x = 29.2,
     y = 37.8,
-    questIds = { 4123, 4004, 4362 },
+    questIds = { 97197, 3802, 3981, 4081, 4136, 3907, 4263, 4201, 4123, 4126, 4134, 4341, 4024, 4004, 4362 },
     description = "Massive Dark Iron Dwarf capital city inside Blackrock Mountain with dozens of quests and pre-BiS gear.",
   },
   ["DALARAN"] = {
@@ -91,7 +91,7 @@ ns.Data.DungeonGoals = {
     mapId = 1436,
     x = 42.6,
     y = 71.7,
-    questIds = { 167, 214, 166 },
+    questIds = { 168, 2040, 167, 214, 166 },
     description = "Defias Brotherhood stronghold beneath Moonbrook, culminating in Edwin VanCleef.",
   },
   ["DROWNED"] = {
@@ -166,7 +166,7 @@ ns.Data.DungeonGoals = {
     mapId = 1443,
     x = 29.1,
     y = 62.5,
-    questIds = { 7044, 7065 },
+    questIds = { 7068, 7070, 7067, 7028, 7029, 7041, 7046, 96776, 7044, 7064, 7065 },
     description = "Sprawling centaur burial cavern in western Desolace leading to Princess Theradras.",
   },
   ["RFC"] = {
@@ -181,7 +181,7 @@ ns.Data.DungeonGoals = {
     mapId = 1454,
     x = 52.6,
     y = 49,
-    questIds = { 5722, 5728 },
+    questIds = { 5723, 5725, 5761, 5722, 5728 },
     description = "Orgrimmar's Cleft of Shadow cavern filled with Searing Blade cultists and troggs.",
   },
   ["RFD"] = {
@@ -196,7 +196,7 @@ ns.Data.DungeonGoals = {
     mapId = 1413,
     x = 48.9,
     y = 95.3,
-    questIds = { 3341, 3636 },
+    questIds = { 6626, 6522, 3525, 96773, 97196, 3341, 3636 },
     description = "Scourge-infested quilboar city commanded by Amnennar the Coldbringer.",
   },
   ["RFK"] = {
@@ -211,7 +211,7 @@ ns.Data.DungeonGoals = {
     mapId = 1413,
     x = 42.1,
     y = 89.4,
-    questIds = { 1142 },
+    questIds = { 1221, 1144, 1142, 1101, 1102, 1109 },
     description = "Quilboar stronghold in southern Barrens ruled by Charlga Razorflank.",
   },
   ["SCHOLO"] = {
@@ -226,7 +226,7 @@ ns.Data.DungeonGoals = {
     mapId = 1422,
     x = 69.7,
     y = 73.2,
-    questIds = { 5529 },
+    questIds = { 5341, 5343, 5529, 5382, 5384, 4771, 5466 },
     description = "Necromantic academy beneath Caer Darrow run by Darkmaster Gandling.",
   },
   ["SFK"] = {
@@ -236,12 +236,12 @@ ns.Data.DungeonGoals = {
     minLevel = 22,
     maxLevel = 28,
     targetLevel = 24,
-    faction = "B",
+    faction = "H",
     zone = "Silverpine Forest",
     mapId = 1421,
     x = 44.8,
     y = 67.8,
-    questIds = { 1014 },
+    questIds = { 1013, 1098, 1014 },
     description = "Archmage Arugal's worgen-infested fortress overlooking Pyrewood Village.",
   },
   ["SHAPERS"] = {
@@ -286,7 +286,7 @@ ns.Data.DungeonGoals = {
     mapId = 1420,
     x = 85.3,
     y = 32.2,
-    questIds = { 1049, 1050, 1048, 1053 },
+    questIds = { 1051, 1160, 1049, 1113, 1050, 96800, 1048, 1053 },
     description = "Four-wing Scarlet Crusade bastion (Graveyard, Library, Armory, Cathedral) with massive XP and iconic gear.",
   },
   ["ST"] = {
@@ -301,7 +301,7 @@ ns.Data.DungeonGoals = {
     mapId = 1435,
     x = 69.9,
     y = 53.7,
-    questIds = { 1445 },
+    questIds = { 1475, 1446, 3446, 3447, 1445, 3528 },
     description = "Atal'ai Troll temple submerged in the Pool of Tears, culminating in Shade of Eranikus.",
   },
   ["STOCKS"] = {
@@ -316,7 +316,7 @@ ns.Data.DungeonGoals = {
     mapId = 1453,
     x = 50.6,
     y = 66.2,
-    questIds = { 387 },
+    questIds = { 391, 386, 377, 387, 388, 378 },
     description = "High-security Stormwind prison overtaken by Defias rioters.",
   },
   ["STRAT"] = {
@@ -331,7 +331,7 @@ ns.Data.DungeonGoals = {
     mapId = 1423,
     x = 30.8,
     y = 14.4,
-    questIds = { 5212 },
+    questIds = { 5212, 5214, 5243, 5251, 5262, 5263, 5264, 6163 },
     description = "Burning Scourge and Scarlet Crusade city in northern Eastern Plaguelands.",
   },
   ["THANE"] = {
@@ -361,7 +361,7 @@ ns.Data.DungeonGoals = {
     mapId = 1418,
     x = 42.8,
     y = 13.4,
-    questIds = { 2278 },
+    questIds = { 2418, 709, 1360, 2342, 2240, 2398, 1139, 2202, 2198, 2283, 2200, 2278 },
     description = "Ancient Titan vault beneath Badlands containing the Discs of Norgannon and Archaedas.",
   },
   ["WC"] = {
@@ -376,7 +376,7 @@ ns.Data.DungeonGoals = {
     mapId = 1413,
     x = 46,
     y = 35.6,
-    questIds = { 1486, 959, 914 },
+    questIds = { 1486, 1491, 959, 962, 1487, 914 },
     description = "Corrupted Emerald Dream caverns in The Barrens led by the Druids of the Fang.",
   },
   ["WHIRLWIND"] = {
@@ -406,7 +406,7 @@ ns.Data.DungeonGoals = {
     mapId = 1446,
     x = 38.7,
     y = 20,
-    questIds = { 2865, 3042, 2846, 2768, 2770, 29990, 2991, 3527 },
+    questIds = { 96770, 2865, 2936, 3042, 2846, 2768, 2991, 2770, 96775, 29990, 3527 },
     description = "Sandfury Troll city in Tanaris. Prepare all 7 dungeon quests including Gahz'rilla, Mallet of Zul'Farrak, and Prophecy of Mosh'aru for a massive XP windfall.",
   },
 }
