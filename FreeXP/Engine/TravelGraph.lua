@@ -19,8 +19,8 @@ local table_insert = table.insert
 
 -- Seconds per 1 map coordinate unit (0-100 scale) at 100% base run speed (~35 yards/unit / 7 yd/s = 5.0s)
 local WALK_SEC_PER_UNIT = 5.0
--- Base overland transition time per zone hop at 100% run speed (~5 min across a full Classic zone)
-local OVERLAND_CROSS_ZONE_BASE_SEC = 300.0
+-- Base overland transition time per zone hop at 100% run speed (~8 min across adjacent zone hubs/borders)
+local OVERLAND_CROSS_ZONE_BASE_SEC = 480.0
 local CITY_HOP_BASE_SEC = 75.0
 local TRAM_FIXED_SEC = 150.0
 -- Hearthstone cast time in seconds

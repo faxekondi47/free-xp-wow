@@ -398,7 +398,13 @@ function AutoHelper:RecordFlightPaths()
     end
 
     if #newlyDiscovered > 0 then
-        ns:Print("Synced " .. tostring(#newlyDiscovered) .. " flight path(s) for route planning.")
+        local totalKnown = 0
+        for _, known in pairs(ns.charDB.discoveredFPs) do
+            if known then
+                totalKnown = totalKnown + 1
+            end
+        end
+        ns:Print(string.format("Synced %d new flight path(s) (%d total known).", #newlyDiscovered, totalKnown))
         ns:Fire("FP_DISCOVERED", newlyDiscovered)
         ns:Fire("PLAYER_STATE_CHANGED", "FP_DISCOVERED")
     end
