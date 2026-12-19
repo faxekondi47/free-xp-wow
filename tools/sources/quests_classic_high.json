@@ -5,7 +5,7 @@
     "level": 40,
     "minLevel": 34,
     "faction": "A",
-    "xp": 5400,
+    "xp": 4700,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -13,7 +13,9 @@
     "dungeon": "SM",
     "hubId": "hillsbrad_southshore",
     "zoneMapId": 1424,
-    "prereqs": [],
+    "prereqs": [
+      1052
+    ],
     "pickup": {
       "npcId": 3980,
       "npcName": "Raleigh the Devout",
@@ -35,7 +37,7 @@
         "mapId": 1420,
         "x": 85.3,
         "y": 32.2,
-        "mobLevel": 41,
+        "mobLevel": 42,
         "count": 4
       }
     ]
@@ -46,7 +48,7 @@
     "level": 42,
     "minLevel": 33,
     "faction": "H",
-    "xp": 5600,
+    "xp": 5150,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -59,14 +61,14 @@
       "npcId": 2425,
       "npcName": "Varimathras",
       "mapId": 1458,
-      "x": 56.3,
+      "x": 56.2,
       "y": 92.2
     },
     "turnin": {
       "npcId": 2425,
       "npcName": "Varimathras",
       "mapId": 1458,
-      "x": 56.3,
+      "x": 56.2,
       "y": 92.2
     },
     "objectives": [
@@ -85,9 +87,9 @@
     "id": 1050,
     "name": "Mythology of the Titans",
     "level": 38,
-    "minLevel": 30,
+    "minLevel": 28,
     "faction": "A",
-    "xp": 3850,
+    "xp": 3550,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -100,15 +102,15 @@
       "npcId": 3979,
       "npcName": "Librarian Mae Paledust",
       "mapId": 1455,
-      "x": 74.9,
-      "y": 12.6
+      "x": 75.0,
+      "y": 12.5
     },
     "turnin": {
       "npcId": 3979,
       "npcName": "Librarian Mae Paledust",
       "mapId": 1455,
-      "x": 74.9,
-      "y": 12.6
+      "x": 75.0,
+      "y": 12.5
     },
     "objectives": [
       {
@@ -128,7 +130,7 @@
     "level": 38,
     "minLevel": 28,
     "faction": "H",
-    "xp": 3850,
+    "xp": 3550,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -141,15 +143,15 @@
       "npcId": 3978,
       "npcName": "Sage Truthseeker",
       "mapId": 1456,
-      "x": 34.6,
-      "y": 47.2
+      "x": 34.4,
+      "y": 46.9
     },
     "turnin": {
       "npcId": 3978,
       "npcName": "Sage Truthseeker",
       "mapId": 1456,
-      "x": 34.6,
-      "y": 47.2
+      "x": 34.4,
+      "y": 46.9
     },
     "objectives": [
       {
@@ -161,6 +163,11 @@
         "mobLevel": 36,
         "count": 1
       }
+    ],
+    "races": [
+      "Orc",
+      "Tauren",
+      "Troll"
     ]
   },
   {
@@ -172,7 +179,7 @@
     "classes": [
       "Warrior"
     ],
-    "xp": 1200,
+    "xp": 610,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -182,26 +189,26 @@
     "zoneMapId": 1413,
     "prereqs": [],
     "pickup": {
-      "npcId": 6236,
-      "npcName": "Klannoc Macleod",
+      "npcId": 5113,
+      "npcName": "Warrior Trainer (e.g. Kelv Sternhammer / Sorek)",
       "mapId": 1413,
-      "x": 66.7,
-      "y": 49.0
+      "x": 68.6,
+      "y": 49.2
     },
     "turnin": {
       "npcId": 6236,
       "npcName": "Klannoc Macleod",
       "mapId": 1413,
-      "x": 66.7,
-      "y": 49.0
+      "x": 68.6,
+      "y": 49.2
     },
     "objectives": [
       {
         "type": "interact",
-        "text": "Speak with Klannoc Macleod on Fray Island",
+        "text": "Speak with Klannoc Macleod on Fray Island in The Barrens",
         "mapId": 1413,
-        "x": 66.7,
-        "y": 49.0,
+        "x": 68.6,
+        "y": 49.2,
         "mobLevel": 30,
         "count": 1
       }
@@ -210,54 +217,45 @@
   {
     "id": 1791,
     "name": "The Windwatcher",
-    "level": 35,
+    "level": 30,
     "minLevel": 30,
     "faction": "B",
     "classes": [
       "Warrior"
     ],
-    "xp": 3400,
+    "xp": 245,
     "isDungeon": false,
-    "isElite": true,
-    "isGroup": true,
-    "isHardcoreRisky": true,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
     "dungeon": "WHIRLWIND",
-    "hubId": "hillsbrad_southshore",
-    "zoneMapId": 1424,
+    "hubId": "barrens_ratchet",
+    "zoneMapId": 1413,
     "prereqs": [
-      1718
+      1719
     ],
     "pickup": {
-      "npcId": 6176,
-      "npcName": "Bath'rah the Windwatcher",
-      "mapId": 1424,
-      "x": 79.3,
-      "y": 7.0
+      "npcId": 6236,
+      "npcName": "Klannoc Macleod",
+      "mapId": 1413,
+      "x": 68.6,
+      "y": 49.2
     },
     "turnin": {
       "npcId": 6176,
       "npcName": "Bath'rah the Windwatcher",
-      "mapId": 1424,
-      "x": 79.3,
-      "y": 7.0
+      "mapId": 1416,
+      "x": 80.5,
+      "y": 66.9
     },
     "objectives": [
       {
-        "type": "collect",
-        "text": "Essence of the Exile (8x Cresting, Thundering, Burning Charms + 30 Bloodscalp Tusks + Liferoot)",
-        "mapId": 1417,
-        "x": 52.0,
-        "y": 50.0,
-        "mobLevel": 38,
-        "count": 1
-      },
-      {
-        "type": "kill",
-        "text": "Cyclonian slain",
-        "mapId": 1424,
-        "x": 79.3,
-        "y": 7.0,
-        "mobLevel": 40,
+        "type": "interact",
+        "text": "Speak with Bath'rah the Windwatcher in Alterac Mountains",
+        "mapId": 1416,
+        "x": 80.5,
+        "y": 66.9,
+        "mobLevel": 30,
         "count": 1
       }
     ]
@@ -265,29 +263,31 @@
   {
     "id": 190,
     "name": "Panther Mastery",
-    "level": 33,
+    "level": 31,
     "minLevel": 28,
     "faction": "B",
-    "xp": 2650,
+    "xp": 1250,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
     "hubId": "stv_nesingwary",
     "zoneMapId": 1434,
-    "prereqs": [],
+    "prereqs": [
+      583
+    ],
     "pickup": {
-      "npcId": 717,
+      "npcId": 718,
       "npcName": "Sir S. J. Erlgadin",
       "mapId": 1434,
-      "x": 35.6,
+      "x": 35.5,
       "y": 10.6
     },
     "turnin": {
-      "npcId": 717,
+      "npcId": 718,
       "npcName": "Sir S. J. Erlgadin",
       "mapId": 1434,
-      "x": 35.6,
+      "x": 35.5,
       "y": 10.6
     },
     "objectives": [
@@ -305,30 +305,32 @@
   {
     "id": 185,
     "name": "Tiger Mastery",
-    "level": 33,
+    "level": 31,
     "minLevel": 28,
     "faction": "B",
-    "xp": 2650,
+    "xp": 1250,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
     "hubId": "stv_nesingwary",
     "zoneMapId": 1434,
-    "prereqs": [],
+    "prereqs": [
+      583
+    ],
     "pickup": {
-      "npcId": 716,
+      "npcId": 717,
       "npcName": "Ajeck Rouack",
       "mapId": 1434,
       "x": 35.6,
-      "y": 10.7
+      "y": 10.6
     },
     "turnin": {
-      "npcId": 716,
+      "npcId": 717,
       "npcName": "Ajeck Rouack",
       "mapId": 1434,
       "x": 35.6,
-      "y": 10.7
+      "y": 10.6
     },
     "objectives": [
       {
@@ -348,7 +350,7 @@
     "level": 34,
     "minLevel": 30,
     "faction": "H",
-    "xp": 2800,
+    "xp": 2000,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -357,18 +359,18 @@
     "zoneMapId": 1434,
     "prereqs": [],
     "pickup": {
-      "npcId": 2519,
+      "npcId": 2497,
       "npcName": "Nimboya",
       "mapId": 1434,
       "x": 32.2,
-      "y": 27.8
+      "y": 27.7
     },
     "turnin": {
-      "npcId": 2519,
+      "npcId": 2497,
       "npcName": "Nimboya",
       "mapId": 1434,
       "x": 32.2,
-      "y": 27.8
+      "y": 27.7
     },
     "objectives": [
       {
@@ -388,7 +390,7 @@
     "level": 35,
     "minLevel": 30,
     "faction": "B",
-    "xp": 2950,
+    "xp": 2750,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -415,8 +417,8 @@
         "type": "collect",
         "text": "Singing Crystal Shard from Crystal Spine Basilisks",
         "mapId": 1434,
-        "x": 24.5,
-        "y": 18.0,
+        "x": 35.0,
+        "y": 13.4,
         "mobLevel": 34,
         "count": 10
       }
@@ -428,7 +430,7 @@
     "level": 31,
     "minLevel": 30,
     "faction": "A",
-    "xp": 2550,
+    "xp": 2500,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -455,10 +457,19 @@
         "type": "kill",
         "text": "Syndicate Highwayman slain",
         "mapId": 1417,
-        "x": 31.5,
-        "y": 28.4,
+        "x": 32.2,
+        "y": 31.9,
         "mobLevel": 31,
         "count": 10
+      },
+      {
+        "type": "kill",
+        "text": "Syndicate Mercenary slain",
+        "mapId": 1417,
+        "x": 30.9,
+        "y": 26.2,
+        "mobLevel": 32,
+        "count": 6
       }
     ]
   },
@@ -468,7 +479,7 @@
     "level": 33,
     "minLevel": 30,
     "faction": "H",
-    "xp": 2750,
+    "xp": 2650,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -477,17 +488,17 @@
     "zoneMapId": 1417,
     "prereqs": [],
     "pickup": {
-      "npcId": 2770,
+      "npcId": 2706,
       "npcName": "Tor'gan",
       "mapId": 1417,
-      "x": 74.6,
+      "x": 74.7,
       "y": 36.3
     },
     "turnin": {
-      "npcId": 2770,
+      "npcId": 2706,
       "npcName": "Tor'gan",
       "mapId": 1417,
-      "x": 74.6,
+      "x": 74.7,
       "y": 36.3
     },
     "objectives": [
@@ -508,23 +519,23 @@
     "level": 33,
     "minLevel": 30,
     "faction": "A",
-    "xp": 2700,
+    "xp": 1300,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
-    "hubId": "desolace_nijel",
-    "zoneMapId": 1443,
+    "hubId": "ironforge_city",
+    "zoneMapId": 1455,
     "prereqs": [],
     "pickup": {
-      "npcId": 5639,
-      "npcName": "Kreldig Ungor",
-      "mapId": 1443,
-      "x": 66.2,
-      "y": 9.6
+      "npcId": 5637,
+      "npcName": "Roetten Stonehammer",
+      "mapId": 1455,
+      "x": 70.0,
+      "y": 21.3
     },
     "turnin": {
-      "npcId": 5639,
+      "npcId": 5638,
       "npcName": "Kreldig Ungor",
       "mapId": 1443,
       "x": 66.2,
@@ -532,23 +543,23 @@
     },
     "objectives": [
       {
-        "type": "kill",
-        "text": "Aged Kodo slain",
+        "type": "interact",
+        "text": "Speak to Kreldig Ungor at Nijel's Point in Desolace",
         "mapId": 1443,
-        "x": 51.0,
-        "y": 56.5,
+        "x": 66.2,
+        "y": 9.6,
         "mobLevel": 33,
-        "count": 10
+        "count": 1
       }
     ]
   },
   {
     "id": 5763,
     "name": "Hunting in Stranglethorn",
-    "level": 34,
-    "minLevel": 30,
+    "level": 31,
+    "minLevel": 28,
     "faction": "H",
-    "xp": 2850,
+    "xp": 1250,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -557,28 +568,28 @@
     "zoneMapId": 1443,
     "prereqs": [],
     "pickup": {
-      "npcId": 11820,
+      "npcId": 11877,
       "npcName": "Roon Wildmane",
       "mapId": 1443,
       "x": 25.1,
       "y": 72.3
     },
     "turnin": {
-      "npcId": 11820,
-      "npcName": "Roon Wildmane",
-      "mapId": 1443,
-      "x": 25.1,
-      "y": 72.3
+      "npcId": 715,
+      "npcName": "Hemet Nesingwary",
+      "mapId": 1434,
+      "x": 35.7,
+      "y": 10.8
     },
     "objectives": [
       {
-        "type": "collect",
-        "text": "Shellfish from Shadowprey coast",
-        "mapId": 1443,
-        "x": 22.0,
-        "y": 76.5,
-        "mobLevel": 33,
-        "count": 10
+        "type": "interact",
+        "text": "Bring Roon's Kodo Horn to Hemet Nesingwary in Stranglethorn Vale",
+        "mapId": 1434,
+        "x": 35.7,
+        "y": 10.8,
+        "mobLevel": 31,
+        "count": 1
       }
     ]
   },
@@ -588,7 +599,7 @@
     "level": 42,
     "minLevel": 37,
     "faction": "H",
-    "xp": 4950,
+    "xp": 4300,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -598,18 +609,18 @@
     "zoneMapId": 1458,
     "prereqs": [],
     "pickup": {
-      "npcId": 8383,
+      "npcId": 2308,
       "npcName": "Andrew Brownell",
       "mapId": 1458,
-      "x": 72.4,
-      "y": 32.8
+      "x": 74.0,
+      "y": 33.3
     },
     "turnin": {
-      "npcId": 8383,
+      "npcId": 2308,
       "npcName": "Andrew Brownell",
       "mapId": 1458,
-      "x": 72.4,
-      "y": 32.8
+      "x": 74.0,
+      "y": 33.3
     },
     "objectives": [
       {
@@ -627,9 +638,9 @@
     "id": 3636,
     "name": "Bring the Light",
     "level": 42,
-    "minLevel": 37,
+    "minLevel": 39,
     "faction": "A",
-    "xp": 4950,
+    "xp": 4300,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -642,15 +653,15 @@
       "npcId": 1284,
       "npcName": "Archbishop Benedictus",
       "mapId": 1453,
-      "x": 49.6,
-      "y": 40.3
+      "x": 39.6,
+      "y": 27.2
     },
     "turnin": {
       "npcId": 1284,
       "npcName": "Archbishop Benedictus",
       "mapId": 1453,
-      "x": 49.6,
-      "y": 40.3
+      "x": 39.6,
+      "y": 27.2
     },
     "objectives": [
       {
@@ -668,9 +679,9 @@
     "id": 1106,
     "name": "Martek the Exiled",
     "level": 35,
-    "minLevel": 30,
+    "minLevel": 26,
     "faction": "B",
-    "xp": 2150,
+    "xp": 1350,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -678,29 +689,30 @@
     "hubId": "thousand_needles_shimmering",
     "zoneMapId": 1441,
     "prereqs": [
+      1104,
       1105
     ],
     "pickup": {
-      "npcId": 4630,
+      "npcId": 4454,
       "npcName": "Fizzle Brassbolts",
       "mapId": 1441,
-      "x": 78.0,
+      "x": 78.1,
       "y": 77.1
     },
     "turnin": {
-      "npcId": 4498,
+      "npcId": 4618,
       "npcName": "Martek the Exiled",
       "mapId": 1418,
-      "x": 42.4,
-      "y": 52.8
+      "x": 42.2,
+      "y": 52.7
     },
     "objectives": [
       {
         "type": "interact",
-        "text": "Deliver Indurium Flakes blueprint to Martek the Exiled in Badlands",
+        "text": "Deliver Fizzle's Letter to Martek the Exiled in Badlands",
         "mapId": 1418,
-        "x": 42.4,
-        "y": 52.8,
+        "x": 42.2,
+        "y": 52.7,
         "mobLevel": 35,
         "count": 1
       }
@@ -709,10 +721,10 @@
   {
     "id": 1108,
     "name": "Indurium",
-    "level": 40,
-    "minLevel": 35,
+    "level": 39,
+    "minLevel": 28,
     "faction": "B",
-    "xp": 3300,
+    "xp": 3000,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -723,18 +735,18 @@
       1106
     ],
     "pickup": {
-      "npcId": 4498,
+      "npcId": 4618,
       "npcName": "Martek the Exiled",
       "mapId": 1418,
-      "x": 42.4,
-      "y": 52.8
+      "x": 42.2,
+      "y": 52.7
     },
     "turnin": {
-      "npcId": 4498,
+      "npcId": 4618,
       "npcName": "Martek the Exiled",
       "mapId": 1418,
-      "x": 42.4,
-      "y": 52.8
+      "x": 42.2,
+      "y": 52.7
     },
     "objectives": [
       {
@@ -751,10 +763,10 @@
   {
     "id": 1137,
     "name": "News for Fizzle",
-    "level": 41,
-    "minLevel": 35,
+    "level": 38,
+    "minLevel": 28,
     "faction": "B",
-    "xp": 2450,
+    "xp": 1450,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -765,17 +777,17 @@
       1108
     ],
     "pickup": {
-      "npcId": 4498,
+      "npcId": 4618,
       "npcName": "Martek the Exiled",
       "mapId": 1418,
-      "x": 42.4,
-      "y": 52.8
+      "x": 42.2,
+      "y": 52.7
     },
     "turnin": {
-      "npcId": 4630,
+      "npcId": 4454,
       "npcName": "Fizzle Brassbolts",
       "mapId": 1441,
-      "x": 78.0,
+      "x": 78.1,
       "y": 77.1
     },
     "objectives": [
@@ -785,7 +797,7 @@
         "mapId": 1441,
         "x": 78.0,
         "y": 77.1,
-        "mobLevel": 41,
+        "mobLevel": 38,
         "count": 1
       }
     ]
@@ -796,7 +808,7 @@
     "level": 50,
     "minLevel": 40,
     "faction": "B",
-    "xp": 6600,
+    "xp": 7100,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -806,18 +818,18 @@
     "zoneMapId": 1441,
     "prereqs": [],
     "pickup": {
-      "npcId": 4631,
+      "npcId": 4453,
       "npcName": "Wizzle Brassbolts",
       "mapId": 1441,
       "x": 78.1,
-      "y": 77.0
+      "y": 77.1
     },
     "turnin": {
-      "npcId": 4631,
+      "npcId": 4453,
       "npcName": "Wizzle Brassbolts",
       "mapId": 1441,
       "x": 78.1,
-      "y": 77.0
+      "y": 77.1
     },
     "objectives": [
       {
@@ -837,7 +849,7 @@
     "level": 46,
     "minLevel": 40,
     "faction": "B",
-    "xp": 5450,
+    "xp": 6050,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -850,15 +862,15 @@
       "npcId": 6546,
       "npcName": "Tabetha",
       "mapId": 1445,
-      "x": 46.0,
-      "y": 57.2
+      "x": 46.1,
+      "y": 57.1
     },
     "turnin": {
       "npcId": 6546,
       "npcName": "Tabetha",
       "mapId": 1445,
-      "x": 46.0,
-      "y": 57.2
+      "x": 46.1,
+      "y": 57.1
     },
     "objectives": [
       {
@@ -878,7 +890,7 @@
     "level": 47,
     "minLevel": 40,
     "faction": "B",
-    "xp": 5600,
+    "xp": 6300,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -891,14 +903,14 @@
       "npcId": 7407,
       "npcName": "Chief Engineer Bilgewhizzle",
       "mapId": 1446,
-      "x": 52.4,
+      "x": 52.5,
       "y": 28.5
     },
     "turnin": {
       "npcId": 7407,
       "npcName": "Chief Engineer Bilgewhizzle",
       "mapId": 1446,
-      "x": 52.4,
+      "x": 52.5,
       "y": 28.5
     },
     "objectives": [
@@ -919,7 +931,7 @@
     "level": 45,
     "minLevel": 40,
     "faction": "B",
-    "xp": 5100,
+    "xp": 3900,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -960,7 +972,7 @@
     "level": 45,
     "minLevel": 40,
     "faction": "B",
-    "xp": 5100,
+    "xp": 3900,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -970,18 +982,18 @@
     "zoneMapId": 1446,
     "prereqs": [],
     "pickup": {
-      "npcId": 7882,
+      "npcId": 7804,
       "npcName": "Trenton Lighthammer",
       "mapId": 1446,
-      "x": 51.5,
-      "y": 28.7
+      "x": 51.4,
+      "y": 28.8
     },
     "turnin": {
-      "npcId": 7882,
+      "npcId": 7804,
       "npcName": "Trenton Lighthammer",
       "mapId": 1446,
-      "x": 51.5,
-      "y": 28.7
+      "x": 51.4,
+      "y": 28.8
     },
     "objectives": [
       {
@@ -1001,7 +1013,7 @@
     "level": 45,
     "minLevel": 40,
     "faction": "H",
-    "xp": 4150,
+    "xp": 4850,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1009,16 +1021,18 @@
     "dungeon": "ZF",
     "hubId": "durotar_razorhill",
     "zoneMapId": 1411,
-    "prereqs": [],
+    "prereqs": [
+      2935
+    ],
     "pickup": {
-      "npcId": 7884,
+      "npcId": 3188,
       "npcName": "Master Gadrin",
       "mapId": 1411,
       "x": 56.0,
       "y": 74.7
     },
     "turnin": {
-      "npcId": 7884,
+      "npcId": 3188,
       "npcName": "Master Gadrin",
       "mapId": 1411,
       "x": 56.0,
@@ -1027,10 +1041,10 @@
     "objectives": [
       {
         "type": "interact",
-        "text": "Read the Tablet of Shadra in Shadra'Alor (The Hinterlands)",
-        "mapId": 1425,
-        "x": 35.1,
-        "y": 72.6,
+        "text": "Read the Tablet of Theka inside Zul'Farrak (by Theka the Martyr)",
+        "mapId": 1446,
+        "x": 38.7,
+        "y": 20.0,
         "mobLevel": 45,
         "count": 1
       }
@@ -1042,28 +1056,30 @@
     "level": 47,
     "minLevel": 40,
     "faction": "A",
-    "xp": 5600,
+    "xp": 5250,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": false,
     "dungeon": "ZF",
-    "hubId": "duskwood_darkshire",
+    "hubId": "blasted_nethergarde",
     "zoneMapId": 1419,
-    "prereqs": [],
+    "prereqs": [
+      2990
+    ],
     "pickup": {
-      "npcId": 7564,
+      "npcId": 8022,
       "npcName": "Thadius Grimshade",
       "mapId": 1419,
-      "x": 67.0,
-      "y": 19.4
+      "x": 66.9,
+      "y": 19.5
     },
     "turnin": {
-      "npcId": 7564,
+      "npcId": 8022,
       "npcName": "Thadius Grimshade",
       "mapId": 1419,
-      "x": 67.0,
-      "y": 19.4
+      "x": 66.9,
+      "y": 19.5
     },
     "objectives": [
       {
@@ -1083,7 +1099,7 @@
     "level": 44,
     "minLevel": 40,
     "faction": "B",
-    "xp": 4100,
+    "xp": 3750,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1125,7 +1141,7 @@
     "level": 47,
     "minLevel": 40,
     "faction": "B",
-    "xp": 5800,
+    "xp": 5250,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1221,7 +1237,7 @@
     "level": 43,
     "minLevel": 40,
     "faction": "B",
-    "xp": 3900,
+    "xp": 3600,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1233,14 +1249,14 @@
       "npcId": 7407,
       "npcName": "Chief Engineer Bilgewhizzle",
       "mapId": 1446,
-      "x": 52.4,
+      "x": 52.5,
       "y": 28.5
     },
     "turnin": {
       "npcId": 7407,
       "npcName": "Chief Engineer Bilgewhizzle",
       "mapId": 1446,
-      "x": 52.4,
+      "x": 52.5,
       "y": 28.5
     },
     "objectives": [
@@ -1270,7 +1286,7 @@
     "level": 44,
     "minLevel": 40,
     "faction": "B",
-    "xp": 4100,
+    "xp": 3750,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1284,14 +1300,14 @@
       "npcId": 7407,
       "npcName": "Chief Engineer Bilgewhizzle",
       "mapId": 1446,
-      "x": 52.4,
+      "x": 52.5,
       "y": 28.5
     },
     "turnin": {
       "npcId": 7407,
       "npcName": "Chief Engineer Bilgewhizzle",
       "mapId": 1446,
-      "x": 52.4,
+      "x": 52.5,
       "y": 28.5
     },
     "objectives": [
@@ -1330,7 +1346,7 @@
     "level": 44,
     "minLevel": 40,
     "faction": "B",
-    "xp": 4100,
+    "xp": 2800,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1370,7 +1386,7 @@
     "level": 45,
     "minLevel": 40,
     "faction": "B",
-    "xp": 4200,
+    "xp": 3900,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1379,17 +1395,17 @@
     "zoneMapId": 1446,
     "prereqs": [],
     "pickup": {
-      "npcId": 7880,
+      "npcId": 15165,
       "npcName": "Haughty Modiste",
       "mapId": 1446,
-      "x": 66.5,
+      "x": 66.6,
       "y": 22.3
     },
     "turnin": {
-      "npcId": 7880,
+      "npcId": 15165,
       "npcName": "Haughty Modiste",
       "mapId": 1446,
-      "x": 66.5,
+      "x": 66.6,
       "y": 22.3
     },
     "objectives": [
@@ -1410,7 +1426,7 @@
     "level": 45,
     "minLevel": 40,
     "faction": "B",
-    "xp": 4200,
+    "xp": 3900,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1419,14 +1435,14 @@
     "zoneMapId": 1446,
     "prereqs": [],
     "pickup": {
-      "npcId": 7881,
+      "npcId": 7882,
       "npcName": "Security Chief Bilgewhizzle",
       "mapId": 1446,
       "x": 67.1,
       "y": 23.9
     },
     "turnin": {
-      "npcId": 7881,
+      "npcId": 7882,
       "npcName": "Security Chief Bilgewhizzle",
       "mapId": 1446,
       "x": 67.1,
@@ -1477,7 +1493,7 @@
     "level": 45,
     "minLevel": 40,
     "faction": "B",
-    "xp": 4200,
+    "xp": 3900,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1486,14 +1502,14 @@
     "zoneMapId": 1446,
     "prereqs": [],
     "pickup": {
-      "npcId": 7881,
-      "npcName": "Wanted Poster (Steamwheedle Port)",
+      "npcId": 0,
+      "npcName": "Wanted Poster",
       "mapId": 1446,
-      "x": 67.0,
-      "y": 23.8
+      "x": 66.8,
+      "y": 22.3
     },
     "turnin": {
-      "npcId": 7881,
+      "npcId": 7882,
       "npcName": "Security Chief Bilgewhizzle",
       "mapId": 1446,
       "x": 67.1,
@@ -1517,7 +1533,7 @@
     "level": 46,
     "minLevel": 38,
     "faction": "B",
-    "xp": 4350,
+    "xp": 3050,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1557,7 +1573,7 @@
     "level": 49,
     "minLevel": 44,
     "faction": "B",
-    "xp": 4850,
+    "xp": 4550,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1566,14 +1582,14 @@
     "zoneMapId": 1446,
     "prereqs": [],
     "pickup": {
-      "npcId": 7407,
+      "npcId": 7564,
       "npcName": "Marin Noggenfogger",
       "mapId": 1446,
       "x": 51.8,
       "y": 28.7
     },
     "turnin": {
-      "npcId": 7407,
+      "npcId": 7564,
       "npcName": "Marin Noggenfogger",
       "mapId": 1446,
       "x": 51.8,
@@ -1586,7 +1602,7 @@
         "mapId": 1446,
         "x": 29.5,
         "y": 65.0,
-        "mobLevel": 49,
+        "mobLevel": 48,
         "count": 1
       }
     ]
@@ -1597,7 +1613,7 @@
     "level": 49,
     "minLevel": 44,
     "faction": "B",
-    "xp": 4850,
+    "xp": 4550,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1606,14 +1622,14 @@
     "zoneMapId": 1446,
     "prereqs": [],
     "pickup": {
-      "npcId": 11811,
+      "npcId": 11758,
       "npcName": "Andi Lynn",
       "mapId": 1446,
       "x": 52.8,
       "y": 27.4
     },
     "turnin": {
-      "npcId": 11811,
+      "npcId": 11758,
       "npcName": "Andi Lynn",
       "mapId": 1446,
       "x": 52.8,
@@ -1655,7 +1671,7 @@
     "level": 47,
     "minLevel": 40,
     "faction": "B",
-    "xp": 5600,
+    "xp": 4200,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1665,23 +1681,23 @@
     "zoneMapId": 1418,
     "prereqs": [],
     "pickup": {
-      "npcId": 7172,
-      "npcName": "Lore Keeper of Norgannon",
+      "npcId": 0,
+      "npcName": "The Discs of Norgannon (Uldaman)",
       "mapId": 1418,
       "x": 42.8,
       "y": 13.4
     },
     "turnin": {
-      "npcId": 7172,
-      "npcName": "Lore Keeper of Norgannon",
+      "npcId": 0,
+      "npcName": "The Discs of Norgannon (Uldaman)",
       "mapId": 1418,
       "x": 42.8,
       "y": 13.4
     },
     "objectives": [
       {
-        "type": "collect",
-        "text": "Miniature Platinum Discs after defeating Archaedas in Uldaman",
+        "type": "interact",
+        "text": "Speak with Lore Keeper of Norgannon and activate The Discs of Norgannon inside Uldaman",
         "mapId": 1418,
         "x": 42.8,
         "y": 13.4,
@@ -1693,39 +1709,41 @@
   {
     "id": 1420,
     "name": "Report to Helgrum",
-    "level": 38,
-    "minLevel": 34,
+    "level": 40,
+    "minLevel": 30,
     "faction": "H",
-    "xp": 3200,
+    "xp": 2350,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
-    "hubId": "swamp_stonard",
-    "zoneMapId": 1435,
-    "prereqs": [],
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [
+      1418
+    ],
     "pickup": {
-      "npcId": 5395,
-      "npcName": "Fel'zerul",
-      "mapId": 1435,
-      "x": 64.2,
-      "y": 20.8
+      "npcId": 5394,
+      "npcName": "Neeka Bloodscar",
+      "mapId": 1418,
+      "x": 6.5,
+      "y": 47.2
     },
     "turnin": {
       "npcId": 5476,
       "npcName": "Helgrum the Swift",
       "mapId": 1435,
-      "x": 47.8,
+      "x": 47.7,
       "y": 55.2
     },
     "objectives": [
       {
         "type": "interact",
-        "text": "Deliver scouting report to Stonard",
+        "text": "Deliver Neeka's Report to Helgrum the Swift in Stonard",
         "mapId": 1435,
-        "x": 47.8,
+        "x": 47.7,
         "y": 55.2,
-        "mobLevel": 38,
+        "mobLevel": 40,
         "count": 1
       }
     ]
@@ -1736,7 +1754,7 @@
     "level": 46,
     "minLevel": 40,
     "faction": "A",
-    "xp": 4300,
+    "xp": 4050,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1772,11 +1790,11 @@
   },
   {
     "id": 2822,
-    "name": "The Mark of Quality (Horde)",
+    "name": "The Mark of Quality",
     "level": 46,
     "minLevel": 40,
     "faction": "H",
-    "xp": 4300,
+    "xp": 4050,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1814,9 +1832,9 @@
     "id": 7044,
     "name": "Legends of Maraudon",
     "level": 49,
-    "minLevel": 45,
+    "minLevel": 41,
     "faction": "B",
-    "xp": 6400,
+    "xp": 3400,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1829,15 +1847,15 @@
       "npcId": 13697,
       "npcName": "Cavindra",
       "mapId": 1443,
-      "x": 29.1,
-      "y": 62.5
+      "x": 32.1,
+      "y": 64.0
     },
     "turnin": {
-      "npcId": 13656,
+      "npcId": 13716,
       "npcName": "Celebras the Redeemed",
       "mapId": 1443,
-      "x": 29.1,
-      "y": 62.5
+      "x": 29.2,
+      "y": 62.6
     },
     "objectives": [
       {
@@ -1857,7 +1875,7 @@
     "level": 51,
     "minLevel": 45,
     "faction": "A",
-    "xp": 7150,
+    "xp": 6100,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1867,18 +1885,18 @@
     "zoneMapId": 1443,
     "prereqs": [],
     "pickup": {
-      "npcId": 13717,
-      "npcName": "Selendra",
+      "npcId": 13698,
+      "npcName": "Keeper Marandis",
       "mapId": 1443,
-      "x": 26.3,
-      "y": 76.6
+      "x": 63.8,
+      "y": 10.7
     },
     "turnin": {
-      "npcId": 13717,
-      "npcName": "Selendra",
+      "npcId": 13698,
+      "npcName": "Keeper Marandis",
       "mapId": 1443,
-      "x": 26.3,
-      "y": 76.6
+      "x": 63.8,
+      "y": 10.7
     },
     "objectives": [
       {
@@ -1898,7 +1916,7 @@
     "level": 49,
     "minLevel": 45,
     "faction": "B",
-    "xp": 4850,
+    "xp": 4550,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1907,18 +1925,18 @@
     "zoneMapId": 1427,
     "prereqs": [],
     "pickup": {
-      "npcId": 14626,
-      "npcName": "Taskmaster Scrange",
+      "npcId": 14627,
+      "npcName": "Hansel Heavyhands",
       "mapId": 1427,
-      "x": 38.9,
-      "y": 27.6
+      "x": 38.6,
+      "y": 27.8
     },
     "turnin": {
-      "npcId": 14626,
-      "npcName": "Taskmaster Scrange",
+      "npcId": 14627,
+      "npcName": "Hansel Heavyhands",
       "mapId": 1427,
-      "x": 38.9,
-      "y": 27.6
+      "x": 38.6,
+      "y": 27.8
     },
     "objectives": [
       {
@@ -1936,9 +1954,9 @@
     "id": 1445,
     "name": "The Temple of Atal'Hakkar",
     "level": 50,
-    "minLevel": 47,
+    "minLevel": 38,
     "faction": "H",
-    "xp": 6900,
+    "xp": 5900,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1946,20 +1964,22 @@
     "dungeon": "ST",
     "hubId": "swamp_stonard",
     "zoneMapId": 1435,
-    "prereqs": [],
+    "prereqs": [
+      1444
+    ],
     "pickup": {
       "npcId": 5395,
       "npcName": "Fel'zerul",
       "mapId": 1435,
-      "x": 64.2,
-      "y": 20.8
+      "x": 47.9,
+      "y": 54.8
     },
     "turnin": {
       "npcId": 5395,
       "npcName": "Fel'zerul",
       "mapId": 1435,
-      "x": 64.2,
-      "y": 20.8
+      "x": 47.9,
+      "y": 54.8
     },
     "objectives": [
       {
@@ -1979,7 +1999,7 @@
     "level": 53,
     "minLevel": 47,
     "faction": "B",
-    "xp": 5450,
+    "xp": 5250,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -2019,7 +2039,7 @@
     "level": 51,
     "minLevel": 48,
     "faction": "B",
-    "xp": 5250,
+    "xp": 4900,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -2049,7 +2069,7 @@
         "x": 38.4,
         "y": 59.5,
         "mobLevel": 51,
-        "count": 16
+        "count": 20
       }
     ]
   },
@@ -2059,14 +2079,14 @@
     "level": 55,
     "minLevel": 50,
     "faction": "B",
-    "xp": 7550,
+    "xp": 5650,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "BRD",
-    "hubId": "searing_thorium",
-    "zoneMapId": 1427,
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
     "prereqs": [],
     "pickup": {
       "npcId": 9536,
@@ -2098,9 +2118,9 @@
     "id": 4362,
     "name": "The Fate of the Kingdom",
     "level": 59,
-    "minLevel": 52,
+    "minLevel": 50,
     "faction": "A",
-    "xp": 8800,
+    "xp": 8050,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2108,7 +2128,9 @@
     "dungeon": "BRD",
     "hubId": "ironforge_city",
     "zoneMapId": 1455,
-    "prereqs": [],
+    "prereqs": [
+      4361
+    ],
     "pickup": {
       "npcId": 2784,
       "npcName": "King Magni Bronzebeard",
@@ -2117,11 +2139,11 @@
       "y": 56.1
     },
     "turnin": {
-      "npcId": 2784,
-      "npcName": "King Magni Bronzebeard",
-      "mapId": 1455,
-      "x": 39.1,
-      "y": 56.1
+      "npcId": 8929,
+      "npcName": "Princess Moira Bronzebeard",
+      "mapId": 1428,
+      "x": 29.2,
+      "y": 37.8
     },
     "objectives": [
       {
@@ -2138,40 +2160,42 @@
   {
     "id": 4004,
     "name": "The Princess Saved?",
-    "level": 59,
-    "minLevel": 52,
+    "level": 60,
+    "minLevel": 48,
     "faction": "H",
-    "xp": 8800,
+    "xp": 9950,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "BRD",
-    "hubId": "orgrimmar_city",
-    "zoneMapId": 1454,
-    "prereqs": [],
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [
+      4003
+    ],
     "pickup": {
-      "npcId": 4949,
-      "npcName": "Thrall",
-      "mapId": 1454,
-      "x": 32.0,
+      "npcId": 8929,
+      "npcName": "Princess Moira Bronzebeard",
+      "mapId": 1428,
+      "x": 29.2,
       "y": 37.8
     },
     "turnin": {
       "npcId": 4949,
       "npcName": "Thrall",
       "mapId": 1454,
-      "x": 32.0,
+      "x": 31.7,
       "y": 37.8
     },
     "objectives": [
       {
-        "type": "kill",
-        "text": "Emperor Dagran Thaurissan slain and Princess Moira rescued in Blackrock Depths",
-        "mapId": 1428,
-        "x": 29.2,
+        "type": "interact",
+        "text": "Return to Thrall in Orgrimmar",
+        "mapId": 1454,
+        "x": 31.7,
         "y": 37.8,
-        "mobLevel": 59,
+        "mobLevel": 60,
         "count": 1
       }
     ]
@@ -2182,7 +2206,7 @@
     "level": 52,
     "minLevel": 50,
     "faction": "A",
-    "xp": 5450,
+    "xp": 5100,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -2222,7 +2246,7 @@
     "level": 58,
     "minLevel": 55,
     "faction": "B",
-    "xp": 7900,
+    "xp": 6200,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2263,7 +2287,7 @@
     "level": 60,
     "minLevel": 55,
     "faction": "B",
-    "xp": 8500,
+    "xp": 6600,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2294,7 +2318,7 @@
         "x": 30.8,
         "y": 14.4,
         "mobLevel": 59,
-        "count": 20
+        "count": 10
       }
     ]
   },
@@ -2304,7 +2328,7 @@
     "level": 56,
     "minLevel": 52,
     "faction": "B",
-    "xp": 6150,
+    "xp": 5800,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -2341,17 +2365,19 @@
   {
     "id": 5245,
     "name": "Troubled Spirits of Kel'Theril",
-    "level": 58,
+    "level": 56,
     "minLevel": 53,
-    "faction": "B",
-    "xp": 6400,
+    "faction": "A",
+    "xp": 5800,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
     "hubId": "winterspring_everlook",
     "zoneMapId": 1452,
-    "prereqs": [],
+    "prereqs": [
+      5244
+    ],
     "pickup": {
       "npcId": 10307,
       "npcName": "Jaron Stoneshaper",
@@ -2360,11 +2386,11 @@
       "y": 30.4
     },
     "turnin": {
-      "npcId": 10307,
-      "npcName": "Jaron Stoneshaper",
-      "mapId": 1452,
-      "x": 52.0,
-      "y": 30.4
+      "npcId": 10304,
+      "npcName": "Aurora Skycaller",
+      "mapId": 1423,
+      "x": 53.5,
+      "y": 22.0
     },
     "objectives": [
       {
@@ -2433,7 +2459,9 @@
     "dungeon": "SM",
     "hubId": "undercity_city",
     "zoneMapId": 1458,
-    "prereqs": [],
+    "prereqs": [
+      1109
+    ],
     "pickup": {
       "npcId": 2055,
       "npcName": "Master Apothecary Faranell",
@@ -2467,12 +2495,12 @@
     "minLevel": 25,
     "faction": "H",
     "xp": 3300,
-    "isDungeon": true,
+    "isDungeon": false,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "SM",
-    "hubId": "hillsbrad_tarrenmill",
+    "hubId": "tirisfal_brill",
     "zoneMapId": 1420,
     "prereqs": [],
     "pickup": {
@@ -2486,17 +2514,17 @@
       "npcId": 3982,
       "npcName": "Monika Sengutz",
       "mapId": 1424,
-      "x": 62.2,
-      "y": 19.6
+      "x": 62.7,
+      "y": 18.9
     },
     "objectives": [
       {
         "type": "collect",
-        "text": "Vorrel's Wedding Ring from Interrogator Vishas in Scarlet Monastery Graveyard",
-        "mapId": 1420,
-        "x": 84.9,
+        "text": "Vorrel's Wedding Ring from Nancy Vishas in Alterac Mountains",
+        "mapId": 1416,
+        "x": 32.3,
         "y": 32.8,
-        "mobLevel": 34,
+        "mobLevel": 33,
         "count": 1
       }
     ]
@@ -2507,7 +2535,7 @@
     "level": 36,
     "minLevel": 25,
     "faction": "H",
-    "xp": 5000,
+    "xp": 2100,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2515,7 +2543,9 @@
     "dungeon": "SM",
     "hubId": "undercity_city",
     "zoneMapId": 1458,
-    "prereqs": [],
+    "prereqs": [
+      1159
+    ],
     "pickup": {
       "npcId": 4488,
       "npcName": "Parqual Fintallas",
@@ -2562,14 +2592,14 @@
       "npcName": "Myriam Moonsinger",
       "mapId": 1413,
       "x": 49.0,
-      "y": 94.3
+      "y": 94.9
     },
     "turnin": {
       "npcId": 12866,
       "npcName": "Myriam Moonsinger",
       "mapId": 1413,
       "x": 49.0,
-      "y": 94.3
+      "y": 94.9
     },
     "objectives": [
       {
@@ -2597,7 +2627,9 @@
     "dungeon": "RFD",
     "hubId": "barrens_taurajo",
     "zoneMapId": 1413,
-    "prereqs": [],
+    "prereqs": [
+      3523
+    ],
     "pickup": {
       "npcId": 8516,
       "npcName": "Belnistrasz",
@@ -2636,15 +2668,15 @@
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "RFD",
-    "hubId": "undercity_city",
-    "zoneMapId": 1458,
+    "hubId": "barrens_taurajo",
+    "zoneMapId": 1413,
     "prereqs": [],
     "pickup": {
-      "npcId": 2425,
-      "npcName": "Varimathras",
-      "mapId": 1458,
-      "x": 56.2,
-      "y": 92.2
+      "npcId": 0,
+      "npcName": "Small Scroll (Charlga Razorflank in Razorfen Kraul)",
+      "mapId": 1413,
+      "x": 42.2,
+      "y": 89.6
     },
     "turnin": {
       "npcId": 2425,
@@ -2655,11 +2687,11 @@
     },
     "objectives": [
       {
-        "type": "collect",
-        "text": "Ambassador Malcin's Head in Razorfen Downs",
-        "mapId": 1413,
-        "x": 48.9,
-        "y": 95.3,
+        "type": "interact",
+        "text": "Take the Small Scroll to Varimathras in the Undercity",
+        "mapId": 1458,
+        "x": 56.2,
+        "y": 92.2,
         "mobLevel": 36,
         "count": 1
       }
@@ -2835,7 +2867,7 @@
     "level": 40,
     "minLevel": 35,
     "faction": "A",
-    "xp": 320,
+    "xp": 240,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2884,7 +2916,9 @@
     "dungeon": "ULDA",
     "hubId": "badlands_kargath",
     "zoneMapId": 1418,
-    "prereqs": [],
+    "prereqs": [
+      2398
+    ],
     "pickup": {
       "npcId": 6906,
       "npcName": "Baelog",
@@ -2893,11 +2927,11 @@
       "y": 13.4
     },
     "turnin": {
-      "npcId": 6906,
-      "npcName": "Baelog",
-      "mapId": 1418,
-      "x": 42.9,
-      "y": 13.4
+      "npcId": 1356,
+      "npcName": "Prospector Stormpike",
+      "mapId": 1455,
+      "x": 74.6,
+      "y": 11.7
     },
     "objectives": [
       {
@@ -2912,10 +2946,10 @@
     ]
   },
   {
-    "id": 2200,
+    "id": 17,
     "name": "Uldaman Reagent Run",
     "level": 42,
-    "minLevel": 38,
+    "minLevel": 36,
     "faction": "A",
     "xp": 3450,
     "isDungeon": true,
@@ -2925,20 +2959,22 @@
     "dungeon": "ULDA",
     "hubId": "loch_modan_thelsamar",
     "zoneMapId": 1432,
-    "prereqs": [],
+    "prereqs": [
+      2500
+    ],
     "pickup": {
       "npcId": 1470,
       "npcName": "Ghak Healtouch",
       "mapId": 1432,
-      "x": 37.0,
-      "y": 49.2
+      "x": 37.1,
+      "y": 49.4
     },
     "turnin": {
       "npcId": 1470,
       "npcName": "Ghak Healtouch",
       "mapId": 1432,
-      "x": 37.0,
-      "y": 49.2
+      "x": 37.1,
+      "y": 49.4
     },
     "objectives": [
       {
@@ -2966,20 +3002,22 @@
     "dungeon": "ULDA",
     "hubId": "badlands_kargath",
     "zoneMapId": 1418,
-    "prereqs": [],
+    "prereqs": [
+      2258
+    ],
     "pickup": {
       "npcId": 6868,
-      "npcName": "Jark",
+      "npcName": "Jarkal Mossmeld",
       "mapId": 1418,
-      "x": 5.8,
-      "y": 47.6
+      "x": 2.4,
+      "y": 46.1
     },
     "turnin": {
       "npcId": 6868,
-      "npcName": "Jark",
+      "npcName": "Jarkal Mossmeld",
       "mapId": 1418,
-      "x": 5.8,
-      "y": 47.6
+      "x": 2.4,
+      "y": 46.1
     },
     "objectives": [
       {
@@ -3053,15 +3091,15 @@
       "npcId": 7161,
       "npcName": "Patrick Garrett",
       "mapId": 1458,
-      "x": 73.0,
-      "y": 32.8
+      "x": 62.3,
+      "y": 48.6
     },
     "turnin": {
       "npcId": 7161,
       "npcName": "Patrick Garrett",
       "mapId": 1458,
-      "x": 73.0,
-      "y": 32.8
+      "x": 62.3,
+      "y": 48.6
     },
     "objectives": [
       {
@@ -3087,15 +3125,15 @@
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "ULDA",
-    "hubId": "ironforge_city",
-    "zoneMapId": 1455,
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
     "prereqs": [],
     "pickup": {
-      "npcId": 6826,
-      "npcName": "Talvash del Kissel",
-      "mapId": 1455,
-      "x": 36.2,
-      "y": 3.6
+      "npcId": 0,
+      "npcName": "Shattered Necklace (drop in Uldaman)",
+      "mapId": 1418,
+      "x": 42.9,
+      "y": 13.4
     },
     "turnin": {
       "npcId": 6826,
@@ -3106,11 +3144,11 @@
     },
     "objectives": [
       {
-        "type": "collect",
-        "text": "Shattered Necklace gems inside Uldaman",
-        "mapId": 1418,
-        "x": 42.9,
-        "y": 13.4,
+        "type": "interact",
+        "text": "Bring the Shattered Necklace to Talvash del Kissel in Ironforge",
+        "mapId": 1455,
+        "x": 36.2,
+        "y": 3.6,
         "mobLevel": 41,
         "count": 1
       }
@@ -3171,7 +3209,9 @@
     "dungeon": "ULDA",
     "hubId": "ironforge_city",
     "zoneMapId": 1455,
-    "prereqs": [],
+    "prereqs": [
+      762
+    ],
     "pickup": {
       "npcId": 2918,
       "npcName": "Advisor Belgrum",
@@ -3367,6 +3407,47 @@
     "name": "Vyletongue Corruption",
     "level": 47,
     "minLevel": 41,
+    "faction": "H",
+    "xp": 5250,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "MARA",
+    "hubId": "desolace_shadowprey",
+    "zoneMapId": 1443,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 11823,
+      "npcName": "Vark Battlescar",
+      "mapId": 1443,
+      "x": 23.2,
+      "y": 70.3
+    },
+    "turnin": {
+      "npcId": 11823,
+      "npcName": "Vark Battlescar",
+      "mapId": 1443,
+      "x": 23.2,
+      "y": 70.3
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Fill vial at Orange Crystal Pool and heal 8 Vylestem Vines inside Maraudon",
+        "mapId": 1443,
+        "x": 29.2,
+        "y": 62.6,
+        "mobLevel": 47,
+        "count": 8
+      }
+    ]
+  },
+  {
+    "id": 7041,
+    "name": "Vyletongue Corruption",
+    "level": 47,
+    "minLevel": 41,
     "faction": "A",
     "xp": 5250,
     "isDungeon": true,
@@ -3394,53 +3475,12 @@
     "objectives": [
       {
         "type": "interact",
-        "text": "Cleanse the Orange Crystal Pool inside Maraudon",
+        "text": "Fill vial at Orange Crystal Pool and heal 8 Vylestem Vines inside Maraudon",
         "mapId": 1443,
         "x": 29.2,
         "y": 62.6,
         "mobLevel": 47,
-        "count": 1
-      }
-    ]
-  },
-  {
-    "id": 7041,
-    "name": "Vyletongue Corruption",
-    "level": 47,
-    "minLevel": 41,
-    "faction": "H",
-    "xp": 5250,
-    "isDungeon": true,
-    "isElite": true,
-    "isGroup": true,
-    "isHardcoreRisky": true,
-    "dungeon": "MARA",
-    "hubId": "desolace_shadowprey",
-    "zoneMapId": 1443,
-    "prereqs": [],
-    "pickup": {
-      "npcId": 13698,
-      "npcName": "Vark",
-      "mapId": 1443,
-      "x": 25.8,
-      "y": 68.2
-    },
-    "turnin": {
-      "npcId": 13698,
-      "npcName": "Vark",
-      "mapId": 1443,
-      "x": 25.8,
-      "y": 68.2
-    },
-    "objectives": [
-      {
-        "type": "interact",
-        "text": "Cleanse the Orange Crystal Pool inside Maraudon",
-        "mapId": 1443,
-        "x": 29.2,
-        "y": 62.6,
-        "mobLevel": 47,
-        "count": 1
+        "count": 8
       }
     ]
   },
@@ -3448,30 +3488,30 @@
     "id": 7068,
     "name": "Shadowshard Fragments",
     "level": 42,
-    "minLevel": 39,
-    "faction": "A",
+    "minLevel": 38,
+    "faction": "H",
     "xp": 3450,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "MARA",
-    "hubId": "dustwallow_theramore",
-    "zoneMapId": 1445,
+    "hubId": "orgrimmar_city",
+    "zoneMapId": 1454,
     "prereqs": [],
     "pickup": {
-      "npcId": 4967,
-      "npcName": "Archmage Tervosh",
-      "mapId": 1445,
-      "x": 66.4,
-      "y": 49.4
+      "npcId": 7311,
+      "npcName": "Uthel'nay",
+      "mapId": 1454,
+      "x": 39.2,
+      "y": 86.3
     },
     "turnin": {
-      "npcId": 4967,
-      "npcName": "Archmage Tervosh",
-      "mapId": 1445,
-      "x": 66.4,
-      "y": 49.4
+      "npcId": 7311,
+      "npcName": "Uthel'nay",
+      "mapId": 1454,
+      "x": 39.2,
+      "y": 86.3
     },
     "objectives": [
       {
@@ -3489,30 +3529,30 @@
     "id": 7070,
     "name": "Shadowshard Fragments",
     "level": 42,
-    "minLevel": 39,
-    "faction": "H",
+    "minLevel": 38,
+    "faction": "A",
     "xp": 3450,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "MARA",
-    "hubId": "orgrimmar_city",
-    "zoneMapId": 1454,
+    "hubId": "dustwallow_theramore",
+    "zoneMapId": 1445,
     "prereqs": [],
     "pickup": {
-      "npcId": 13717,
-      "npcName": "Uthel'nay",
-      "mapId": 1454,
-      "x": 39.0,
-      "y": 86.2
+      "npcId": 4967,
+      "npcName": "Archmage Tervosh",
+      "mapId": 1445,
+      "x": 66.4,
+      "y": 49.3
     },
     "turnin": {
-      "npcId": 13717,
-      "npcName": "Uthel'nay",
-      "mapId": 1454,
-      "x": 39.0,
-      "y": 86.2
+      "npcId": 4967,
+      "npcName": "Archmage Tervosh",
+      "mapId": 1445,
+      "x": 66.4,
+      "y": 49.3
     },
     "objectives": [
       {
@@ -3545,15 +3585,15 @@
       "npcId": 13717,
       "npcName": "Centaur Pariah",
       "mapId": 1443,
-      "x": 50.4,
-      "y": 86.8
+      "x": 50.5,
+      "y": 86.7
     },
     "turnin": {
       "npcId": 13717,
       "npcName": "Centaur Pariah",
       "mapId": 1443,
-      "x": 50.4,
-      "y": 86.8
+      "x": 50.5,
+      "y": 86.7
     },
     "objectives": [
       {
@@ -3581,7 +3621,9 @@
     "dungeon": "MARA",
     "hubId": "desolace_shadowprey",
     "zoneMapId": 1443,
-    "prereqs": [],
+    "prereqs": [
+      7044
+    ],
     "pickup": {
       "npcId": 13716,
       "npcName": "Celebras the Redeemed",
@@ -3653,7 +3695,7 @@
     "id": 1475,
     "name": "Into The Temple of Atal'Hakkar",
     "level": 50,
-    "minLevel": 38,
+    "minLevel": 41,
     "faction": "A",
     "xp": 7100,
     "isDungeon": true,
@@ -3663,7 +3705,9 @@
     "dungeon": "ST",
     "hubId": "stormwind_city",
     "zoneMapId": 1453,
-    "prereqs": [],
+    "prereqs": [
+      1469
+    ],
     "pickup": {
       "npcId": 5384,
       "npcName": "Brohann Caskbelly",
@@ -3704,20 +3748,22 @@
     "dungeon": "ST",
     "hubId": "tanaris_gadgetzan",
     "zoneMapId": 1446,
-    "prereqs": [],
+    "prereqs": [
+      3444
+    ],
     "pickup": {
       "npcId": 7771,
       "npcName": "Marvon Rivetseeker",
       "mapId": 1446,
-      "x": 52.6,
-      "y": 45.8
+      "x": 52.7,
+      "y": 45.9
     },
     "turnin": {
-      "npcId": 7771,
-      "npcName": "Marvon Rivetseeker",
-      "mapId": 1446,
-      "x": 52.6,
-      "y": 45.8
+      "npcId": 0,
+      "npcName": "Altar of Hakkar (Sunken Temple)",
+      "mapId": 1435,
+      "x": 70.0,
+      "y": 54.0
     },
     "objectives": [
       {
@@ -3745,20 +3791,22 @@
     "dungeon": "ST",
     "hubId": "tanaris_gadgetzan",
     "zoneMapId": 1446,
-    "prereqs": [],
+    "prereqs": [
+      3444
+    ],
     "pickup": {
       "npcId": 7771,
       "npcName": "Marvon Rivetseeker",
       "mapId": 1446,
-      "x": 52.6,
-      "y": 45.8
+      "x": 52.7,
+      "y": 45.9
     },
     "turnin": {
-      "npcId": 7771,
-      "npcName": "Marvon Rivetseeker",
-      "mapId": 1446,
-      "x": 52.6,
-      "y": 45.8
+      "npcId": 0,
+      "npcName": "Idol of Hakkar (Sunken Temple)",
+      "mapId": 1435,
+      "x": 70.0,
+      "y": 54.0
     },
     "objectives": [
       {
@@ -3828,7 +3876,7 @@
     "hubId": "tanaris_gadgetzan",
     "zoneMapId": 1446,
     "prereqs": [
-      3527
+      4787
     ],
     "pickup": {
       "npcId": 8579,
@@ -3870,17 +3918,19 @@
     "dungeon": "BRD",
     "hubId": "burning_steppes_morgans",
     "zoneMapId": 1428,
-    "prereqs": [],
+    "prereqs": [
+      3801
+    ],
     "pickup": {
       "npcId": 8888,
       "npcName": "Franclorn Forgewright",
       "mapId": 1428,
-      "x": 29.4,
-      "y": 38.2
+      "x": 29.0,
+      "y": 28.9
     },
     "turnin": {
-      "npcId": 8888,
-      "npcName": "Franclorn Forgewright",
+      "npcId": 0,
+      "npcName": "Monument of Franclorn Forgewright (BRD)",
       "mapId": 1428,
       "x": 29.4,
       "y": 38.2
@@ -3916,14 +3966,14 @@
       "npcId": 9540,
       "npcName": "Yuka Screwspigot",
       "mapId": 1428,
-      "x": 66.0,
+      "x": 66.1,
       "y": 22.0
     },
     "turnin": {
       "npcId": 9540,
       "npcName": "Yuka Screwspigot",
       "mapId": 1428,
-      "x": 66.0,
+      "x": 66.1,
       "y": 22.0
     },
     "objectives": [
@@ -3944,7 +3994,7 @@
     "level": 54,
     "minLevel": 50,
     "faction": "B",
-    "xp": 4550,
+    "xp": 5450,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -3970,12 +4020,12 @@
     "objectives": [
       {
         "type": "collect",
-        "text": "Gather Nagmara's love potion ingredients for Blackrock Depths",
-        "mapId": 1428,
-        "x": 29.4,
-        "y": 38.2,
+        "text": "4 Gromsblood, 10 Giant Silver Veins (Azshara), and Nagmara's Filled Vial (Un'Goro)",
+        "mapId": 1447,
+        "x": 50.0,
+        "y": 50.0,
         "mobLevel": 54,
-        "count": 1
+        "count": 15
       }
     ]
   },
@@ -3993,19 +4043,21 @@
     "dungeon": "BRD",
     "hubId": "burning_steppes_morgans",
     "zoneMapId": 1428,
-    "prereqs": [],
+    "prereqs": [
+      4022
+    ],
     "pickup": {
       "npcId": 9459,
       "npcName": "Cyrus Therepentous",
       "mapId": 1428,
-      "x": 95.0,
+      "x": 95.1,
       "y": 31.6
     },
     "turnin": {
       "npcId": 9459,
       "npcName": "Cyrus Therepentous",
       "mapId": 1428,
-      "x": 95.0,
+      "x": 95.1,
       "y": 31.6
     },
     "objectives": [
@@ -4034,7 +4086,9 @@
     "dungeon": "BRD",
     "hubId": "burning_steppes_morgans",
     "zoneMapId": 1428,
-    "prereqs": [],
+    "prereqs": [
+      4262
+    ],
     "pickup": {
       "npcId": 9561,
       "npcName": "Jalinda Sprig",
@@ -4116,7 +4170,9 @@
     "dungeon": "BRD",
     "hubId": "ironforge_city",
     "zoneMapId": 1455,
-    "prereqs": [],
+    "prereqs": [
+      3701
+    ],
     "pickup": {
       "npcId": 2784,
       "npcName": "King Magni Bronzebeard",
@@ -4157,25 +4213,27 @@
     "dungeon": "BRD",
     "hubId": "badlands_kargath",
     "zoneMapId": 1418,
-    "prereqs": [],
+    "prereqs": [
+      3906
+    ],
     "pickup": {
       "npcId": 9080,
       "npcName": "Thunderheart",
       "mapId": 1418,
-      "x": 3.4,
-      "y": 48.2
+      "x": 3.3,
+      "y": 48.3
     },
     "turnin": {
       "npcId": 9080,
       "npcName": "Thunderheart",
       "mapId": 1418,
-      "x": 3.4,
-      "y": 48.2
+      "x": 3.3,
+      "y": 48.3
     },
     "objectives": [
       {
-        "type": "kill",
-        "text": "Lord Incendius slain inside Blackrock Depths",
+        "type": "collect",
+        "text": "Slay Lord Incendius and recover Tablet of Kurniya inside Blackrock Depths",
         "mapId": 1428,
         "x": 29.4,
         "y": 38.2,
@@ -4198,13 +4256,15 @@
     "dungeon": "BRD",
     "hubId": "badlands_kargath",
     "zoneMapId": 1418,
-    "prereqs": [],
+    "prereqs": [
+      3906
+    ],
     "pickup": {
       "npcId": 9081,
       "npcName": "Galamav the Marksman",
       "mapId": 1418,
-      "x": 5.8,
-      "y": 47.6
+      "x": 6.0,
+      "y": 47.7
     },
     "turnin": {
       "npcId": 9020,
@@ -4241,28 +4301,46 @@
     "zoneMapId": 1418,
     "prereqs": [],
     "pickup": {
-      "npcId": 9085,
-      "npcName": "Warlord Goretooth",
+      "npcId": 0,
+      "npcName": "WANTED (Kargath)",
       "mapId": 1418,
-      "x": 5.8,
-      "y": 47.6
+      "x": 3.7,
+      "y": 47.4
     },
     "turnin": {
       "npcId": 9085,
       "npcName": "Warlord Goretooth",
       "mapId": 1418,
       "x": 5.8,
-      "y": 47.6
+      "y": 47.5
     },
     "objectives": [
       {
         "type": "kill",
-        "text": "Dark Iron Dwarves slain inside Blackrock Depths",
+        "text": "Anvilrage Guardsman slain inside Blackrock Depths",
         "mapId": 1428,
         "x": 29.4,
         "y": 38.2,
         "mobLevel": 52,
-        "count": 30
+        "count": 15
+      },
+      {
+        "type": "kill",
+        "text": "Anvilrage Warden slain inside Blackrock Depths",
+        "mapId": 1428,
+        "x": 29.4,
+        "y": 38.2,
+        "mobLevel": 52,
+        "count": 10
+      },
+      {
+        "type": "kill",
+        "text": "Anvilrage Footman slain inside Blackrock Depths",
+        "mapId": 1428,
+        "x": 29.4,
+        "y": 38.2,
+        "mobLevel": 52,
+        "count": 5
       }
     ]
   },
@@ -4283,17 +4361,17 @@
     "prereqs": [],
     "pickup": {
       "npcId": 9078,
-      "npcName": "Vivian Lagrave",
+      "npcName": "Shadowmage Vivian Lagrave",
       "mapId": 1418,
-      "x": 2.8,
-      "y": 45.8
+      "x": 2.9,
+      "y": 47.8
     },
     "turnin": {
       "npcId": 9078,
-      "npcName": "Vivian Lagrave",
+      "npcName": "Shadowmage Vivian Lagrave",
       "mapId": 1418,
-      "x": 2.8,
-      "y": 45.8
+      "x": 2.9,
+      "y": 47.8
     },
     "objectives": [
       {
@@ -4367,15 +4445,15 @@
       "npcId": 11023,
       "npcName": "Weldon Barov",
       "mapId": 1422,
-      "x": 43.4,
-      "y": 83.8
+      "x": 43.5,
+      "y": 83.7
     },
     "turnin": {
       "npcId": 11023,
       "npcName": "Weldon Barov",
       "mapId": 1422,
-      "x": 43.4,
-      "y": 83.8
+      "x": 43.5,
+      "y": 83.7
     },
     "objectives": [
       {
@@ -4401,22 +4479,22 @@
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "SCHOLO",
-    "hubId": "wpl_chillwind",
+    "hubId": "tirisfal_bulwark",
     "zoneMapId": 1420,
     "prereqs": [],
     "pickup": {
       "npcId": 11022,
       "npcName": "Alexi Barov",
       "mapId": 1420,
-      "x": 83.2,
-      "y": 68.8
+      "x": 83.1,
+      "y": 71.6
     },
     "turnin": {
       "npcId": 11022,
       "npcName": "Alexi Barov",
       "mapId": 1420,
-      "x": 83.2,
-      "y": 68.8
+      "x": 83.1,
+      "y": 71.6
     },
     "objectives": [
       {
@@ -4485,7 +4563,9 @@
     "dungeon": "SCHOLO",
     "hubId": "wpl_chillwind",
     "zoneMapId": 1422,
-    "prereqs": [],
+    "prereqs": [
+      5383
+    ],
     "pickup": {
       "npcId": 11063,
       "npcName": "Eva Sarkhoff",
@@ -4526,7 +4606,9 @@
     "dungeon": "SCHOLO",
     "hubId": "wpl_chillwind",
     "zoneMapId": 1422,
-    "prereqs": [],
+    "prereqs": [
+      5465
+    ],
     "pickup": {
       "npcId": 11056,
       "npcName": "Magistrate Marduke",
@@ -4584,8 +4666,8 @@
     },
     "objectives": [
       {
-        "type": "interact",
-        "text": "Place Dawn's Gambit in the Viewing Room of Scholomance",
+        "type": "kill",
+        "text": "Place Dawn's Gambit in the Viewing Room and defeat Vectus inside Scholomance",
         "mapId": 1422,
         "x": 69.0,
         "y": 73.0,
@@ -4608,7 +4690,9 @@
     "dungeon": "STRAT",
     "hubId": "epl_lights_hope",
     "zoneMapId": 1423,
-    "prereqs": [],
+    "prereqs": [
+      5262
+    ],
     "pickup": {
       "npcId": 11039,
       "npcName": "Duke Nicholas Zverenhoff",
@@ -4652,14 +4736,14 @@
     "prereqs": [],
     "pickup": {
       "npcId": 11036,
-      "npcName": "Leonid Barthalomew",
+      "npcName": "Leonid Barthalomew the Revered",
       "mapId": 1423,
       "x": 81.6,
       "y": 58.0
     },
     "turnin": {
       "npcId": 11036,
-      "npcName": "Leonid Barthalomew",
+      "npcName": "Leonid Barthalomew the Revered",
       "mapId": 1423,
       "x": 81.6,
       "y": 58.0
@@ -4682,7 +4766,7 @@
     "level": 60,
     "minLevel": 55,
     "faction": "B",
-    "xp": 8300,
+    "xp": 8550,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -4733,11 +4817,11 @@
     "zoneMapId": 1423,
     "prereqs": [],
     "pickup": {
-      "npcId": 11039,
-      "npcName": "Duke Nicholas Zverenhoff",
+      "npcId": 0,
+      "npcName": "Head of Balnazzar (Stratholme)",
       "mapId": 1423,
-      "x": 81.4,
-      "y": 59.8
+      "x": 30.8,
+      "y": 14.4
     },
     "turnin": {
       "npcId": 11039,
@@ -4774,18 +4858,18 @@
     "zoneMapId": 1423,
     "prereqs": [],
     "pickup": {
-      "npcId": 16116,
-      "npcName": "Archmage Angela Dosantos",
+      "npcId": 11039,
+      "npcName": "Duke Nicholas Zverenhoff",
       "mapId": 1423,
       "x": 81.4,
-      "y": 58.2
+      "y": 59.8
     },
     "turnin": {
-      "npcId": 16116,
-      "npcName": "Archmage Angela Dosantos",
+      "npcId": 11039,
+      "npcName": "Duke Nicholas Zverenhoff",
       "mapId": 1423,
       "x": 81.4,
-      "y": 58.2
+      "y": 59.8
     },
     "objectives": [
       {
@@ -4800,12 +4884,12 @@
     ]
   },
   {
-    "id": 5264,
+    "id": 5213,
     "name": "The Active Agent",
     "level": 60,
     "minLevel": 55,
     "faction": "B",
-    "xp": 6600,
+    "xp": 6850,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -4813,7 +4897,9 @@
     "dungeon": "STRAT",
     "hubId": "epl_lights_hope",
     "zoneMapId": 1423,
-    "prereqs": [],
+    "prereqs": [
+      5212
+    ],
     "pickup": {
       "npcId": 11035,
       "npcName": "Betina Bigglezink",
@@ -4854,7 +4940,9 @@
     "dungeon": "STRAT",
     "hubId": "epl_lights_hope",
     "zoneMapId": 1423,
-    "prereqs": [],
+    "prereqs": [
+      6135
+    ],
     "pickup": {
       "npcId": 11878,
       "npcName": "Nathanos Blightcaller",
@@ -4876,6 +4964,2763 @@
         "mapId": 1423,
         "x": 30.8,
         "y": 14.4,
+        "mobLevel": 60,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 261,
+    "name": "Down the Scarlet Path",
+    "level": 39,
+    "minLevel": 34,
+    "faction": "A",
+    "xp": 3000,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "desolace_nijel",
+    "zoneMapId": 1443,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 1182,
+      "npcName": "Brother Anton",
+      "mapId": 1443,
+      "x": 66.5,
+      "y": 7.9
+    },
+    "turnin": {
+      "npcId": 1182,
+      "npcName": "Brother Anton",
+      "mapId": 1443,
+      "x": 66.5,
+      "y": 7.9
+    },
+    "objectives": [
+      {
+        "type": "kill",
+        "text": "Undead Ravager slain",
+        "mapId": 1443,
+        "x": 59.6,
+        "y": 88.2,
+        "mobLevel": 38,
+        "count": 30
+      }
+    ]
+  },
+  {
+    "id": 1052,
+    "name": "Down the Scarlet Path",
+    "level": 40,
+    "minLevel": 34,
+    "faction": "A",
+    "xp": 1550,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "desolace_nijel",
+    "zoneMapId": 1443,
+    "prereqs": [
+      261
+    ],
+    "pickup": {
+      "npcId": 1182,
+      "npcName": "Brother Anton",
+      "mapId": 1443,
+      "x": 66.5,
+      "y": 7.9
+    },
+    "turnin": {
+      "npcId": 3980,
+      "npcName": "Raleigh the Devout",
+      "mapId": 1424,
+      "x": 51.5,
+      "y": 58.4
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Deliver Brother Anton's Letter of Commendation to Raleigh the Devout in Southshore",
+        "mapId": 1424,
+        "x": 51.5,
+        "y": 58.4,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1719,
+    "name": "The Affray",
+    "level": 30,
+    "minLevel": 30,
+    "faction": "B",
+    "classes": [
+      "Warrior"
+    ],
+    "xp": 2450,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "WHIRLWIND",
+    "hubId": "barrens_ratchet",
+    "zoneMapId": 1413,
+    "prereqs": [
+      1718
+    ],
+    "pickup": {
+      "npcId": 6236,
+      "npcName": "Klannoc Macleod",
+      "mapId": 1413,
+      "x": 68.6,
+      "y": 49.2
+    },
+    "turnin": {
+      "npcId": 6236,
+      "npcName": "Klannoc Macleod",
+      "mapId": 1413,
+      "x": 68.6,
+      "y": 49.2
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Step on the grate to begin the Affray",
+        "mapId": 1413,
+        "x": 68.6,
+        "y": 48.7,
+        "mobLevel": 30,
+        "count": 1
+      },
+      {
+        "type": "kill",
+        "text": "Big Will slain",
+        "mapId": 1413,
+        "x": 68.6,
+        "y": 48.7,
+        "mobLevel": 33,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1712,
+    "name": "Cyclonian",
+    "level": 40,
+    "minLevel": 30,
+    "faction": "B",
+    "classes": [
+      "Warrior"
+    ],
+    "xp": 2350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "dungeon": "WHIRLWIND",
+    "hubId": "alterac_dalaran",
+    "zoneMapId": 1416,
+    "prereqs": [
+      1791
+    ],
+    "pickup": {
+      "npcId": 6176,
+      "npcName": "Bath'rah the Windwatcher",
+      "mapId": 1416,
+      "x": 80.5,
+      "y": 66.9
+    },
+    "turnin": {
+      "npcId": 6176,
+      "npcName": "Bath'rah the Windwatcher",
+      "mapId": 1416,
+      "x": 80.5,
+      "y": 66.9
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "30 Bloodscalp Tusks, 8 Liferoot, and Essence of the Exile",
+        "mapId": 1417,
+        "x": 50.0,
+        "y": 50.0,
+        "mobLevel": 38,
+        "count": 39
+      }
+    ]
+  },
+  {
+    "id": 1713,
+    "name": "The Summoning",
+    "level": 40,
+    "minLevel": 30,
+    "faction": "B",
+    "classes": [
+      "Warrior"
+    ],
+    "xp": 2350,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "WHIRLWIND",
+    "hubId": "alterac_dalaran",
+    "zoneMapId": 1416,
+    "prereqs": [
+      1712
+    ],
+    "pickup": {
+      "npcId": 6176,
+      "npcName": "Bath'rah the Windwatcher",
+      "mapId": 1416,
+      "x": 80.5,
+      "y": 66.9
+    },
+    "turnin": {
+      "npcId": 6176,
+      "npcName": "Bath'rah the Windwatcher",
+      "mapId": 1416,
+      "x": 80.5,
+      "y": 66.9
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Summon and slay Cyclonian for Whirlwind Heart",
+        "mapId": 1416,
+        "x": 80.5,
+        "y": 66.9,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1792,
+    "name": "Whirlwind Weapon",
+    "level": 40,
+    "minLevel": 30,
+    "faction": "B",
+    "classes": [
+      "Warrior"
+    ],
+    "xp": 2350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "WHIRLWIND",
+    "hubId": "alterac_dalaran",
+    "zoneMapId": 1416,
+    "prereqs": [
+      1713
+    ],
+    "pickup": {
+      "npcId": 6176,
+      "npcName": "Bath'rah the Windwatcher",
+      "mapId": 1416,
+      "x": 80.5,
+      "y": 66.9
+    },
+    "turnin": {
+      "npcId": 6176,
+      "npcName": "Bath'rah the Windwatcher",
+      "mapId": 1416,
+      "x": 80.5,
+      "y": 66.9
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Claim your Whirlwind Weapon from Bath'rah the Windwatcher",
+        "mapId": 1416,
+        "x": 80.5,
+        "y": 66.9,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 583,
+    "name": "Welcome to the Jungle",
+    "level": 30,
+    "minLevel": 28,
+    "faction": "B",
+    "xp": 245,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "stv_nesingwary",
+    "zoneMapId": 1434,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 716,
+      "npcName": "Barnil Stonepot",
+      "mapId": 1434,
+      "x": 35.7,
+      "y": 10.5
+    },
+    "turnin": {
+      "npcId": 715,
+      "npcName": "Hemet Nesingwary",
+      "mapId": 1434,
+      "x": 35.7,
+      "y": 10.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Hemet Nesingwary",
+        "mapId": 1434,
+        "x": 35.7,
+        "y": 10.8,
+        "mobLevel": 30,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 2933,
+    "name": "Venom Bottles",
+    "level": 43,
+    "minLevel": 40,
+    "faction": "H",
+    "xp": 3600,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_revantusk",
+    "zoneMapId": 1425,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 0,
+      "npcName": "Venom Bottle (Witherbark Village)",
+      "mapId": 1425,
+      "x": 23.5,
+      "y": 58.8
+    },
+    "turnin": {
+      "npcId": 2216,
+      "npcName": "Apothecary Lydon",
+      "mapId": 1424,
+      "x": 61.4,
+      "y": 19.1
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Bring a Venom Bottle to Apothecary Lydon in Tarren Mill",
+        "mapId": 1424,
+        "x": 61.4,
+        "y": 19.1,
+        "mobLevel": 43,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 2934,
+    "name": "Undamaged Venom Sac",
+    "level": 45,
+    "minLevel": 40,
+    "faction": "H",
+    "xp": 3900,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hillsbrad_tarrenmill",
+    "zoneMapId": 1424,
+    "prereqs": [
+      2933
+    ],
+    "pickup": {
+      "npcId": 2216,
+      "npcName": "Apothecary Lydon",
+      "mapId": 1424,
+      "x": 61.4,
+      "y": 19.1
+    },
+    "turnin": {
+      "npcId": 2216,
+      "npcName": "Apothecary Lydon",
+      "mapId": 1424,
+      "x": 61.4,
+      "y": 19.1
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Undamaged Venom Sac from Witherbark Broodguards in The Hinterlands",
+        "mapId": 1425,
+        "x": 33.6,
+        "y": 70.1,
+        "mobLevel": 45,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 2935,
+    "name": "Consult Master Gadrin",
+    "level": 45,
+    "minLevel": 40,
+    "faction": "H",
+    "xp": 2900,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "hubId": "hillsbrad_tarrenmill",
+    "zoneMapId": 1424,
+    "prereqs": [
+      2934
+    ],
+    "pickup": {
+      "npcId": 2216,
+      "npcName": "Apothecary Lydon",
+      "mapId": 1424,
+      "x": 61.4,
+      "y": 19.1
+    },
+    "turnin": {
+      "npcId": 3188,
+      "npcName": "Master Gadrin",
+      "mapId": 1411,
+      "x": 56.0,
+      "y": 74.7
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Master Gadrin in Sen'jin Village, Durotar",
+        "mapId": 1411,
+        "x": 56.0,
+        "y": 74.7,
+        "mobLevel": 45,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 2988,
+    "name": "Witherbark Cages",
+    "level": 45,
+    "minLevel": 40,
+    "faction": "A",
+    "xp": 3900,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_aerie",
+    "zoneMapId": 1425,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 5636,
+      "npcName": "Gryphon Master Talonaxe",
+      "mapId": 1425,
+      "x": 9.8,
+      "y": 44.5
+    },
+    "turnin": {
+      "npcId": 5636,
+      "npcName": "Gryphon Master Talonaxe",
+      "mapId": 1425,
+      "x": 9.8,
+      "y": 44.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Check First Witherbark Cage",
+        "mapId": 1425,
+        "x": 23.3,
+        "y": 58.8,
+        "mobLevel": 45,
+        "count": 1
+      },
+      {
+        "type": "interact",
+        "text": "Check Second Witherbark Cage",
+        "mapId": 1425,
+        "x": 23.1,
+        "y": 58.8,
+        "mobLevel": 45,
+        "count": 1
+      },
+      {
+        "type": "interact",
+        "text": "Check Third Witherbark Cage",
+        "mapId": 1425,
+        "x": 32.0,
+        "y": 57.3,
+        "mobLevel": 45,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 2989,
+    "name": "The Altar of Zul",
+    "level": 48,
+    "minLevel": 40,
+    "faction": "A",
+    "xp": 4400,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_aerie",
+    "zoneMapId": 1425,
+    "prereqs": [
+      2988
+    ],
+    "pickup": {
+      "npcId": 5636,
+      "npcName": "Gryphon Master Talonaxe",
+      "mapId": 1425,
+      "x": 9.8,
+      "y": 44.5
+    },
+    "turnin": {
+      "npcId": 5636,
+      "npcName": "Gryphon Master Talonaxe",
+      "mapId": 1425,
+      "x": 9.8,
+      "y": 44.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Search the Altar of Zul in The Hinterlands",
+        "mapId": 1425,
+        "x": 49.0,
+        "y": 68.7,
+        "mobLevel": 48,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 2990,
+    "name": "Thadius Grimshade",
+    "level": 47,
+    "minLevel": 40,
+    "faction": "A",
+    "xp": 2100,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_aerie",
+    "zoneMapId": 1425,
+    "prereqs": [
+      2989
+    ],
+    "pickup": {
+      "npcId": 5636,
+      "npcName": "Gryphon Master Talonaxe",
+      "mapId": 1425,
+      "x": 9.8,
+      "y": 44.5
+    },
+    "turnin": {
+      "npcId": 8022,
+      "npcName": "Thadius Grimshade",
+      "mapId": 1419,
+      "x": 66.9,
+      "y": 19.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Bring Sharpbeak's Feather to Thadius Grimshade in Nethergarde Keep",
+        "mapId": 1419,
+        "x": 66.9,
+        "y": 19.5,
+        "mobLevel": 47,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1418,
+    "name": "Neeka Bloodscar",
+    "level": 35,
+    "minLevel": 30,
+    "faction": "H",
+    "xp": 1350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "swamp_stonard",
+    "zoneMapId": 1435,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 5476,
+      "npcName": "Helgrum the Swift",
+      "mapId": 1435,
+      "x": 47.7,
+      "y": 55.2
+    },
+    "turnin": {
+      "npcId": 5394,
+      "npcName": "Neeka Bloodscar",
+      "mapId": 1418,
+      "x": 6.5,
+      "y": 47.2
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Neeka Bloodscar in Kargath, Badlands",
+        "mapId": 1418,
+        "x": 6.5,
+        "y": 47.2,
+        "mobLevel": 35,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1424,
+    "name": "Pool of Tears",
+    "level": 43,
+    "minLevel": 38,
+    "faction": "H",
+    "xp": 4450,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "swamp_stonard",
+    "zoneMapId": 1435,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 5395,
+      "npcName": "Fel'zerul",
+      "mapId": 1435,
+      "x": 47.9,
+      "y": 54.8
+    },
+    "turnin": {
+      "npcId": 5395,
+      "npcName": "Fel'zerul",
+      "mapId": 1435,
+      "x": 47.9,
+      "y": 54.8
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Atal'ai Artifact around the Pool of Tears",
+        "mapId": 1435,
+        "x": 69.9,
+        "y": 53.7,
+        "mobLevel": 43,
+        "count": 10
+      }
+    ]
+  },
+  {
+    "id": 1429,
+    "name": "The Atal'ai Exile",
+    "level": 44,
+    "minLevel": 38,
+    "faction": "H",
+    "xp": 3750,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "swamp_stonard",
+    "zoneMapId": 1435,
+    "prereqs": [
+      1424
+    ],
+    "pickup": {
+      "npcId": 5395,
+      "npcName": "Fel'zerul",
+      "mapId": 1435,
+      "x": 47.9,
+      "y": 54.8
+    },
+    "turnin": {
+      "npcId": 5598,
+      "npcName": "Atal'ai Exile",
+      "mapId": 1425,
+      "x": 33.8,
+      "y": 75.2
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Deliver Bundle of Atal'ai Artifacts to the Atal'ai Exile in The Hinterlands",
+        "mapId": 1425,
+        "x": 33.8,
+        "y": 75.2,
+        "mobLevel": 44,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1444,
+    "name": "Return to Fel'Zerul",
+    "level": 44,
+    "minLevel": 38,
+    "faction": "H",
+    "xp": 3750,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_revantusk",
+    "zoneMapId": 1425,
+    "prereqs": [
+      1429
+    ],
+    "pickup": {
+      "npcId": 5598,
+      "npcName": "Atal'ai Exile",
+      "mapId": 1425,
+      "x": 33.8,
+      "y": 75.2
+    },
+    "turnin": {
+      "npcId": 5395,
+      "npcName": "Fel'zerul",
+      "mapId": 1435,
+      "x": 47.9,
+      "y": 54.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Return to Fel'zerul in Stonard",
+        "mapId": 1435,
+        "x": 47.9,
+        "y": 54.8,
+        "mobLevel": 44,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1448,
+    "name": "In Search of The Temple",
+    "level": 43,
+    "minLevel": 38,
+    "faction": "A",
+    "xp": 3600,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "stormwind_city",
+    "zoneMapId": 1453,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 5384,
+      "npcName": "Brohann Caskbelly",
+      "mapId": 1453,
+      "x": 64.2,
+      "y": 20.8
+    },
+    "turnin": {
+      "npcId": 5384,
+      "npcName": "Brohann Caskbelly",
+      "mapId": 1453,
+      "x": 64.2,
+      "y": 20.8
+    },
+    "objectives": [
+      {
+        "type": "explore",
+        "text": "Search for the Temple of Atal'Hakkar in Swamp of Sorrows",
+        "mapId": 1435,
+        "x": 70.0,
+        "y": 54.0,
+        "mobLevel": 43,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1449,
+    "name": "To The Hinterlands",
+    "level": 43,
+    "minLevel": 38,
+    "faction": "A",
+    "xp": 1800,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "stormwind_city",
+    "zoneMapId": 1453,
+    "prereqs": [
+      1448
+    ],
+    "pickup": {
+      "npcId": 5384,
+      "npcName": "Brohann Caskbelly",
+      "mapId": 1453,
+      "x": 64.2,
+      "y": 20.8
+    },
+    "turnin": {
+      "npcId": 5635,
+      "npcName": "Falstad Wildhammer",
+      "mapId": 1425,
+      "x": 11.9,
+      "y": 46.7
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Falstad Wildhammer at Aerie Peak in The Hinterlands",
+        "mapId": 1425,
+        "x": 11.9,
+        "y": 46.7,
+        "mobLevel": 43,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1450,
+    "name": "Gryphon Master Talonaxe",
+    "level": 43,
+    "minLevel": 38,
+    "faction": "A",
+    "xp": 900,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_aerie",
+    "zoneMapId": 1425,
+    "prereqs": [
+      1449
+    ],
+    "pickup": {
+      "npcId": 5635,
+      "npcName": "Falstad Wildhammer",
+      "mapId": 1425,
+      "x": 11.9,
+      "y": 46.7
+    },
+    "turnin": {
+      "npcId": 5636,
+      "npcName": "Gryphon Master Talonaxe",
+      "mapId": 1425,
+      "x": 9.8,
+      "y": 44.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Gryphon Master Talonaxe at Aerie Peak",
+        "mapId": 1425,
+        "x": 9.8,
+        "y": 44.5,
+        "mobLevel": 43,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1451,
+    "name": "Rhapsody Shindigger",
+    "level": 43,
+    "minLevel": 38,
+    "faction": "A",
+    "xp": 1800,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_aerie",
+    "zoneMapId": 1425,
+    "prereqs": [
+      1450
+    ],
+    "pickup": {
+      "npcId": 5636,
+      "npcName": "Gryphon Master Talonaxe",
+      "mapId": 1425,
+      "x": 9.8,
+      "y": 44.5
+    },
+    "turnin": {
+      "npcId": 5634,
+      "npcName": "Rhapsody Shindigger",
+      "mapId": 1425,
+      "x": 26.9,
+      "y": 48.6
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Rhapsody Shindigger in The Hinterlands",
+        "mapId": 1425,
+        "x": 26.9,
+        "y": 48.6,
+        "mobLevel": 43,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1452,
+    "name": "Rhapsody's Kalimdor Kocktail",
+    "level": 43,
+    "minLevel": 38,
+    "faction": "A",
+    "xp": 3600,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_aerie",
+    "zoneMapId": 1425,
+    "prereqs": [
+      1451
+    ],
+    "pickup": {
+      "npcId": 5634,
+      "npcName": "Rhapsody Shindigger",
+      "mapId": 1425,
+      "x": 26.9,
+      "y": 48.6
+    },
+    "turnin": {
+      "npcId": 5634,
+      "npcName": "Rhapsody Shindigger",
+      "mapId": 1425,
+      "x": 26.9,
+      "y": 48.6
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "3 Roc Gizzards (Tanaris), 3 Groddoc Livers & 3 Ironfur Livers (Feralas)",
+        "mapId": 1444,
+        "x": 55.0,
+        "y": 50.0,
+        "mobLevel": 43,
+        "count": 9
+      }
+    ]
+  },
+  {
+    "id": 1469,
+    "name": "Rhapsody's Tale",
+    "level": 43,
+    "minLevel": 38,
+    "faction": "A",
+    "xp": 2700,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "hinterlands_aerie",
+    "zoneMapId": 1425,
+    "prereqs": [
+      1452
+    ],
+    "pickup": {
+      "npcId": 5634,
+      "npcName": "Rhapsody Shindigger",
+      "mapId": 1425,
+      "x": 26.9,
+      "y": 48.6
+    },
+    "turnin": {
+      "npcId": 5384,
+      "npcName": "Brohann Caskbelly",
+      "mapId": 1453,
+      "x": 64.2,
+      "y": 20.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Bring the Atal'ai Tablet Fragment to Brohann Caskbelly in Stormwind",
+        "mapId": 1453,
+        "x": 64.2,
+        "y": 20.8,
+        "mobLevel": 43,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 3444,
+    "name": "The Stone Circle",
+    "level": 51,
+    "minLevel": 46,
+    "faction": "B",
+    "xp": 4700,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 7771,
+      "npcName": "Marvon Rivetseeker",
+      "mapId": 1446,
+      "x": 52.7,
+      "y": 45.9
+    },
+    "turnin": {
+      "npcId": 7771,
+      "npcName": "Marvon Rivetseeker",
+      "mapId": 1446,
+      "x": 52.7,
+      "y": 45.9
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Retrieve the Stone Circle from Marvon's Chest in Ratchet",
+        "mapId": 1413,
+        "x": 62.5,
+        "y": 38.5,
+        "mobLevel": 51,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4787,
+    "name": "The Ancient Egg",
+    "level": 50,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 5900,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [
+      3527
+    ],
+    "pickup": {
+      "npcId": 8579,
+      "npcName": "Yeh'kinya",
+      "mapId": 1446,
+      "x": 67.0,
+      "y": 22.4
+    },
+    "turnin": {
+      "npcId": 8579,
+      "npcName": "Yeh'kinya",
+      "mapId": 1446,
+      "x": 67.0,
+      "y": 22.4
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Collect the Ancient Egg from the cave atop Jintha'Alor in The Hinterlands",
+        "mapId": 1425,
+        "x": 57.6,
+        "y": 86.7,
+        "mobLevel": 50,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 3702,
+    "name": "The Smoldering Ruins of Thaurissan",
+    "level": 54,
+    "minLevel": 50,
+    "faction": "A",
+    "xp": 550,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "ironforge_city",
+    "zoneMapId": 1455,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 8879,
+      "npcName": "Royal Historian Archesonus",
+      "mapId": 1455,
+      "x": 38.5,
+      "y": 55.3
+    },
+    "turnin": {
+      "npcId": 8879,
+      "npcName": "Royal Historian Archesonus",
+      "mapId": 1455,
+      "x": 38.5,
+      "y": 55.3
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Listen to Royal Historian Archesonus in Ironforge",
+        "mapId": 1455,
+        "x": 38.5,
+        "y": 55.3,
+        "mobLevel": 54,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 3701,
+    "name": "The Smoldering Ruins of Thaurissan",
+    "level": 54,
+    "minLevel": 50,
+    "faction": "A",
+    "xp": 5450,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "ironforge_city",
+    "zoneMapId": 1455,
+    "prereqs": [
+      3702
+    ],
+    "pickup": {
+      "npcId": 8879,
+      "npcName": "Royal Historian Archesonus",
+      "mapId": 1455,
+      "x": 38.5,
+      "y": 55.3
+    },
+    "turnin": {
+      "npcId": 8879,
+      "npcName": "Royal Historian Archesonus",
+      "mapId": 1455,
+      "x": 38.5,
+      "y": 55.3
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Information Recovered from Thaurissan Relics in Burning Steppes",
+        "mapId": 1428,
+        "x": 65.0,
+        "y": 40.0,
+        "mobLevel": 54,
+        "count": 12
+      }
+    ]
+  },
+  {
+    "id": 4342,
+    "name": "Kharan's Tale",
+    "level": 59,
+    "minLevel": 50,
+    "faction": "A",
+    "xp": 1600,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "BRD",
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [
+      4341
+    ],
+    "pickup": {
+      "npcId": 9021,
+      "npcName": "Kharan Mighthammer",
+      "mapId": 1428,
+      "x": 29.4,
+      "y": 38.2
+    },
+    "turnin": {
+      "npcId": 9021,
+      "npcName": "Kharan Mighthammer",
+      "mapId": 1428,
+      "x": 29.4,
+      "y": 38.2
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Listen to Kharan Mighthammer's story inside Blackrock Depths",
+        "mapId": 1428,
+        "x": 29.4,
+        "y": 38.2,
+        "mobLevel": 56,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4361,
+    "name": "The Bearer of Bad News",
+    "level": 59,
+    "minLevel": 50,
+    "faction": "A",
+    "xp": 6400,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "BRD",
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [
+      4342
+    ],
+    "pickup": {
+      "npcId": 9021,
+      "npcName": "Kharan Mighthammer",
+      "mapId": 1428,
+      "x": 29.4,
+      "y": 38.2
+    },
+    "turnin": {
+      "npcId": 2784,
+      "npcName": "King Magni Bronzebeard",
+      "mapId": 1455,
+      "x": 39.1,
+      "y": 56.1
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Deliver the bad news to King Magni Bronzebeard in Ironforge",
+        "mapId": 1455,
+        "x": 39.1,
+        "y": 56.1,
+        "mobLevel": 59,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 3906,
+    "name": "Disharmony of Flame",
+    "level": 52,
+    "minLevel": 48,
+    "faction": "H",
+    "xp": 5100,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "BRD",
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 9080,
+      "npcName": "Thunderheart",
+      "mapId": 1418,
+      "x": 3.3,
+      "y": 48.3
+    },
+    "turnin": {
+      "npcId": 9080,
+      "npcName": "Thunderheart",
+      "mapId": 1418,
+      "x": 3.3,
+      "y": 48.3
+    },
+    "objectives": [
+      {
+        "type": "kill",
+        "text": "Overmaster Pyron slain outside Blackrock Depths",
+        "mapId": 1427,
+        "x": 25.0,
+        "y": 76.0,
+        "mobLevel": 52,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 3982,
+    "name": "What Is Going On?",
+    "level": 54,
+    "minLevel": 48,
+    "faction": "H",
+    "xp": 4350,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "BRD",
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [
+      3981
+    ],
+    "pickup": {
+      "npcId": 9020,
+      "npcName": "Commander Gor'shak",
+      "mapId": 1428,
+      "x": 29.4,
+      "y": 38.2
+    },
+    "turnin": {
+      "npcId": 9020,
+      "npcName": "Commander Gor'shak",
+      "mapId": 1428,
+      "x": 29.4,
+      "y": 38.2
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Defend Commander Gor'shak inside Blackrock Depths",
+        "mapId": 1428,
+        "x": 29.4,
+        "y": 38.2,
+        "mobLevel": 54,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4001,
+    "name": "What Is Going On?",
+    "level": 54,
+    "minLevel": 48,
+    "faction": "H",
+    "xp": 6800,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "BRD",
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [
+      3982
+    ],
+    "pickup": {
+      "npcId": 9020,
+      "npcName": "Commander Gor'shak",
+      "mapId": 1428,
+      "x": 29.4,
+      "y": 38.2
+    },
+    "turnin": {
+      "npcId": 4949,
+      "npcName": "Thrall",
+      "mapId": 1454,
+      "x": 31.7,
+      "y": 37.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Kharan Mighthammer in Blackrock Depths and report to Thrall",
+        "mapId": 1428,
+        "x": 29.4,
+        "y": 38.2,
+        "mobLevel": 54,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4002,
+    "name": "The Eastern Kingdom",
+    "level": 54,
+    "minLevel": 48,
+    "faction": "H",
+    "xp": 550,
+    "isDungeon": true,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "BRD",
+    "hubId": "orgrimmar_city",
+    "zoneMapId": 1454,
+    "prereqs": [
+      4001
+    ],
+    "pickup": {
+      "npcId": 4949,
+      "npcName": "Thrall",
+      "mapId": 1454,
+      "x": 31.7,
+      "y": 37.8
+    },
+    "turnin": {
+      "npcId": 4949,
+      "npcName": "Thrall",
+      "mapId": 1454,
+      "x": 31.7,
+      "y": 37.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Thrall in Orgrimmar",
+        "mapId": 1454,
+        "x": 31.7,
+        "y": 37.8,
+        "mobLevel": 54,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4003,
+    "name": "The Royal Rescue",
+    "level": 59,
+    "minLevel": 48,
+    "faction": "H",
+    "xp": 8050,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "BRD",
+    "hubId": "orgrimmar_city",
+    "zoneMapId": 1454,
+    "prereqs": [
+      4002
+    ],
+    "pickup": {
+      "npcId": 4949,
+      "npcName": "Thrall",
+      "mapId": 1454,
+      "x": 31.7,
+      "y": 37.8
+    },
+    "turnin": {
+      "npcId": 8929,
+      "npcName": "Princess Moira Bronzebeard",
+      "mapId": 1428,
+      "x": 29.2,
+      "y": 37.8
+    },
+    "objectives": [
+      {
+        "type": "kill",
+        "text": "Emperor Dagran Thaurissan slain inside Blackrock Depths",
+        "mapId": 1428,
+        "x": 29.2,
+        "y": 37.8,
+        "mobLevel": 59,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 3801,
+    "name": "Dark Iron Legacy",
+    "level": 52,
+    "minLevel": 48,
+    "faction": "B",
+    "xp": 510,
+    "isDungeon": true,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "BRD",
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 8888,
+      "npcName": "Franclorn Forgewright",
+      "mapId": 1428,
+      "x": 29.0,
+      "y": 28.9
+    },
+    "turnin": {
+      "npcId": 8888,
+      "npcName": "Franclorn Forgewright",
+      "mapId": 1428,
+      "x": 29.0,
+      "y": 28.9
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Franclorn Forgewright (as a ghost) in Blackrock Mountain",
+        "mapId": 1428,
+        "x": 29.0,
+        "y": 28.9,
+        "mobLevel": 52,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4022,
+    "name": "A Taste of Flame",
+    "level": 54,
+    "minLevel": 52,
+    "faction": "B",
+    "xp": 5450,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 9459,
+      "npcName": "Cyrus Therepentous",
+      "mapId": 1428,
+      "x": 95.1,
+      "y": 31.6
+    },
+    "turnin": {
+      "npcId": 9459,
+      "npcName": "Cyrus Therepentous",
+      "mapId": 1428,
+      "x": 95.1,
+      "y": 31.6
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Show Cyrus Therepentous the Black Dragonflight Molt",
+        "mapId": 1428,
+        "x": 95.1,
+        "y": 31.6,
+        "mobLevel": 54,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 4262,
+    "name": "Overmaster Pyron",
+    "level": 52,
+    "minLevel": 48,
+    "faction": "A",
+    "xp": 5100,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "BRD",
+    "hubId": "burning_steppes_morgans",
+    "zoneMapId": 1428,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 9561,
+      "npcName": "Jalinda Sprig",
+      "mapId": 1428,
+      "x": 85.4,
+      "y": 70.1
+    },
+    "turnin": {
+      "npcId": 9561,
+      "npcName": "Jalinda Sprig",
+      "mapId": 1428,
+      "x": 85.4,
+      "y": 70.1
+    },
+    "objectives": [
+      {
+        "type": "kill",
+        "text": "Overmaster Pyron slain outside Blackrock Depths",
+        "mapId": 1427,
+        "x": 25.0,
+        "y": 76.0,
+        "mobLevel": 52,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5244,
+    "name": "The Ruins of Kel'Theril",
+    "level": 56,
+    "minLevel": 53,
+    "faction": "A",
+    "xp": 575,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "winterspring_everlook",
+    "zoneMapId": 1452,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 11079,
+      "npcName": "Wynd Nightchaser",
+      "mapId": 1452,
+      "x": 52.0,
+      "y": 30.4
+    },
+    "turnin": {
+      "npcId": 10307,
+      "npcName": "Jaron Stoneshaper",
+      "mapId": 1452,
+      "x": 52.1,
+      "y": 30.4
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Jaron Stoneshaper in Starfall Village",
+        "mapId": 1452,
+        "x": 52.1,
+        "y": 30.4,
+        "mobLevel": 56,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1149,
+    "name": "Test of Faith",
+    "level": 26,
+    "minLevel": 25,
+    "faction": "H",
+    "xp": 1050,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "thousand_needles_freewind",
+    "zoneMapId": 1441,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 2986,
+      "npcName": "Dorn Plainstalker",
+      "mapId": 1441,
+      "x": 53.9,
+      "y": 41.5
+    },
+    "turnin": {
+      "npcId": 2986,
+      "npcName": "Dorn Plainstalker",
+      "mapId": 1441,
+      "x": 53.9,
+      "y": 41.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Leap from the planks overlooking Thousand Needles",
+        "mapId": 1441,
+        "x": 53.9,
+        "y": 41.5,
+        "mobLevel": 26,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1150,
+    "name": "Test of Endurance",
+    "level": 30,
+    "minLevel": 25,
+    "faction": "H",
+    "xp": 2400,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "hubId": "thousand_needles_freewind",
+    "zoneMapId": 1441,
+    "prereqs": [
+      1149
+    ],
+    "pickup": {
+      "npcId": 2986,
+      "npcName": "Dorn Plainstalker",
+      "mapId": 1441,
+      "x": 53.9,
+      "y": 41.5
+    },
+    "turnin": {
+      "npcId": 2986,
+      "npcName": "Dorn Plainstalker",
+      "mapId": 1441,
+      "x": 53.9,
+      "y": 41.5
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Grenka's Claw from Grenka Bloodscreech in Roguefeather Den",
+        "mapId": 1441,
+        "x": 26.0,
+        "y": 55.0,
+        "mobLevel": 30,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1151,
+    "name": "Test of Strength",
+    "level": 30,
+    "minLevel": 25,
+    "faction": "H",
+    "xp": 3050,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "hubId": "thousand_needles_freewind",
+    "zoneMapId": 1441,
+    "prereqs": [
+      1150
+    ],
+    "pickup": {
+      "npcId": 2986,
+      "npcName": "Dorn Plainstalker",
+      "mapId": 1441,
+      "x": 53.9,
+      "y": 41.5
+    },
+    "turnin": {
+      "npcId": 2986,
+      "npcName": "Dorn Plainstalker",
+      "mapId": 1441,
+      "x": 53.9,
+      "y": 41.5
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Fragments of Rok'Alim from Rok'Alim the Pounder",
+        "mapId": 1441,
+        "x": 31.0,
+        "y": 36.0,
+        "mobLevel": 30,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1152,
+    "name": "Test of Lore",
+    "level": 30,
+    "minLevel": 25,
+    "faction": "H",
+    "xp": 1200,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "thousand_needles_freewind",
+    "zoneMapId": 1441,
+    "prereqs": [
+      1151
+    ],
+    "pickup": {
+      "npcId": 2986,
+      "npcName": "Dorn Plainstalker",
+      "mapId": 1441,
+      "x": 53.9,
+      "y": 41.5
+    },
+    "turnin": {
+      "npcId": 4489,
+      "npcName": "Braug Dimspirit",
+      "mapId": 1442,
+      "x": 78.8,
+      "y": 45.7
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Find Braug Dimspirit near Talondeep Path in Stonetalon Mountains",
+        "mapId": 1442,
+        "x": 78.8,
+        "y": 45.7,
+        "mobLevel": 30,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1154,
+    "name": "Test of Lore",
+    "level": 30,
+    "minLevel": 25,
+    "faction": "H",
+    "xp": 1850,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "stonetalon_sunrock",
+    "zoneMapId": 1442,
+    "prereqs": [
+      1152
+    ],
+    "pickup": {
+      "npcId": 4489,
+      "npcName": "Braug Dimspirit",
+      "mapId": 1442,
+      "x": 78.8,
+      "y": 45.7
+    },
+    "turnin": {
+      "npcId": 4489,
+      "npcName": "Braug Dimspirit",
+      "mapId": 1442,
+      "x": 78.8,
+      "y": 45.7
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Legacy of the Aspects in Dor'danil Barrow Den, Ashenvale",
+        "mapId": 1440,
+        "x": 75.5,
+        "y": 75.0,
+        "mobLevel": 30,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 6627,
+    "name": "Test of Lore",
+    "level": 30,
+    "minLevel": 25,
+    "faction": "H",
+    "xp": 250,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "stonetalon_sunrock",
+    "zoneMapId": 1442,
+    "prereqs": [
+      1154
+    ],
+    "pickup": {
+      "npcId": 4489,
+      "npcName": "Braug Dimspirit",
+      "mapId": 1442,
+      "x": 78.8,
+      "y": 45.7
+    },
+    "turnin": {
+      "npcId": 4489,
+      "npcName": "Braug Dimspirit",
+      "mapId": 1442,
+      "x": 78.8,
+      "y": 45.7
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Answer Braug Dimspirit's question",
+        "mapId": 1442,
+        "x": 78.8,
+        "y": 45.7,
+        "mobLevel": 30,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1159,
+    "name": "Test of Lore",
+    "level": 30,
+    "minLevel": 25,
+    "faction": "H",
+    "xp": 950,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "stonetalon_sunrock",
+    "zoneMapId": 1442,
+    "prereqs": [
+      6627
+    ],
+    "pickup": {
+      "npcId": 4489,
+      "npcName": "Braug Dimspirit",
+      "mapId": 1442,
+      "x": 78.8,
+      "y": 45.7
+    },
+    "turnin": {
+      "npcId": 4488,
+      "npcName": "Parqual Fintallas",
+      "mapId": 1458,
+      "x": 57.8,
+      "y": 65.4
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Find Parqual Fintallas in Undercity",
+        "mapId": 1458,
+        "x": 57.8,
+        "y": 65.4,
+        "mobLevel": 30,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 3523,
+    "name": "Scourge of the Downs",
+    "level": 37,
+    "minLevel": 32,
+    "faction": "B",
+    "xp": 290,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "RFD",
+    "hubId": "barrens_taurajo",
+    "zoneMapId": 1413,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 8516,
+      "npcName": "Belnistrasz",
+      "mapId": 1413,
+      "x": 48.9,
+      "y": 95.3
+    },
+    "turnin": {
+      "npcId": 8516,
+      "npcName": "Belnistrasz",
+      "mapId": 1413,
+      "x": 48.9,
+      "y": 95.3
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Belnistrasz inside Razorfen Downs and return his Oathstone",
+        "mapId": 1413,
+        "x": 48.9,
+        "y": 95.3,
+        "mobLevel": 37,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 6521,
+    "name": "An Unholy Alliance",
+    "level": 36,
+    "minLevel": 28,
+    "faction": "H",
+    "xp": 5250,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "RFD",
+    "hubId": "undercity_city",
+    "zoneMapId": 1458,
+    "prereqs": [
+      6522
+    ],
+    "pickup": {
+      "npcId": 2425,
+      "npcName": "Varimathras",
+      "mapId": 1458,
+      "x": 56.2,
+      "y": 92.2
+    },
+    "turnin": {
+      "npcId": 2425,
+      "npcName": "Varimathras",
+      "mapId": 1458,
+      "x": 56.2,
+      "y": 92.2
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Ambassador Malcin's Head outside Razorfen Downs",
+        "mapId": 1413,
+        "x": 48.9,
+        "y": 95.3,
+        "mobLevel": 36,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 2500,
+    "name": "Badlands Reagent Run",
+    "level": 39,
+    "minLevel": 36,
+    "faction": "A",
+    "xp": 3000,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "loch_modan_thelsamar",
+    "zoneMapId": 1432,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 1470,
+      "npcName": "Ghak Healtouch",
+      "mapId": 1432,
+      "x": 37.1,
+      "y": 49.4
+    },
+    "turnin": {
+      "npcId": 1470,
+      "npcName": "Ghak Healtouch",
+      "mapId": 1432,
+      "x": 37.1,
+      "y": 49.4
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "5 Buzzard Gizzards, 10 Crag Coyote Fangs, 5 Rock Elemental Shards in Badlands",
+        "mapId": 1418,
+        "x": 38.0,
+        "y": 60.0,
+        "mobLevel": 38,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "id": 2258,
+    "name": "Badlands Reagent Run",
+    "level": 39,
+    "minLevel": 36,
+    "faction": "H",
+    "xp": 3000,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 6868,
+      "npcName": "Jarkal Mossmeld",
+      "mapId": 1418,
+      "x": 2.4,
+      "y": 46.1
+    },
+    "turnin": {
+      "npcId": 6868,
+      "npcName": "Jarkal Mossmeld",
+      "mapId": 1418,
+      "x": 2.4,
+      "y": 46.1
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "5 Buzzard Gizzards, 10 Crag Coyote Fangs, 5 Rock Elemental Shards in Badlands",
+        "mapId": 1418,
+        "x": 38.0,
+        "y": 60.0,
+        "mobLevel": 38,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "id": 720,
+    "name": "A Sign of Hope",
+    "level": 35,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 1350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 0,
+      "npcName": "Crumpled Map",
+      "mapId": 1418,
+      "x": 53.0,
+      "y": 33.9
+    },
+    "turnin": {
+      "npcId": 2910,
+      "npcName": "Prospector Ryedol",
+      "mapId": 1418,
+      "x": 53.4,
+      "y": 43.4
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Prospector Ryedol in Badlands",
+        "mapId": 1418,
+        "x": 53.4,
+        "y": 43.4,
+        "mobLevel": 35,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 721,
+    "name": "A Sign of Hope",
+    "level": 35,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 2750,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "dungeon": "ULDA",
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [
+      720
+    ],
+    "pickup": {
+      "npcId": 2910,
+      "npcName": "Prospector Ryedol",
+      "mapId": 1418,
+      "x": 53.4,
+      "y": 43.4
+    },
+    "turnin": {
+      "npcId": 2909,
+      "npcName": "Hammertoe Grez",
+      "mapId": 1418,
+      "x": 37.9,
+      "y": 10.6
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Find Hammertoe Grez in Uldaman outer caves",
+        "mapId": 1418,
+        "x": 42.9,
+        "y": 13.4,
+        "mobLevel": 38,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 722,
+    "name": "Amulet of Secrets",
+    "level": 40,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 3150,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "dungeon": "ULDA",
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [
+      721
+    ],
+    "pickup": {
+      "npcId": 2909,
+      "npcName": "Hammertoe Grez",
+      "mapId": 1418,
+      "x": 37.9,
+      "y": 10.6
+    },
+    "turnin": {
+      "npcId": 2909,
+      "npcName": "Hammertoe Grez",
+      "mapId": 1418,
+      "x": 37.9,
+      "y": 10.6
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Hammertoe's Amulet from Magregan Deepshadow in Uldaman",
+        "mapId": 1418,
+        "x": 42.9,
+        "y": 13.4,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 723,
+    "name": "Prospect of Faith",
+    "level": 40,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 2350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [
+      722
+    ],
+    "pickup": {
+      "npcId": 2909,
+      "npcName": "Hammertoe Grez",
+      "mapId": 1418,
+      "x": 37.9,
+      "y": 10.6
+    },
+    "turnin": {
+      "npcId": 2910,
+      "npcName": "Prospector Ryedol",
+      "mapId": 1418,
+      "x": 53.4,
+      "y": 43.4
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Take Hammertoe's Amulet to Prospector Ryedol in Badlands",
+        "mapId": 1418,
+        "x": 53.4,
+        "y": 43.4,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 724,
+    "name": "Prospect of Faith",
+    "level": 40,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 3150,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "badlands_kargath",
+    "zoneMapId": 1418,
+    "prereqs": [
+      723
+    ],
+    "pickup": {
+      "npcId": 2910,
+      "npcName": "Prospector Ryedol",
+      "mapId": 1418,
+      "x": 53.4,
+      "y": 43.4
+    },
+    "turnin": {
+      "npcId": 2916,
+      "npcName": "Historian Karnik",
+      "mapId": 1455,
+      "x": 77.5,
+      "y": 11.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Take Hammertoe's Amulet to Historian Karnik in Ironforge",
+        "mapId": 1455,
+        "x": 77.5,
+        "y": 11.8,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 725,
+    "name": "Passing Word of a Threat",
+    "level": 40,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 1550,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "ironforge_city",
+    "zoneMapId": 1455,
+    "prereqs": [
+      724
+    ],
+    "pickup": {
+      "npcId": 2916,
+      "npcName": "Historian Karnik",
+      "mapId": 1455,
+      "x": 77.5,
+      "y": 11.8
+    },
+    "turnin": {
+      "npcId": 2918,
+      "npcName": "Advisor Belgrum",
+      "mapId": 1455,
+      "x": 77.2,
+      "y": 9.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Deliver Sealed Note to Advisor Belgrum in Ironforge",
+        "mapId": 1455,
+        "x": 77.2,
+        "y": 9.8,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 726,
+    "name": "Passing Word of a Threat",
+    "level": 40,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 2350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "ironforge_city",
+    "zoneMapId": 1455,
+    "prereqs": [
+      725
+    ],
+    "pickup": {
+      "npcId": 2918,
+      "npcName": "Advisor Belgrum",
+      "mapId": 1455,
+      "x": 77.2,
+      "y": 9.8
+    },
+    "turnin": {
+      "npcId": 2916,
+      "npcName": "Historian Karnik",
+      "mapId": 1455,
+      "x": 77.5,
+      "y": 11.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Historian Karnik in Ironforge",
+        "mapId": 1455,
+        "x": 77.5,
+        "y": 11.8,
+        "mobLevel": 40,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 762,
+    "name": "An Ambassador of Evil",
+    "level": 44,
+    "minLevel": 35,
+    "faction": "A",
+    "xp": 4650,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "hubId": "ironforge_city",
+    "zoneMapId": 1455,
+    "prereqs": [
+      726
+    ],
+    "pickup": {
+      "npcId": 2916,
+      "npcName": "Historian Karnik",
+      "mapId": 1455,
+      "x": 77.5,
+      "y": 11.8
+    },
+    "turnin": {
+      "npcId": 2918,
+      "npcName": "Advisor Belgrum",
+      "mapId": 1455,
+      "x": 77.2,
+      "y": 9.8
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Ambassador Infernus' Bracer from Angor Fortress, Badlands",
+        "mapId": 1418,
+        "x": 41.0,
+        "y": 29.0,
+        "mobLevel": 44,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5383,
+    "name": "Krastinov's Bag of Horrors",
+    "level": 60,
+    "minLevel": 55,
+    "faction": "B",
+    "xp": 6600,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "SCHOLO",
+    "hubId": "wpl_chillwind",
+    "zoneMapId": 1422,
+    "prereqs": [
+      5382
+    ],
+    "pickup": {
+      "npcId": 11063,
+      "npcName": "Eva Sarkhoff",
+      "mapId": 1422,
+      "x": 70.2,
+      "y": 73.8
+    },
+    "turnin": {
+      "npcId": 11063,
+      "npcName": "Eva Sarkhoff",
+      "mapId": 1422,
+      "x": 70.2,
+      "y": 73.8
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Krastinov's Bag of Horrors from Jandice Barov inside Scholomance",
+        "mapId": 1422,
+        "x": 69.0,
+        "y": 73.0,
+        "mobLevel": 60,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5461,
+    "name": "The Human, Ras Frostwhisper",
+    "level": 60,
+    "minLevel": 57,
+    "faction": "B",
+    "xp": 6600,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "SCHOLO",
+    "hubId": "wpl_chillwind",
+    "zoneMapId": 1422,
+    "prereqs": [
+      5384
+    ],
+    "pickup": {
+      "npcId": 11056,
+      "npcName": "Magistrate Marduke",
+      "mapId": 1422,
+      "x": 70.4,
+      "y": 74.0
+    },
+    "turnin": {
+      "npcId": 11056,
+      "npcName": "Magistrate Marduke",
+      "mapId": 1422,
+      "x": 70.4,
+      "y": 74.0
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Human Remains inside Scholomance",
+        "mapId": 1422,
+        "x": 69.0,
+        "y": 73.0,
+        "mobLevel": 60,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5462,
+    "name": "The Dying, Ras Frostwhisper",
+    "level": 60,
+    "minLevel": 57,
+    "faction": "B",
+    "xp": 4950,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "wpl_chillwind",
+    "zoneMapId": 1422,
+    "prereqs": [
+      5461
+    ],
+    "pickup": {
+      "npcId": 11056,
+      "npcName": "Magistrate Marduke",
+      "mapId": 1422,
+      "x": 70.4,
+      "y": 74.0
+    },
+    "turnin": {
+      "npcId": 11036,
+      "npcName": "Leonid Barthalomew the Revered",
+      "mapId": 1423,
+      "x": 81.6,
+      "y": 58.0
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Leonid Barthalomew the Revered at Light's Hope Chapel",
+        "mapId": 1423,
+        "x": 81.6,
+        "y": 58.0,
+        "mobLevel": 60,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5463,
+    "name": "Menethil's Gift",
+    "level": 60,
+    "minLevel": 57,
+    "faction": "B",
+    "xp": 6600,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "epl_lights_hope",
+    "zoneMapId": 1423,
+    "prereqs": [
+      5462
+    ],
+    "pickup": {
+      "npcId": 11036,
+      "npcName": "Leonid Barthalomew the Revered",
+      "mapId": 1423,
+      "x": 81.6,
+      "y": 58.0
+    },
+    "turnin": {
+      "npcId": 0,
+      "npcName": "Menethil's Gift (Andorhal)",
+      "mapId": 1422,
+      "x": 43.4,
+      "y": 69.6
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Bring Leonid's package to Menethil's Gift in Andorhal",
+        "mapId": 1422,
+        "x": 43.4,
+        "y": 69.6,
+        "mobLevel": 60,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5464,
+    "name": "Menethil's Gift",
+    "level": 60,
+    "minLevel": 57,
+    "faction": "B",
+    "xp": 8300,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "wpl_chillwind",
+    "zoneMapId": 1422,
+    "prereqs": [
+      5463
+    ],
+    "pickup": {
+      "npcId": 0,
+      "npcName": "Menethil's Gift (Andorhal)",
+      "mapId": 1422,
+      "x": 43.4,
+      "y": 69.6
+    },
+    "turnin": {
+      "npcId": 11036,
+      "npcName": "Leonid Barthalomew the Revered",
+      "mapId": 1423,
+      "x": 81.6,
+      "y": 58.0
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Return Menethil's Gift to Leonid Barthalomew the Revered",
+        "mapId": 1423,
+        "x": 81.6,
+        "y": 58.0,
+        "mobLevel": 60,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5465,
+    "name": "Soulbound Keepsake",
+    "level": 60,
+    "minLevel": 57,
+    "faction": "B",
+    "xp": 4950,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "epl_lights_hope",
+    "zoneMapId": 1423,
+    "prereqs": [
+      5464
+    ],
+    "pickup": {
+      "npcId": 11036,
+      "npcName": "Leonid Barthalomew the Revered",
+      "mapId": 1423,
+      "x": 81.6,
+      "y": 58.0
+    },
+    "turnin": {
+      "npcId": 11056,
+      "npcName": "Magistrate Marduke",
+      "mapId": 1422,
+      "x": 70.4,
+      "y": 74.0
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Bring Soulbound Keepsake to Magistrate Marduke outside Scholomance",
+        "mapId": 1422,
+        "x": 70.4,
+        "y": 74.0,
+        "mobLevel": 60,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 6133,
+    "name": "The Ranger Lord's Behest",
+    "level": 60,
+    "minLevel": 56,
+    "faction": "H",
+    "xp": 6600,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "epl_lights_hope",
+    "zoneMapId": 1423,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 11878,
+      "npcName": "Nathanos Blightcaller",
+      "mapId": 1423,
+      "x": 26.6,
+      "y": 74.8
+    },
+    "turnin": {
+      "npcId": 11878,
+      "npcName": "Nathanos Blightcaller",
+      "mapId": 1423,
+      "x": 26.6,
+      "y": 74.8
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Quel'Thalas Registry at Quel'Lithien Lodge",
+        "mapId": 1423,
+        "x": 52.0,
+        "y": 18.0,
+        "mobLevel": 60,
+        "count": 1
+      },
+      {
+        "type": "kill",
+        "text": "8 Quel'Lithien Rangers, 8 Pathstriders, 8 Woodsmen slain",
+        "mapId": 1423,
+        "x": 52.0,
+        "y": 18.0,
+        "mobLevel": 60,
+        "count": 24
+      }
+    ]
+  },
+  {
+    "id": 6135,
+    "name": "Duskwing, Oh How I Hate Thee...",
+    "level": 60,
+    "minLevel": 56,
+    "faction": "H",
+    "xp": 6600,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "hubId": "epl_lights_hope",
+    "zoneMapId": 1423,
+    "prereqs": [
+      6133
+    ],
+    "pickup": {
+      "npcId": 11878,
+      "npcName": "Nathanos Blightcaller",
+      "mapId": 1423,
+      "x": 26.6,
+      "y": 74.8
+    },
+    "turnin": {
+      "npcId": 11878,
+      "npcName": "Nathanos Blightcaller",
+      "mapId": 1423,
+      "x": 26.6,
+      "y": 74.8
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Patch of Duskwing's Fur from Duskwing in Eastern Plaguelands",
+        "mapId": 1423,
+        "x": 35.0,
+        "y": 55.0,
         "mobLevel": 60,
         "count": 1
       }

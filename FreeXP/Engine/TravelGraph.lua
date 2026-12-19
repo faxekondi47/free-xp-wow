@@ -40,10 +40,11 @@ local FALLBACK_MAP_CONTINENT = {
     [1451] = "Kalimdor", [1452] = "Kalimdor", [1454] = "Kalimdor", [1456] = "Kalimdor",
     [1457] = "Kalimdor",
     -- WoW: Forever new zones (fallbacks if not yet indexed from HubsDB)
-    [1460] = "Zephras",  -- Zephras Isle
-    [1461] = "Kalimdor", -- The Riverglades
-    [1462] = "Kalimdor", -- Shen'dralas
-    [1463] = "Kalimdor", -- Mount Hyjal
+    [2521] = "Zephras",  -- Zephras Isle
+    [2524] = "Kalimdor", -- Darkspear Islands
+    [2548] = "EK",       -- The Riverglades
+    [2652] = "Kalimdor", -- Shen'dralas
+    [2482] = "Kalimdor", -- Mount Hyjal
 }
 
 local continentCache = nil
@@ -246,6 +247,17 @@ function TravelGraph:FindPath(fromMapId, fromX, fromY, toMapId, toX, toY, state)
         })
     end
 
+    local avoidMapIds = state.avoidMapIds
+    local function IsNodeAvoided(node)
+        if not avoidMapIds or not node or not node.mapId then
+            return false
+        end
+        if node.mapId == fromMapId or node.mapId == toMapId then
+            return false
+        end
+        return avoidMapIds[node.mapId] == true
+    end
+
     local START = "__start__"
     local END = "__end__"
     local walkMode = mountSpeed > 1.0 and "ride" or "walk"
@@ -259,7 +271,7 @@ function TravelGraph:FindPath(fromMapId, fromX, fromY, toMapId, toX, toY, state)
 
     -- 2. Connect START -> eligible graph nodes and eligible graph nodes -> END
     for nodeId, node in pairs(nodes) do
-        if FactionAllowed(node.faction, playerFaction) then
+        if FactionAllowed(node.faction, playerFaction) and not IsNodeAvoided(node) then
             local toNodeTime = self:EstimateRunTime(fromMapId, fromX, fromY, node.mapId, node.x, node.y, mountSpeed)
             if toNodeTime < math_huge then
                 AddEdge(START, nodeId, toNodeTime, walkMode, "Current Location", node.name or nodeId, node.mapId, node.x, node.y)
@@ -275,7 +287,7 @@ function TravelGraph:FindPath(fromMapId, fromX, fromY, toMapId, toX, toY, state)
     -- 3. Hearthstone edge if off cooldown and bound to a known node/zone
     if state.hearthBindZone and hearthCD <= 0 then
         local hearthNodeId, hearthNode = FindHearthNode(state.hearthBindZone, nodes, playerFaction)
-        if hearthNodeId and hearthNode then
+        if hearthNodeId and hearthNode and not IsNodeAvoided(hearthNode) then
             AddEdge(
                 START,
                 hearthNodeId,
@@ -297,6 +309,8 @@ function TravelGraph:FindPath(fromMapId, fromX, fromY, toMapId, toX, toY, state)
         local uNode = nodes[u]
         local vNode = nodes[v]
         if uNode and vNode
+            and not IsNodeAvoided(uNode)
+            and not IsNodeAvoided(vNode)
             and FactionAllowed(edge.faction, playerFaction)
             and FactionAllowed(uNode.faction, playerFaction)
             and FactionAllowed(vNode.faction, playerFaction) then
