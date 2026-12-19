@@ -951,5 +951,98 @@ test("Cross-zone travel completes immediately on entering destination zone and t
         "Expected travel step to complete immediately upon entering Badlands, still on: " .. tostring(nextStep and nextStep.title))
 end)
 
+-- 20. Regression: Prefer destination-zone FP (Nijel's Point) over adjacent-zone FP (Thalanaar) and order pickups spatially
+test("Theramore to Desolace flies to Nijel's Point (not Thalanaar) and picks up local quests before Twisted Evils", function()
+    local fps = {
+        fp_theramore = true,
+        fp_thalanaar = true,
+        fp_nijel = true,
+        fp_feathermoon = true,
+        fp_gadgetzan = true,
+        fp_auberdine = true,
+        fp_stonetalon_peak = true,
+    }
+    local state = makeState(ns, {
+        level = 46,
+        faction = "Alliance",
+        mapId = 1445, -- Dustwallow Marsh (Theramore)
+        x = 67.5,
+        y = 51.3,
+        mountSpeed = 1.6,
+        discoveredFPs = fps,
+        completedQuests = {},
+        activeQuests = {
+            [7070] = { isComplete = false, objectives = {} }, -- Shadowshard Fragments already picked up
+        },
+    })
+
+    -- Direct TravelGraph check to Willow (62.2, 39.6) in Desolace
+    local path = ns.TravelGraph:FindPath(1445, 67.5, 51.3, 1443, 62.2, 39.6, state)
+    assert(path and path.legs and #path.legs >= 1, "Expected valid path from Theramore to Desolace")
+    assert(path.legs[1].mode == "fp" and path.legs[1].toNodeId == "fp_nijel",
+        "Expected flight to fp_nijel instead of adjacent-zone fp_thalanaar, got: " .. tostring(path.legs[1].toNodeId))
+
+    -- Full route check: Nijel's Point pickups (7041, 7065) must come BEFORE Twisted Evils (7028, far south)
+    local route = ns.RoutePlanner:PlanSync(state, { MARA = true }, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+        straightToDungeon = true,
+    })
+    assert(route and route.steps and #route.steps > 0, "Expected Maraudon prep route")
+    local idx7041, idx7065, idx7028 = nil, nil, nil
+    for i, step in ipairs(route.steps) do
+        if step.type == "travel" and step.travelMode == "fp" then
+            assert(not (step.title and step.title:find("Thalanaar", 1, true)),
+                "Should not fly to Thalanaar when Nijel's Point is known: " .. tostring(step.title))
+        end
+        if step.type == "pickup" then
+            if step.questId == 7041 then idx7041 = i
+            elseif step.questId == 7065 then idx7065 = i
+            elseif step.questId == 7028 then idx7028 = i
+            end
+        end
+    end
+    assert(idx7041 and idx7065 and idx7028, "Expected all three Desolace Maraudon pickups (7041, 7065, 7028)")
+    assert(idx7041 < idx7028 and idx7065 < idx7028,
+        string.format("Expected Nijel's Point pickups (7041@%d, 7065@%d) before south Twisted Evils (7028@%d)", idx7041, idx7065, idx7028))
+end)
+
+-- 21. Regression: AutoHelper FP sync message reports both newly synced count and total known count
+test("AutoHelper RecordFlightPaths reports both new and total known flight paths", function()
+    ns.charDB.discoveredFPs = { fp_stormwind = true, fp_ironforge = true }
+    local printed = nil
+    local origPrint = ns.Print
+    ns.Print = function(_, msg) printed = tostring(msg) end
+
+    local origC_TaxiMap = _G.C_TaxiMap
+    local origNumTaxiNodes = _G.NumTaxiNodes
+    local origTaxiNodeName = _G.TaxiNodeName
+    local origTaxiNodeGetType = _G.TaxiNodeGetType
+
+    _G.C_TaxiMap = nil
+    _G.NumTaxiNodes = function() return 3 end
+    local mockNodes = {
+        { name = "Stormwind, Elwynn", typ = "REACHABLE" },
+        { name = "Theramore, Dustwallow Marsh", typ = "CURRENT" },
+        { name = "Nijel's Point, Desolace", typ = "REACHABLE" },
+    }
+    _G.TaxiNodeName = function(i) return mockNodes[i].name end
+    _G.TaxiNodeGetType = function(i) return mockNodes[i].typ end
+
+    local added = ns.AutoHelper:RecordFlightPaths()
+
+    ns.Print = origPrint
+    _G.C_TaxiMap = origC_TaxiMap
+    _G.NumTaxiNodes = origNumTaxiNodes
+    _G.TaxiNodeName = origTaxiNodeName
+    _G.TaxiNodeGetType = origTaxiNodeGetType
+
+    assert(#added == 2, "Expected 2 newly synced FPs, got " .. tostring(#added))
+    assert(printed and printed:find("2 new", 1, true) and printed:find("4 total", 1, true),
+        "Expected sync message to report '2 new' and '4 total', got: " .. tostring(printed))
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

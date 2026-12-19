@@ -1053,7 +1053,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 curY = hub.y or 50
             end
 
-            -- Micro Step 2: Pickup batch (grouped by NPC, goal quests prioritized)
+            -- Micro Step 2: Pickup batch (grouped by NPC, ordered spatially from arrival position)
             if #chosen.pickups > 0 then
                 table_sort(chosen.pickups, function(a, b)
                     local ra = requiredQuests[a.id] and requiredQuests[a.id].priority or 0
@@ -1062,19 +1062,32 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     return a.id < b.id
                 end)
 
-                local npcOrder = {}
+                local npcNodes = {}
                 local byNpc = {}
                 for _, q in ipairs(chosen.pickups) do
                     local npcName = (q.pickup and q.pickup.npcName) or (hub.name .. " Questgiver")
+                    local req = requiredQuests[q.id]
                     if not byNpc[npcName] then
-                        byNpc[npcName] = { npcName = npcName, loc = q.pickup or {}, quests = {} }
-                        table_insert(npcOrder, npcName)
+                        local loc = q.pickup or {}
+                        local node = {
+                            npcName = npcName,
+                            loc = loc,
+                            x = loc.x or hub.x or 50,
+                            y = loc.y or hub.y or 50,
+                            goalKey = req and req.goalKey or nil,
+                            quests = {},
+                        }
+                        byNpc[npcName] = node
+                        table_insert(npcNodes, node)
+                    elseif req and not byNpc[npcName].goalKey then
+                        byNpc[npcName].goalKey = req.goalKey
                     end
                     table_insert(byNpc[npcName].quests, q)
                 end
 
-                for _, npcName in ipairs(npcOrder) do
-                    local group = byNpc[npcName]
+                local orderedNpcNodes = OptimizeObjectiveTour(npcNodes, curX, curY)
+                for _, group in ipairs(orderedNpcNodes) do
+                    local npcName = group.npcName
                     local firstQ = group.quests[1]
                     local firstPickup = firstQ.pickup or {}
                     local pickupType = firstPickup.pickupType
@@ -1149,6 +1162,10 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                 or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub"))
                     end
 
+                    local pickupMapId = group.loc.mapId or hub.zoneMapId
+                    local pickupX = group.loc.x or hub.x or 50
+                    local pickupY = group.loc.y or hub.y or 50
+
                     PushStep({
                         type = "pickup",
                         title = title,
@@ -1156,15 +1173,18 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         questId = firstQ.id,
                         npcName = stepNpcName,
                         itemUse = nil,
-                        mapId = group.loc.mapId or hub.zoneMapId,
-                        x = group.loc.x or hub.x or 50,
-                        y = group.loc.y or hub.y or 50,
+                        mapId = pickupMapId,
+                        x = pickupX,
+                        y = pickupY,
                         estXP = 0,
                         estTimeSec = 20 * #group.quests,
                         goalKey = gKey,
                         reason = reason,
                         substeps = substeps,
                     })
+                    curMapId = pickupMapId or curMapId
+                    curX = pickupX
+                    curY = pickupY
                 end
             end
 
