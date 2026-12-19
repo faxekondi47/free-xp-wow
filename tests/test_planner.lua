@@ -341,5 +341,40 @@ test("StepTracker: UnskipLastStep() and ClearSkippedQuests() restore skipped ste
     assert(ns.StepTracker:GetSkippedCount() == 0, "Expected skipped count == 0 after ClearSkippedQuests()")
 end)
 
+-- 9. Item-tracked quests: Sacred Mallet (9241) -> Mallet of Zul'Farrak (9240), Cozy Sleeping Bag (211527)
+test("PlayerState tracks item-based quests (Mallet of Zul'Farrak & Cozy Sleeping Bag) via bag items", function()
+    MockWoW.ResetState({ level = 45, faction = "Alliance", mapId = 1425, x = 49, y = 68 })
+
+    -- Neither Sacred Mallet nor Mallet of Zul'Farrak: quest 29990 is neither active nor completed
+    local snap0 = ns.PlayerState:Snapshot()
+    assert(not snap0.activeQuests[29990], "Expected 29990 inactive without Sacred Mallet")
+    assert(not snap0.completedQuests[29990], "Expected 29990 incomplete without Mallet of Zul'Farrak")
+
+    -- Looting Sacred Mallet (9241) marks 29990 active (advances past Accept to Jintha'Alor)
+    MockWoW.state.itemCounts[9241] = 1
+    local snap1 = ns.PlayerState:Snapshot()
+    assert(snap1.activeQuests[29990] ~= nil, "Expected 29990 active when Sacred Mallet (9241) is in bags")
+    assert(not snap1.completedQuests[29990], "Expected 29990 still incomplete with only Sacred Mallet")
+    assert(ns.PlayerState:IsQuestActive(29990) == true, "Expected IsQuestActive(29990) == true with Sacred Mallet")
+
+    -- Crafting Mallet of Zul'Farrak (9240) marks 29990 completed and no longer active
+    MockWoW.state.itemCounts[9241] = 0
+    MockWoW.state.itemCounts[9240] = 1
+    local snap2 = ns.PlayerState:Snapshot()
+    assert(snap2.completedQuests[29990] == true, "Expected 29990 completed when Mallet of Zul'Farrak (9240) is owned")
+    assert(snap2.activeQuests[29990] == nil, "Expected 29990 no longer active once Mallet of Zul'Farrak (9240) is owned")
+    assert(ns.PlayerState:IsQuestCompleted(29990) == true, "Expected IsQuestCompleted(29990) == true with Mallet")
+
+    local resolved = ns.GoalResolver:Resolve({ ZF = true }, snap2)
+    assert(not resolved.requiredQuests[29990], "GoalResolver should not require 29990 once Mallet of Zul'Farrak is owned")
+
+    -- Owning Cozy Sleeping Bag (211527) marks all SLEEPING_BAG milestone quests completed
+    MockWoW.state.itemCounts[211527] = 1
+    local snap3 = ns.PlayerState:Snapshot()
+    for _, qid in ipairs({ 79007, 79008, 79192, 79974, 79975 }) do
+        assert(snap3.completedQuests[qid] == true, "Expected Cozy Sleeping Bag quest " .. qid .. " completed when item 211527 is owned")
+    end
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

@@ -4404,6 +4404,8 @@ ns.Data.Quests = {
       },
     },
     itemUse = 9241,
+    activeItemId = 9241,
+    completionItemId = 9240,
   },
   [79007] = {
     id = 79007,
@@ -4445,6 +4447,7 @@ ns.Data.Quests = {
         count = 1,
       },
     },
+    completionItemId = 211527,
   },
   [79008] = {
     id = 79008,
@@ -4486,6 +4489,7 @@ ns.Data.Quests = {
         count = 1,
       },
     },
+    completionItemId = 211527,
   },
   [79192] = {
     id = 79192,
@@ -4527,6 +4531,7 @@ ns.Data.Quests = {
         count = 1,
       },
     },
+    completionItemId = 211527,
   },
   [79974] = {
     id = 79974,
@@ -4568,6 +4573,7 @@ ns.Data.Quests = {
         count = 1,
       },
     },
+    completionItemId = 211527,
   },
   [79975] = {
     id = 79975,
@@ -4609,6 +4615,7 @@ ns.Data.Quests = {
         count = 1,
       },
     },
+    completionItemId = 211527,
   },
   [90001] = {
     id = 90001,

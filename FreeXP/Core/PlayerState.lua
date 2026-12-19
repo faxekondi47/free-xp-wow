@@ -247,6 +247,17 @@ function PlayerState:ScanBuffs()
     }
 end
 
+local function HasItem(itemId)
+    if not itemId then return false end
+    local count = 0
+    if _G.C_Item and type(_G.C_Item.GetItemCount) == "function" then
+        count = SafeCall(_G.C_Item.GetItemCount, itemId, true) or 0
+    elseif type(_G.GetItemCount) == "function" then
+        count = SafeCall(_G.GetItemCount, itemId, true) or 0
+    end
+    return type(count) == "number" and count > 0
+end
+
 function PlayerState:ScanActiveQuests()
     local active = {}
     if _G.C_QuestLog and type(_G.C_QuestLog.GetNumQuestLogEntries) == "function"
@@ -288,6 +299,22 @@ function PlayerState:ScanActiveQuests()
         end
     end
 
+    -- Item-tracked quests (e.g. Sacred Mallet -> Mallet of Zul'Farrak):
+    -- treat as active when the intermediate item is in bags/bank and the
+    -- completion item has not yet been obtained.
+    if ns.Data and type(ns.Data.Quests) == "table" then
+        for qid, q in pairs(ns.Data.Quests) do
+            if not active[qid] and q.activeItemId and HasItem(q.activeItemId) then
+                if not (q.completionItemId and HasItem(q.completionItemId)) then
+                    active[qid] = {
+                        objectives = {},
+                        isComplete = false,
+                    }
+                end
+            end
+        end
+    end
+
     self._cachedActive = active
     return active
 end
@@ -320,6 +347,16 @@ function PlayerState:ScanCompletedQuests()
         end
     end
 
+    -- Item-tracked completion (e.g. Mallet of Zul'Farrak, Cozy Sleeping Bag):
+    -- mark completed if the player already owns the reward/crafted item in bags or bank.
+    if ns.Data and type(ns.Data.Quests) == "table" then
+        for qid, q in pairs(ns.Data.Quests) do
+            if not completed[qid] and q.completionItemId and HasItem(q.completionItemId) then
+                completed[qid] = true
+            end
+        end
+    end
+
     self._cachedCompleted = completed
     return completed
 end
@@ -336,11 +373,22 @@ function PlayerState:IsQuestCompleted(questID)
             return true
         end
     end
+    local q = ns.Data and ns.Data.Quests and ns.Data.Quests[questID]
+    if q and q.completionItemId and HasItem(q.completionItemId) then
+        self._cachedCompleted[questID] = true
+        return true
+    end
     return self._cachedCompleted[questID] == true
 end
 
 function PlayerState:IsQuestActive(questID)
     if not questID then return false end
+    local q = ns.Data and ns.Data.Quests and ns.Data.Quests[questID]
+    if q and q.activeItemId and HasItem(q.activeItemId) then
+        if not (q.completionItemId and HasItem(q.completionItemId)) then
+            return true
+        end
+    end
     if _G.C_QuestLog then
         if type(_G.C_QuestLog.IsOnQuest) == "function" then
             if SafeCall(_G.C_QuestLog.IsOnQuest, questID) then
@@ -506,6 +554,7 @@ if type(CreateFrame) == "function" then
         "ZONE_CHANGED_NEW_AREA",
         "PLAYER_ENTERING_WORLD",
         "UNIT_AURA",
+        "BAG_UPDATE_DELAYED",
         "PLAYER_REGEN_DISABLED",
         "PLAYER_REGEN_ENABLED",
     }
