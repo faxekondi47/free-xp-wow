@@ -302,24 +302,42 @@ local function NormalizeName(name)
     return (base:lower():gsub("^%s+", ""):gsub("%s+$", ""))
 end
 
-local function MatchTravelFPNode(taxiName)
+local function GetPlayerFactionCode()
+    if type(_G.UnitFactionGroup) == "function" then
+        local ok, raw = pcall(_G.UnitFactionGroup, "player")
+        if ok and type(raw) == "string" then
+            if raw == "Horde" or raw == "H" then
+                return "H"
+            elseif raw == "Alliance" or raw == "A" then
+                return "A"
+            end
+        end
+    end
+    return nil
+end
+
+local function MatchTravelFPNode(taxiName, playerFaction)
     if not (ns.Data and ns.Data.Travel and type(ns.Data.Travel.nodes) == "table") then
         return nil
     end
     local normTarget = NormalizeName(taxiName)
     if normTarget == "" then return nil end
 
+    local fallbackMatch = nil
     for nodeId, node in pairs(ns.Data.Travel.nodes) do
         if node.type == "fp" then
-            local normNode = NormalizeName(node.name)
-            if normNode == normTarget
-                or normTarget:find(normNode, 1, true)
-                or normNode:find(normTarget, 1, true) then
-                return nodeId
+            local factionOk = (not playerFaction) or (not node.faction) or node.faction == "B" or node.faction == "Both" or node.faction == playerFaction
+            if factionOk then
+                local normNode = NormalizeName(node.name)
+                if normNode == normTarget then
+                    return nodeId
+                elseif not fallbackMatch and (normTarget:find(normNode, 1, true) or normNode:find(normTarget, 1, true)) then
+                    fallbackMatch = nodeId
+                end
             end
         end
     end
-    return nil
+    return fallbackMatch
 end
 
 function AutoHelper:RecordFlightPaths()
@@ -328,43 +346,51 @@ function AutoHelper:RecordFlightPaths()
     ns.charDB.discoveredFPs = ns.charDB.discoveredFPs or {}
 
     local discoveredNames = {}
+    local seenNames = {}
+    local function AddName(name)
+        if type(name) == "string" and name ~= "" and not seenNames[name] then
+            seenNames[name] = true
+            table.insert(discoveredNames, name)
+        end
+    end
 
-    -- Prefer modern C_TaxiMap API
+    -- 1. Prefer modern C_TaxiMap API using GetTaxiMapID() (continent taxi map)
     if _G.C_TaxiMap and type(_G.C_TaxiMap.GetAllTaxiNodes) == "function" then
-        local mapId = (_G.C_Map and type(_G.C_Map.GetBestMapForUnit) == "function")
-            and _G.C_Map.GetBestMapForUnit("player") or nil
-        if mapId then
-            local nodes = _G.C_TaxiMap.GetAllTaxiNodes(mapId)
-            if type(nodes) == "table" then
+        local taxiMapId = (type(_G.GetTaxiMapID) == "function") and _G.GetTaxiMapID() or nil
+        if not taxiMapId and _G.C_Map and type(_G.C_Map.GetBestMapForUnit) == "function" then
+            taxiMapId = _G.C_Map.GetBestMapForUnit("player")
+        end
+        if taxiMapId then
+            local ok, nodes = pcall(_G.C_TaxiMap.GetAllTaxiNodes, taxiMapId)
+            if ok and type(nodes) == "table" then
+                local curState = (_G.Enum and _G.Enum.FlightPathState and _G.Enum.FlightPathState.Current) or 0
+                local reachState = (_G.Enum and _G.Enum.FlightPathState and _G.Enum.FlightPathState.Reachable) or 1
                 for i = 1, #nodes do
                     local n = nodes[i]
-                    if n and n.name and n.state ~= 2 then
-                        -- Enum.FlightPathState: 0=Current, 1=Reachable, 2=Unreachable
-                        table.insert(discoveredNames, n.name)
+                    if n and n.name and (n.state == curState or n.state == reachState) then
+                        AddName(n.name)
                     end
                 end
             end
         end
     end
 
-    -- Fallback / supplement with standard taxi node query
-    if #discoveredNames == 0 and type(_G.NumTaxiNodes) == "function"
+    -- 2. Always supplement with standard Classic taxi node query so we never miss reachable nodes
+    if type(_G.NumTaxiNodes) == "function"
         and type(_G.TaxiNodeName) == "function" and type(_G.TaxiNodeGetType) == "function" then
         local count = _G.NumTaxiNodes() or 0
         for i = 1, count do
             local nodeType = _G.TaxiNodeGetType(i)
             if nodeType == "CURRENT" or nodeType == "REACHABLE" then
-                local name = _G.TaxiNodeName(i)
-                if name then
-                    table.insert(discoveredNames, name)
-                end
+                AddName(_G.TaxiNodeName(i))
             end
         end
     end
 
+    local playerFaction = GetPlayerFactionCode()
     local newlyDiscovered = {}
     for i = 1, #discoveredNames do
-        local nodeId = MatchTravelFPNode(discoveredNames[i])
+        local nodeId = MatchTravelFPNode(discoveredNames[i], playerFaction)
         if nodeId and not ns.charDB.discoveredFPs[nodeId] then
             ns.charDB.discoveredFPs[nodeId] = true
             table.insert(newlyDiscovered, nodeId)

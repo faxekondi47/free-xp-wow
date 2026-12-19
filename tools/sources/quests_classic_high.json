@@ -1198,7 +1198,10 @@
       "npcName": "Qiaga the Keeper (Altar of Zul)",
       "mapId": 1425,
       "x": 49.2,
-      "y": 68.4
+      "y": 68.4,
+      "pickupType": "drop",
+      "dropFrom": "Qiaga the Keeper",
+      "dropItem": "Sacred Mallet"
     },
     "turnin": {
       "npcId": 7887,
@@ -1506,7 +1509,9 @@
       "npcName": "Wanted Poster",
       "mapId": 1446,
       "x": 66.8,
-      "y": 22.3
+      "y": 22.3,
+      "pickupType": "object",
+      "objectName": "Wanted Poster"
     },
     "turnin": {
       "npcId": 7882,
@@ -1685,7 +1690,10 @@
       "npcName": "The Discs of Norgannon (Uldaman)",
       "mapId": 1418,
       "x": 42.8,
-      "y": 13.4
+      "y": 13.4,
+      "pickupType": "object",
+      "objectName": "The Discs of Norgannon",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 0,
@@ -2179,7 +2187,8 @@
       "npcName": "Princess Moira Bronzebeard",
       "mapId": 1428,
       "x": 29.2,
-      "y": 37.8
+      "y": 37.8,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 4949,
@@ -2635,7 +2644,8 @@
       "npcName": "Belnistrasz",
       "mapId": 1413,
       "x": 48.9,
-      "y": 95.3
+      "y": 95.3,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 8516,
@@ -2676,7 +2686,11 @@
       "npcName": "Small Scroll (Charlga Razorflank in Razorfen Kraul)",
       "mapId": 1413,
       "x": 42.2,
-      "y": 89.6
+      "y": 89.6,
+      "pickupType": "drop",
+      "dropFrom": "Charlga Razorflank",
+      "dropItem": "Small Scroll",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 2425,
@@ -2924,7 +2938,8 @@
       "npcName": "Baelog",
       "mapId": 1418,
       "x": 42.9,
-      "y": 13.4
+      "y": 13.4,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 1356,
@@ -3133,7 +3148,11 @@
       "npcName": "Shattered Necklace (drop in Uldaman)",
       "mapId": 1418,
       "x": 42.9,
-      "y": 13.4
+      "y": 13.4,
+      "pickupType": "drop",
+      "dropFrom": "Uldaman mobs",
+      "dropItem": "Shattered Necklace",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 6826,
@@ -3629,7 +3648,8 @@
       "npcName": "Celebras the Redeemed",
       "mapId": 1443,
       "x": 29.2,
-      "y": 62.6
+      "y": 62.6,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 13716,
@@ -4008,7 +4028,8 @@
       "npcName": "Mistress Nagmara",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 9500,
@@ -4305,7 +4326,9 @@
       "npcName": "WANTED (Kargath)",
       "mapId": 1418,
       "x": 3.7,
-      "y": 47.4
+      "y": 47.4,
+      "pickupType": "object",
+      "objectName": "WANTED Poster (Kargath)"
     },
     "turnin": {
       "npcId": 9085,
@@ -4821,7 +4844,11 @@
       "npcName": "Head of Balnazzar (Stratholme)",
       "mapId": 1423,
       "x": 30.8,
-      "y": 14.4
+      "y": 14.4,
+      "pickupType": "drop",
+      "dropFrom": "Balnazzar",
+      "dropItem": "Head of Balnazzar",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 11039,
@@ -5303,7 +5330,9 @@
       "npcName": "Venom Bottle (Witherbark Village)",
       "mapId": 1425,
       "x": 23.5,
-      "y": 58.8
+      "y": 58.8,
+      "pickupType": "object",
+      "objectName": "Venom Bottle"
     },
     "turnin": {
       "npcId": 2216,
@@ -6150,7 +6179,8 @@
       "npcName": "Kharan Mighthammer",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 9021,
@@ -6193,7 +6223,8 @@
       "npcName": "Kharan Mighthammer",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 2784,
@@ -6277,7 +6308,8 @@
       "npcName": "Commander Gor'shak",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 9020,
@@ -6320,7 +6352,8 @@
       "npcName": "Commander Gor'shak",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 4949,
@@ -6901,7 +6934,8 @@
       "npcName": "Belnistrasz",
       "mapId": 1413,
       "x": 48.9,
-      "y": 95.3
+      "y": 95.3,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 8516,
@@ -7064,7 +7098,9 @@
       "npcName": "Crumpled Map",
       "mapId": 1418,
       "x": 53.0,
-      "y": 33.9
+      "y": 33.9,
+      "pickupType": "object",
+      "objectName": "Crumpled Map"
     },
     "turnin": {
       "npcId": 2910,
@@ -7150,7 +7186,8 @@
       "npcName": "Hammertoe Grez",
       "mapId": 1418,
       "x": 37.9,
-      "y": 10.6
+      "y": 10.6,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 2909,
@@ -7572,7 +7609,9 @@
       "npcName": "Menethil's Gift (Andorhal)",
       "mapId": 1422,
       "x": 43.4,
-      "y": 69.6
+      "y": 69.6,
+      "pickupType": "object",
+      "objectName": "Menethil's Gift"
     },
     "turnin": {
       "npcId": 11036,

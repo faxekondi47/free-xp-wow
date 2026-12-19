@@ -159,6 +159,11 @@ function GoalResolver:ResolveSingleGoal(goalKey, state)
 
         visiting[qid] = nil
 
+        -- Quests picked up inside a dungeon instance are obtained during the run, never as outdoor pre-quests
+        if q.pickup and q.pickup.insideDungeon == true then
+            return
+        end
+
         local prio = ComputePriority(playerLevel, targetLevel, depth, category)
         local existing = perGoalRequired[qid]
         if not existing or depth > existing.depth or prio > existing.priority then
@@ -189,6 +194,7 @@ function GoalResolver:ResolveSingleGoal(goalKey, state)
                 totalCount = totalCount + 1
                 local isCompleted = completedQuests[qid] == true
                 local isActive = activeQuests[qid] ~= nil
+                local isInsidePickup = (q.pickup and q.pickup.insideDungeon == true)
 
                 if isCompleted then
                     readyCount = readyCount + 1
@@ -197,6 +203,23 @@ function GoalResolver:ResolveSingleGoal(goalKey, state)
                     -- Dungeon quest is already in the player's quest log, ready to run!
                     readyCount = readyCount + 1
                     table_insert(readyQuests, qid)
+                elseif isInsidePickup and category == "dungeon" then
+                    -- Inside-dungeon pickup: only require its outdoor prereqs (if any), never an outdoor pickup
+                    local hasMissingOutdoorPrereq = false
+                    if q.prereqs then
+                        for _, pid in ipairs(q.prereqs) do
+                            local pq = questsDB[pid]
+                            if pid and not completedQuests[pid] and pq and self:IsQuestEligibleForCharacter(pq, state)
+                                and not (pq.pickup and pq.pickup.insideDungeon == true) then
+                                hasMissingOutdoorPrereq = true
+                                WalkPrereqs(pid, 1, {})
+                            end
+                        end
+                    end
+                    if not hasMissingOutdoorPrereq then
+                        readyCount = readyCount + 1
+                        table_insert(readyQuests, qid)
+                    end
                 else
                     -- Needs prereqs completed and/or quest picked up (or milestone completed)
                     WalkPrereqs(qid, 0, {})

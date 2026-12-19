@@ -507,7 +507,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
         hearthBindZone = state.hearthBindZone,
         hearthCD = state.hearthCD or 0,
         buffs = state.buffs or {},
-        discoveredFPs = state.discoveredFPs or {},
+        discoveredFPs = CopySet(state.discoveredFPs),
         assumeAllFPs = state.assumeAllFPs,
         avoidMapIds = avoidMapIds,
     }
@@ -694,17 +694,10 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                         activeBonus = activeBonus + (2500 * lvlFactor)
                                     end
                                 elseif ArePrereqsCompleted(q, simCompleted, simState) then
-                                    -- Skip dungeon-interior quests as normal hub objectives unless it's a pickup-only prep quest
-                                    if q.isDungeon and not req then
-                                        -- Still boost quest-loaded dungeon hubs if includeDungeons is true
-                                        if constraints.includeDungeons ~= false then
-                                            table_insert(pickups, q)
-                                            coveredQuests[qid] = true
-                                            addedAction = true
-                                            estPickupTime = estPickupTime + 30
-                                            hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
-                                        end
-                                    else
+                                    -- Never route quests picked up inside a dungeon instance as outdoor pickups,
+                                    -- and never route unpinned dungeon quests as standalone open-world pickups.
+                                    local isInsideDungeonPickup = (q.pickup and q.pickup.insideDungeon == true)
+                                    if not isInsideDungeonPickup and (not q.isDungeon or req) then
                                         table_insert(pickups, q)
                                         coveredQuests[qid] = true
                                         addedAction = true
@@ -772,8 +765,12 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     local isAct = simActive[qid] ~= nil
                     local isActComplete = isAct and (simActive[qid].isComplete == true)
                     local qMin = q.minLevel or 1
-                    -- Active incomplete dungeon quests are already in the quest log and ready for the dungeon run
-                    if not (q.isDungeon and isAct and not isActComplete) and (isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState))) then
+                    -- Active incomplete dungeon quests are already in the quest log and ready for the dungeon run;
+                    -- quests picked up inside a dungeon instance are never routed as outdoor pickups.
+                    local isInsideDungeonPickup = (q.pickup and q.pickup.insideDungeon == true)
+                    if not (q.isDungeon and isAct and not isActComplete)
+                        and not (not isAct and isInsideDungeonPickup)
+                        and (isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState))) then
                         local pLoc = q.pickup or q.turnin or {}
                         local mapId = pLoc.mapId or q.zoneMapId or curMapId
                         local hx = pLoc.x or 50
@@ -882,20 +879,70 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 or (needsHubVisit and Dist2D(curX, curY, hub.x, hub.y) > 15)
             )
             if shouldTravelToHub then
+                local travelNodes = (ns.Data and ns.Data.Travel and ns.Data.Travel.nodes) or {}
+                local function PushGetFPStep(fpNode, isOnTheWay)
+                    if not fpNode or not fpNode.id or simState.discoveredFPs[fpNode.id] then
+                        return
+                    end
+                    simState.discoveredFPs[fpNode.id] = true
+                    PushStep({
+                        type = "travel",
+                        title = "Get Flight Path: " .. (fpNode.name or fpNode.id),
+                        subtitle = isOnTheWay and ("On the way to " .. (hub.name or hub.zone or "destination")) or (hub.zone or ""),
+                        mapId = fpNode.mapId,
+                        x = fpNode.x or 50,
+                        y = fpNode.y or 50,
+                        estXP = 0,
+                        estTimeSec = 20,
+                        goalKey = chosen.topGoalKey,
+                        travelMode = "get_fp",
+                        fpNodeId = fpNode.id,
+                        reason = isOnTheWay
+                            and string_format("Pick up %s flight path while passing through so future routes can fly here.", fpNode.name or fpNode.id)
+                            or string_format("Pick up %s flight path on arrival so future routes can fly here.", fpNode.name or fpNode.id),
+                        substeps = {
+                            { text = "Talk to Flight Master at " .. (fpNode.name or fpNode.id), done = false },
+                        },
+                    })
+                end
+
                 local path = ns.TravelGraph and ns.TravelGraph:FindPath(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
                 if path and path.legs and #path.legs > 0 then
                     local emittedAny = false
                     for _, leg in ipairs(path.legs) do
+                        local onTheWayFPs = {}
+                        local destZoneFPs = {}
+                        if (leg.mode == "walk" or leg.mode == "ride") and not simState.assumeAllFPs and ns.TravelGraph and ns.TravelGraph.FindUndiscoveredFPsOnLeg then
+                            local preferredFp = (leg.mapId == hub.zoneMapId) and hub.fpNodeId or nil
+                            local foundFPs = ns.TravelGraph:FindUndiscoveredFPsOnLeg(leg, simState.discoveredFPs, simState.faction, avoidMapIds, preferredFp)
+                            for _, fp in ipairs(foundFPs) do
+                                if fp.mapId ~= leg.mapId then
+                                    table_insert(onTheWayFPs, fp)
+                                else
+                                    table_insert(destZoneFPs, fp)
+                                end
+                            end
+                        end
+
+                        for _, fp in ipairs(onTheWayFPs) do
+                            PushGetFPStep(fp, true)
+                            emittedAny = true
+                        end
+
                         if leg.timeSec >= 15 or leg.mode == "fp" or leg.mode == "boat" or leg.mode == "zeppelin" or leg.mode == "skyboat" or leg.mode == "hearthstone" or leg.mode == "portal" then
                             local modeLabel = MakeTravelModeLabel(leg.mode)
                             local destName = leg.toName or hub.name or "Hub"
-                            if leg.mode == "walk" and curMapId == hub.zoneMapId and leg.mapId == hub.zoneMapId and hub.name and hub.name ~= "" then
+                            if (leg.mode == "walk" or leg.mode == "ride") and leg.mapId == hub.zoneMapId and hub.name and hub.name ~= "" then
                                 destName = hub.name
+                            end
+                            local subtitle = hub.zone or ""
+                            if leg.mode == "fp" and leg.fromName and leg.fromName ~= "" then
+                                subtitle = "From " .. leg.fromName
                             end
                             PushStep({
                                 type = "travel",
                                 title = modeLabel .. " to " .. destName,
-                                subtitle = hub.zone or "",
+                                subtitle = subtitle,
                                 mapId = leg.mapId or hub.zoneMapId,
                                 x = leg.x or hub.x or 50,
                                 y = leg.y or hub.y or 50,
@@ -911,6 +958,14 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                     { text = modeLabel .. " -> " .. destName, done = false },
                                 },
                             })
+                            if leg.mode == "hearthstone" then
+                                simState.hearthCD = 3600
+                            end
+                            emittedAny = true
+                        end
+
+                        for _, fp in ipairs(destZoneFPs) do
+                            PushGetFPStep(fp, false)
                             emittedAny = true
                         end
                     end
@@ -930,6 +985,22 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         })
                     end
                 end
+
+                -- Ensure destination hub's own same-zone FP is picked up if not yet discovered
+                if not simState.assumeAllFPs and hub.fpNodeId and not simState.discoveredFPs[hub.fpNodeId] then
+                    local hubFp = travelNodes[hub.fpNodeId]
+                    if hubFp and hubFp.type == "fp" and hubFp.mapId == hub.zoneMapId
+                        and IsFactionAllowed(hubFp.faction, simState.faction) then
+                        PushGetFPStep({
+                            id = hub.fpNodeId,
+                            name = hubFp.name or hub.fpNodeId,
+                            mapId = hubFp.mapId,
+                            x = hubFp.x,
+                            y = hubFp.y,
+                        }, false)
+                    end
+                end
+
                 curMapId = hub.zoneMapId
                 curX = hub.x or 50
                 curY = hub.y or 50
@@ -958,31 +1029,85 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 for _, npcName in ipairs(npcOrder) do
                     local group = byNpc[npcName]
                     local firstQ = group.quests[1]
+                    local firstPickup = firstQ.pickup or {}
+                    local pickupType = firstPickup.pickupType
                     local substeps = {}
                     local gKey = nil
                     for _, q in ipairs(group.quests) do
                         local req = requiredQuests[q.id]
                         if req and not gKey then gKey = req.goalKey end
+                        local qPickup = q.pickup or {}
+                        local subText
+                        if qPickup.pickupType == "drop" then
+                            local mob = qPickup.dropFrom or npcName
+                            local item = qPickup.dropItem or "quest item"
+                            if q.activeItemId then
+                                subText = string_format("Kill %s -> loot %s", mob, item)
+                            else
+                                subText = string_format("Kill %s -> loot %s (use to accept %s)", mob, item, q.name or ("Quest " .. tostring(q.id)))
+                            end
+                        elseif qPickup.pickupType == "object" then
+                            local obj = qPickup.objectName or npcName
+                            subText = string_format("Click %s to accept: %s", obj, q.name or ("Quest " .. tostring(q.id)))
+                        else
+                            subText = "Accept: " .. (q.name or ("Quest " .. tostring(q.id)))
+                        end
                         table_insert(substeps, {
-                            text = "Accept: " .. (q.name or ("Quest " .. tostring(q.id))),
+                            text = subText,
                             done = false,
                             questId = q.id,
                             objectiveIndex = 0,
                         })
                     end
-                    local title = (#group.quests == 1)
-                        and ("Accept: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
-                        or string_format("Accept %d quests from %s", #group.quests, npcName)
-                    local reason = gKey
-                        and string_format("Required for %s prep.", (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
-                        or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub")
+
+                    local dungeonPrepPrefix = ""
+                    local dungeonPrepName = nil
+                    if gKey and goalProgress[gKey] and goalProgress[gKey].category == "dungeon" then
+                        dungeonPrepName = goalProgress[gKey].name or gKey
+                        dungeonPrepPrefix = string_format("[%s Prep] ", dungeonPrepName)
+                    end
+
+                    local title, subtitle, stepNpcName, reason
+                    if pickupType == "drop" and #group.quests == 1 then
+                        local mob = firstPickup.dropFrom or npcName
+                        local item = firstPickup.dropItem or "quest item"
+                        title = string_format("Kill %s for %s", mob, item)
+                        subtitle = string_format("%sQuest drop: %s%s", dungeonPrepPrefix, firstQ.name or ("Quest " .. tostring(firstQ.id)), hub.zone and (" — " .. hub.zone) or "")
+                        stepNpcName = mob
+                        if firstQ.activeItemId then
+                            reason = string_format("Kill %s to loot %s for %s.", mob, item, dungeonPrepName or (gKey and goalProgress[gKey] and goalProgress[gKey].name) or (firstQ.name or "quest"))
+                        else
+                            reason = string_format("Drop-started quest: kill %s to loot %s and right-click it to accept %s.", mob, item, firstQ.name or ("Quest " .. tostring(firstQ.id)))
+                        end
+                    elseif pickupType == "object" and #group.quests == 1 then
+                        local obj = firstPickup.objectName or npcName
+                        title = string_format("Inspect %s: %s", obj, firstQ.name or ("Quest " .. tostring(firstQ.id)))
+                        subtitle = dungeonPrepPrefix .. obj .. (hub.zone and (" — " .. hub.zone) or "")
+                        stepNpcName = nil
+                        reason = dungeonPrepName
+                            and string_format("Dungeon pre-quest for %s: interact with %s before entering %s.", dungeonPrepName, obj, dungeonPrepName)
+                            or (gKey
+                                and string_format("Interact with %s for %s prep.", obj, (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
+                                or string_format("Interact with %s in %s to accept quest.", obj, hub.name or hub.zone or "zone"))
+                    else
+                        title = (#group.quests == 1)
+                            and ("Accept: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
+                            or string_format("Accept %d quests from %s", #group.quests, npcName)
+                        subtitle = dungeonPrepPrefix .. npcName .. (hub.zone and (" — " .. hub.zone) or "")
+                        stepNpcName = npcName
+                        reason = dungeonPrepName
+                            and string_format("Dungeon pre-quest for %s: pick up before entering %s.", dungeonPrepName, dungeonPrepName)
+                            or (gKey
+                                and string_format("Required for %s prep.", (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
+                                or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub"))
+                    end
 
                     PushStep({
                         type = "pickup",
                         title = title,
-                        subtitle = npcName .. (hub.zone and (" — " .. hub.zone) or ""),
+                        subtitle = subtitle,
                         questId = firstQ.id,
-                        npcName = npcName,
+                        npcName = stepNpcName,
                         itemUse = nil,
                         mapId = group.loc.mapId or hub.zoneMapId,
                         x = group.loc.x or hub.x or 50,

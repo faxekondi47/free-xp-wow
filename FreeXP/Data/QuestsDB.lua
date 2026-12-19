@@ -1222,6 +1222,10 @@ ns.Data.Quests = {
       mapId = 1436,
       x = 42.6,
       y = 71.7,
+      pickupType = "drop",
+      dropFrom = "Edwin VanCleef",
+      dropItem = "An Unsent Letter",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 1646,
@@ -2094,6 +2098,8 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 53,
       y = 33.9,
+      pickupType = "object",
+      objectName = "Crumpled Map",
     },
     turnin = {
       npcId = 2910,
@@ -2176,6 +2182,7 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 37.9,
       y = 10.6,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 2909,
@@ -4134,6 +4141,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 42.1,
       y = 89.4,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4521,
@@ -4175,6 +4183,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 42.2,
       y = 89.6,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4508,
@@ -4579,6 +4588,7 @@ ns.Data.Quests = {
       mapId = 1440,
       x = 14.5,
       y = 13.9,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4783,
@@ -6027,6 +6037,10 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 42.9,
       y = 13.4,
+      pickupType = "drop",
+      dropFrom = "Uldaman mobs",
+      dropItem = "Shattered Necklace",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 6826,
@@ -6109,6 +6123,7 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 42.9,
       y = 13.4,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 1356,
@@ -6190,6 +6205,9 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 42.8,
       y = 13.4,
+      pickupType = "object",
+      objectName = "The Discs of Norgannon",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 0,
@@ -6718,6 +6736,8 @@ ns.Data.Quests = {
       mapId = 1446,
       x = 66.8,
       y = 22.3,
+      pickupType = "object",
+      objectName = "Wanted Poster",
     },
     turnin = {
       npcId = 7882,
@@ -6758,6 +6778,8 @@ ns.Data.Quests = {
       mapId = 1425,
       x = 23.5,
       y = 58.8,
+      pickupType = "object",
+      objectName = "Venom Bottle",
     },
     turnin = {
       npcId = 2216,
@@ -7345,6 +7367,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 48.9,
       y = 95.3,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 8516,
@@ -7386,6 +7409,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 48.9,
       y = 95.3,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 8516,
@@ -7835,6 +7859,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9020,
@@ -7876,6 +7901,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4949,
@@ -7999,6 +8025,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.2,
       y = 37.8,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4949,
@@ -8121,6 +8148,8 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 3.7,
       y = 47.4,
+      pickupType = "object",
+      objectName = "WANTED Poster (Kargath)",
     },
     turnin = {
       npcId = 9085,
@@ -8344,6 +8373,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9500,
@@ -8548,6 +8578,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9021,
@@ -8589,6 +8620,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 2784,
@@ -9238,6 +9270,10 @@ ns.Data.Quests = {
       mapId = 1423,
       x = 30.8,
       y = 14.4,
+      pickupType = "drop",
+      dropFrom = "Balnazzar",
+      dropItem = "Head of Balnazzar",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 11039,
@@ -9645,6 +9681,8 @@ ns.Data.Quests = {
       mapId = 1422,
       x = 43.4,
       y = 69.6,
+      pickupType = "object",
+      objectName = "Menethil's Gift",
     },
     turnin = {
       npcId = 11036,
@@ -10431,6 +10469,10 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 42.2,
       y = 89.6,
+      pickupType = "drop",
+      dropFrom = "Charlga Razorflank",
+      dropItem = "Small Scroll",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 2425,
@@ -10472,6 +10514,7 @@ ns.Data.Quests = {
       mapId = 1440,
       x = 14.5,
       y = 14,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9087,
@@ -10513,6 +10556,10 @@ ns.Data.Quests = {
       mapId = 1440,
       x = 14.5,
       y = 13.9,
+      pickupType = "drop",
+      dropFrom = "Blackfathom Tide Priestess",
+      dropItem = "Damp Note",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 12736,
@@ -10881,6 +10928,7 @@ ns.Data.Quests = {
       mapId = 1443,
       x = 29.2,
       y = 62.6,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 13716,
@@ -11274,6 +11322,9 @@ ns.Data.Quests = {
       mapId = 1425,
       x = 49.2,
       y = 68.4,
+      pickupType = "drop",
+      dropFrom = "Qiaga the Keeper",
+      dropItem = "Sacred Mallet",
     },
     turnin = {
       npcId = 7887,
@@ -11327,6 +11378,8 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 46.4,
       y = 73.9,
+      pickupType = "object",
+      objectName = "Burned-Out Remains",
     },
     turnin = {
       npcId = 215880,
@@ -11369,6 +11422,8 @@ ns.Data.Quests = {
       mapId = 1436,
       x = 37.5,
       y = 50.7,
+      pickupType = "object",
+      objectName = "Burned-Out Remains",
     },
     turnin = {
       npcId = 215881,
@@ -11411,6 +11466,8 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 46.4,
       y = 73.9,
+      pickupType = "object",
+      objectName = "Nailed Plank",
     },
     turnin = {
       npcId = 215882,
@@ -11453,6 +11510,8 @@ ns.Data.Quests = {
       mapId = 1442,
       x = 39.6,
       y = 49.9,
+      pickupType = "object",
+      objectName = "Mound of Dirt",
     },
     turnin = {
       npcId = 215884,
@@ -11495,6 +11554,8 @@ ns.Data.Quests = {
       mapId = 1432,
       x = 49.5,
       y = 12.8,
+      pickupType = "object",
+      objectName = "Carved Figurine",
     },
     turnin = {
       npcId = 215885,
@@ -11537,6 +11598,8 @@ ns.Data.Quests = {
       mapId = 1424,
       x = 87.3,
       y = 49.6,
+      pickupType = "object",
+      objectName = "Messenger Bag",
     },
     turnin = {
       npcId = 215886,
@@ -11579,6 +11642,8 @@ ns.Data.Quests = {
       mapId = 1442,
       x = 40.8,
       y = 52.6,
+      pickupType = "object",
+      objectName = "Pocket Litter",
     },
     turnin = {
       npcId = 215883,

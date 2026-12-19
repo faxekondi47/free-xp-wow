@@ -2,6 +2,7 @@
 -- Simulates the modern 12.x Mainline UI API for automated testing of FreeXP.
 
 local MockWoW = {}
+local unpack = unpack or table.unpack
 
 -- Default mutable world/player state
 MockWoW.state = {
@@ -400,6 +401,25 @@ function MockWoW.InstallGlobals()
     -- Core globals
     _G.UIParent = createMockObject("Frame", "UIParent", nil)
     _G.UIParent:SetSize(1920, 1080)
+    local wmCanvas = createMockObject("Frame", "WorldMapCanvasMock", _G.UIParent)
+    wmCanvas:SetSize(1000, 667)
+    _G.WorldMapFrame = createMockObject("Frame", "WorldMapFrame", _G.UIParent)
+    _G.WorldMapFrame._mapId = 1429
+    _G.WorldMapFrame._canvas = wmCanvas
+    function _G.WorldMapFrame:GetCanvas() return self._canvas end
+    function _G.WorldMapFrame:GetMapID() return self._mapId end
+    function _G.WorldMapFrame:SetMapID(id) self._mapId = id end
+    function _G.WorldMapFrame:OnMapChanged() end
+    _G.hooksecurefunc = function(tbl, fnName, hookFn)
+        if type(tbl) == "table" and type(tbl[fnName]) == "function" then
+            local orig = tbl[fnName]
+            tbl[fnName] = function(...)
+                local r1, r2, r3 = orig(...)
+                hookFn(...)
+                return r1, r2, r3
+            end
+        end
+    end
     _G.GameTooltip = createMockObject("GameTooltip", "GameTooltip", _G.UIParent)
     _G.SlashCmdList = {}
     _G.DEFAULT_CHAT_FRAME = { AddMessage = function() end }
@@ -450,6 +470,15 @@ function MockWoW.InstallGlobals()
         local n = MockWoW.state.discoveredTaxiNodes[i]
         return n and n.x or 0, n and n.y or 0
     end
+    _G.GetTaxiMapID = function() return MockWoW.state.taxiMapId end
+    _G.C_TaxiMap = {
+        GetAllTaxiNodes = function(mapId)
+            if MockWoW.state.taxiMapNodes and MockWoW.state.taxiMapNodes[mapId] then
+                return MockWoW.state.taxiMapNodes[mapId]
+            end
+            return {}
+        end,
+    }
 
     -- Modern 12.x C_QuestLog
     _G.C_QuestLog = {
@@ -517,6 +546,18 @@ function MockWoW.InstallGlobals()
         end,
         GetMapInfo = function(mapId)
             return { mapID = mapId, name = "Zone " .. tostring(mapId), parentMapID = 947 }
+        end,
+        GetWorldPosFromMapPos = function(mapId, mapPos)
+            if MockWoW.state.worldPosResolver then
+                return MockWoW.state.worldPosResolver(mapId, mapPos)
+            end
+            return nil, nil
+        end,
+        GetMapPosFromWorldPos = function(contId, worldPos, mapId)
+            if MockWoW.state.mapPosResolver then
+                return MockWoW.state.mapPosResolver(contId, worldPos, mapId)
+            end
+            return nil, nil
         end,
     }
 
