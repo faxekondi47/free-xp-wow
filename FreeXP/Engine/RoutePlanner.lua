@@ -1,0 +1,1210 @@
+-- FreeXP/Engine/RoutePlanner.lua
+-- Dynamic two-level leveling route planner (Macro Hub Optimizer + Micro TSP Step Generator)
+-- Supports 1-60 drop-in anywhere, Forever XP modifiers, Goal DAG prioritization, and coroutine async planning.
+
+local addonName, ns = ...
+ns = ns or {}
+ns.Engine = ns.Engine or {}
+
+local RoutePlanner = {}
+ns.RoutePlanner = RoutePlanner
+ns.Engine.RoutePlanner = RoutePlanner
+
+local math_sqrt = math.sqrt
+local math_max = math.max
+local math_min = math.min
+local math_floor = math.floor
+local math_abs = math.abs
+local math_huge = math.huge
+local string_lower = string.lower
+local string_format = string.format
+local table_insert = table.insert
+local table_sort = table.sort
+
+local MAX_MACRO_ITERATIONS = 5
+local MAX_TOTAL_STEPS = 32
+local ASYNC_BUDGET_MS = 4.0
+
+-- Common zone abbreviation aliases for avoidZones matching
+local ZONE_ALIASES = {
+    stv = { "stranglethorn", "stranglethorn vale", "booty bay", "grom'gol", "nesingwary", "stv" },
+    wpl = { "western plaguelands", "wpl" },
+    epl = { "eastern plaguelands", "epl" },
+    tanaris = { "tanaris", "gadgetzan" },
+    hinterlands = { "hinterlands", "the hinterlands" },
+    barrens = { "barrens", "the barrens", "crossroads" },
+    riverglades = { "riverglades", "the riverglades" },
+    hyjal = { "hyjal", "mount hyjal" },
+    zephras = { "zephras", "zephras isle" },
+    shendralas = { "shen'dralas", "shendralas" },
+}
+
+local function CopySet(tbl)
+    local out = {}
+    if tbl then
+        for k, v in pairs(tbl) do
+            if v then
+                out[k] = v
+            end
+        end
+    end
+    return out
+end
+
+local function Dist2D(x1, y1, x2, y2)
+    local dx = (x2 or 50) - (x1 or 50)
+    local dy = (y2 or 50) - (y1 or 50)
+    return math_sqrt(dx * dx + dy * dy)
+end
+
+-- Safe XPModel wrappers with Forever-accurate fallbacks
+local function GetXPToNextLevel(lvl)
+    if ns.XPModel and ns.XPModel.GetXPToNextLevel then
+        return ns.XPModel:GetXPToNextLevel(lvl)
+    end
+    return math_max(400, (lvl or 1) * 1800)
+end
+
+local function GetQuestEffectiveXP(quest, playerLevel, state)
+    if not quest then
+        return 0
+    end
+    if ns.XPModel then
+        if ns.XPModel.GetQuestEffectiveXP then
+            return ns.XPModel:GetQuestEffectiveXP(quest, playerLevel, state)
+        elseif ns.XPModel.GetEffectiveQuestXP then
+            return ns.XPModel:GetEffectiveQuestXP(quest, playerLevel, state)
+        end
+    end
+    local baseXP = quest.xp or 0
+    if quest.isDungeon then
+        baseXP = baseXP * 2.375
+    end
+    local qLvl = quest.level or playerLevel or 1
+    if (playerLevel or 1) >= 60 then
+        return 0
+    end
+    local diff = (playerLevel or 1) - qLvl
+    if diff <= 5 then
+        return math_floor(baseXP)
+    end
+    local mult = math_max(0.10, 1.0 - (diff - 5) * 0.20)
+    return math_floor(baseXP * mult)
+end
+
+local function GetKillXPMultiplier(state)
+    if ns.XPModel and ns.XPModel.GetKillXPMultiplier then
+        return ns.XPModel:GetKillXPMultiplier(state)
+    end
+    local mult = 1.0
+    if state and (state.restedXP or 0) > 0 then
+        mult = mult * 2.0
+    end
+    local buffs = state and state.buffs
+    if buffs then
+        if buffs.wellFed then
+            mult = mult * 1.05
+        end
+        local stacks = buffs.sleepingBagStacks or 0
+        if stacks > 0 then
+            mult = mult * (1.0 + math_min(3, stacks) * 0.01)
+        end
+    end
+    return mult
+end
+
+local function EstimateObjectiveKillXP(quest, state)
+    if not quest then
+        return 0
+    end
+    if ns.XPModel and ns.XPModel.EstimateObjectiveKillXP then
+        return ns.XPModel:EstimateObjectiveKillXP(quest, state)
+    end
+    local total = 0
+    local pLvl = (state and state.level) or 1
+    local mult = GetKillXPMultiplier(state)
+    if quest.objectives then
+        for _, obj in ipairs(quest.objectives) do
+            if obj.type == "kill" or obj.type == "collect" then
+                local count = obj.count or 6
+                local mobLvl = obj.mobLevel or quest.level or pLvl
+                if ns.XPModel and ns.XPModel.GetMobKillXP then
+                    total = total + ns.XPModel:GetMobKillXP(pLvl, mobLvl, {
+                        isDungeon = quest.isDungeon,
+                        rested = (state and (state.restedXP or 0) > 0),
+                        wellFed = state and state.buffs and state.buffs.wellFed,
+                        sleepingBagStacks = state and state.buffs and state.buffs.sleepingBagStacks or 0,
+                    }) * count
+                else
+                    local base = (pLvl * 5) + 45
+                    if mobLvl < pLvl then
+                        local delta = pLvl - mobLvl
+                        if delta >= 7 then
+                            base = 0
+                        else
+                            base = base * math_max(0.15, 1.0 - delta * 0.14)
+                        end
+                    end
+                    if quest.isDungeon then
+                        base = base * 0.60
+                    end
+                    total = total + math_floor(base * mult * count)
+                end
+            end
+        end
+    end
+    return math_floor(total)
+end
+
+local function FormatBuffSummary(state)
+    local parts = {}
+    if state and (state.restedXP or 0) > 0 then
+        table_insert(parts, "Rested 2x")
+    end
+    local buffs = state and state.buffs
+    if buffs then
+        if buffs.wellFed then
+            table_insert(parts, "Well Fed +5%")
+        end
+        local stacks = buffs.sleepingBagStacks or 0
+        if stacks > 0 then
+            table_insert(parts, string_format("Sleeping Bag +%d%%", math_min(3, stacks)))
+        end
+    end
+    if #parts == 0 then
+        return nil
+    end
+    return table.concat(parts, ", ")
+end
+
+local function BuildAvoidZoneMatchers(avoidZones)
+    local matchers = {}
+    if not avoidZones then
+        return matchers
+    end
+    local function addEntry(raw)
+        local key = string_lower(tostring(raw))
+        matchers[key] = true
+        local aliases = ZONE_ALIASES[key]
+        if aliases then
+            for _, a in ipairs(aliases) do
+                matchers[a] = true
+            end
+        end
+    end
+    for k, v in pairs(avoidZones) do
+        if type(k) == "string" and v then
+            addEntry(k)
+        elseif type(k) == "number" then
+            if type(v) == "boolean" and v then
+                addEntry(k)
+            elseif type(v) == "string" or type(v) == "number" then
+                addEntry(v)
+            end
+        end
+    end
+    return matchers
+end
+
+local function IsZoneAvoided(zoneName, hubId, mapId, avoidMatchers)
+    if not avoidMatchers or next(avoidMatchers) == nil then
+        return false
+    end
+    if mapId and avoidMatchers[string_lower(tostring(mapId))] then
+        return true
+    end
+    local zLower = zoneName and string_lower(zoneName) or ""
+    local hLower = hubId and string_lower(hubId) or ""
+    for pattern in pairs(avoidMatchers) do
+        if zLower ~= "" and (zLower == pattern or zLower:find(pattern, 1, true)) then
+            return true
+        end
+        if hLower ~= "" and (hLower == pattern or hLower:find(pattern, 1, true)) then
+            return true
+        end
+    end
+    return false
+end
+
+local function IsFactionAllowed(entityFaction, playerFaction)
+    if not entityFaction or entityFaction == "B" or entityFaction == "Both" or entityFaction == "" then
+        return true
+    end
+    if not playerFaction or playerFaction == "" then
+        return true
+    end
+    return entityFaction == playerFaction
+end
+
+local function ArePrereqsCompleted(quest, completedSet, state)
+    if not quest.prereqs or #quest.prereqs == 0 then
+        return true
+    end
+    local questsDB = (ns.Data and ns.Data.Quests) or {}
+    for _, pid in ipairs(quest.prereqs) do
+        if not completedSet[pid] then
+            local pq = questsDB[pid]
+            -- Ignore prereqs that belong to the opposite faction/race/class
+            if not pq or (ns.GoalResolver and ns.GoalResolver:IsQuestEligibleForCharacter(pq, state)) then
+                return false
+            end
+        end
+    end
+    return true
+end
+
+local function IsQuestAllowedByConstraints(quest, state, constraints, skippedSet, avoidMatchers)
+    if not quest then
+        return false
+    end
+    if skippedSet[quest.id] then
+        return false
+    end
+    if ns.GoalResolver and not ns.GoalResolver:IsQuestEligibleForCharacter(quest, state) then
+        return false
+    elseif not IsFactionAllowed(quest.faction, state.faction) then
+        return false
+    end
+    if constraints.soloOnly then
+        if quest.isGroup or quest.isElite or quest.isDungeon then
+            return false
+        end
+    end
+    if constraints.hardcoreSafe and quest.isHardcoreRisky then
+        return false
+    end
+    if constraints.includeDungeons == false and quest.isDungeon then
+        return false
+    end
+    if quest.zoneMapId and IsZoneAvoided(quest.zone, quest.hubId, quest.zoneMapId, avoidMatchers) then
+        return false
+    end
+    return true
+end
+
+-- Nearest-neighbor + 2-opt TSP refinement over objective nodes
+local function OptimizeObjectiveTour(nodes, startX, startY)
+    local n = #nodes
+    if n <= 1 then
+        return nodes
+    end
+
+    -- 1. Nearest-neighbor initial tour
+    local remaining = {}
+    for i = 1, n do
+        remaining[i] = nodes[i]
+    end
+    local tour = {}
+    local curX, curY = startX or 50, startY or 50
+
+    while #remaining > 0 do
+        local bestIdx = 1
+        local bestDist = math_huge
+        for i = 1, #remaining do
+            local node = remaining[i]
+            local d = Dist2D(curX, curY, node.x, node.y)
+            -- Slight tie-breaker for same questId or goal-required quests
+            if node.goalKey then
+                d = d * 0.92
+            end
+            if d < bestDist then
+                bestDist = d
+                bestIdx = i
+            end
+        end
+        local chosen = table.remove(remaining, bestIdx)
+        table_insert(tour, chosen)
+        curX, curY = chosen.x or curX, chosen.y or curY
+    end
+
+    -- 2. 2-opt local refinement to untangle crossings
+    if n >= 3 then
+        local improved = true
+        local passes = 0
+        while improved and passes < 12 do
+            improved = false
+            passes = passes + 1
+            for i = 1, n - 1 do
+                for j = i + 1, n do
+                    local prevX = (i == 1) and (startX or 50) or (tour[i - 1].x or 50)
+                    local prevY = (i == 1) and (startY or 50) or (tour[i - 1].y or 50)
+                    local a = tour[i]
+                    local b = tour[j]
+                    local nextNode = tour[j + 1]
+
+                    local curCost = Dist2D(prevX, prevY, a.x, a.y)
+                    local newCost = Dist2D(prevX, prevY, b.x, b.y)
+                    if nextNode then
+                        curCost = curCost + Dist2D(b.x, b.y, nextNode.x, nextNode.y)
+                        newCost = newCost + Dist2D(a.x, a.y, nextNode.x, nextNode.y)
+                    end
+
+                    if newCost + 0.01 < curCost then
+                        -- Reverse segment [i..j]
+                        local left, right = i, j
+                        while left < right do
+                            tour[left], tour[right] = tour[right], tour[left]
+                            left = left + 1
+                            right = right - 1
+                        end
+                        improved = true
+                    end
+                end
+            end
+        end
+    end
+
+    return tour
+end
+
+-- Helper to advance simulated XP/level
+local function AdvanceSimXP(simState, gainedXP)
+    if not gainedXP or gainedXP <= 0 or simState.level >= 60 then
+        return
+    end
+    simState.xp = (simState.xp or 0) + gainedXP
+    local xpMax = GetXPToNextLevel(simState.level)
+    while simState.level < 60 and simState.xp >= xpMax do
+        simState.xp = simState.xp - xpMax
+        simState.level = simState.level + 1
+        xpMax = GetXPToNextLevel(simState.level)
+    end
+    simState.xpMax = xpMax
+end
+
+local function MakeTravelModeLabel(mode)
+    if mode == "fp" then return "Fly"
+    elseif mode == "boat" then return "Take Boat"
+    elseif mode == "zeppelin" then return "Take Zeppelin"
+    elseif mode == "skyboat" then return "Take Skyboat"
+    elseif mode == "hearthstone" then return "Use Hearthstone"
+    elseif mode == "portal" then return "Take Portal"
+    elseif mode == "ride" then return "Ride"
+    else return "Travel"
+    end
+end
+
+-- Build a grind filler step from ns.Data.GrindSpots
+local function SelectBestGrindSpot(simState, constraints, avoidMatchers, curMapId, curX, curY)
+    local spots = ns.Data and ns.Data.GrindSpots
+    if not spots or #spots == 0 then
+        return nil
+    end
+
+    local pLvl = simState.level or 1
+    local bestSpot = nil
+    local bestScore = -1
+    local bestTravel = 0
+
+    for _, spot in ipairs(spots) do
+        local ok = IsFactionAllowed(spot.faction, simState.faction)
+        if ok and constraints.hardcoreSafe and spot.isHardcoreSafe == false then
+            ok = false
+        end
+        if ok and IsZoneAvoided(spot.zone, spot.id, spot.mapId, avoidMatchers) then
+            ok = false
+        end
+        if ok then
+            local minL = spot.minLevel or 1
+            local maxL = spot.maxLevel or 60
+            local mobLvl = spot.mobLevel or math_floor((minL + maxL) / 2)
+            -- Respect Forever's green-mob penalty: strongly prefer mobLevel >= pLvl - 1 and <= pLvl + 3
+            if pLvl >= minL - 2 and pLvl <= maxL + 2 and mobLvl <= pLvl + 4 and mobLvl >= pLvl - 4 then
+                local travelSec = 120
+                if ns.TravelGraph then
+                    travelSec = ns.TravelGraph:EstimateTravelTime(curMapId, curX, curY, spot.mapId, spot.x, spot.y, simState)
+                end
+                local baseXPH = spot.xpPerHourBase or (12000 + pLvl * 600)
+                local mult = GetKillXPMultiplier(simState)
+                -- Forever green-mob penalty discount
+                local greenFactor = 1.0
+                if mobLvl < pLvl then
+                    greenFactor = math_max(0.25, 1.0 - (pLvl - mobLvl) * 0.16)
+                elseif mobLvl > pLvl + 2 then
+                    greenFactor = 0.75
+                end
+                local effXPH = baseXPH * mult * greenFactor
+                local score = effXPH / (1.0 + travelSec / 600.0)
+                if score > bestScore then
+                    bestScore = score
+                    bestSpot = spot
+                    bestTravel = travelSec
+                end
+            end
+        end
+    end
+
+    return bestSpot, bestTravel, bestScore
+end
+
+-- Core planner coroutine body
+local function PlanCore(state, pinnedGoals, constraints, yieldFn)
+    state = state or {}
+    pinnedGoals = pinnedGoals or {}
+    constraints = constraints or {}
+
+    local questsDB = (ns.Data and ns.Data.Quests) or {}
+    local hubsDB = (ns.Data and ns.Data.Hubs) or {}
+    local goalsDB = (ns.Data and ns.Data.DungeonGoals) or {}
+
+    local skippedSet = CopySet(constraints.skippedQuests)
+    local avoidMatchers = BuildAvoidZoneMatchers(constraints.avoidZones)
+
+    -- 1. Resolve pinned goals via GoalResolver DAG
+    local goalResult = { requiredQuests = {}, goalProgress = {} }
+    if ns.GoalResolver then
+        goalResult = ns.GoalResolver:Resolve(pinnedGoals, state)
+    end
+    local requiredQuests = goalResult.requiredQuests or {}
+    local goalProgress = goalResult.goalProgress or {}
+
+    if yieldFn then yieldFn() end
+
+    -- Clone mutable simulation state for multi-hub lookahead
+    local simState = {
+        level = state.level or 1,
+        xp = state.xp or 0,
+        xpMax = state.xpMax or GetXPToNextLevel(state.level or 1),
+        restedXP = state.restedXP or 0,
+        restedRatio = state.restedRatio or ((state.xpMax and state.xpMax > 0) and ((state.restedXP or 0) / state.xpMax) or 0),
+        faction = state.faction or "A",
+        race = state.race,
+        class = state.class,
+        mountSpeed = state.mountSpeed or 1.0,
+        hearthBindZone = state.hearthBindZone,
+        hearthCD = state.hearthCD or 0,
+        buffs = state.buffs or {},
+        discoveredFPs = state.discoveredFPs or {},
+        assumeAllFPs = state.assumeAllFPs,
+    }
+
+    local simCompleted = CopySet(state.completedQuests)
+    local simActive = {}
+    if state.activeQuests then
+        for qid, info in pairs(state.activeQuests) do
+            simActive[qid] = info
+        end
+    end
+
+    local curMapId = state.mapId
+    local curX = state.x or 50
+    local curY = state.y or 50
+
+    local steps = {}
+    local stepCounter = 0
+    local totalEstXP = 0
+    local totalEstTime = 0
+
+    local function PushStep(step)
+        stepCounter = stepCounter + 1
+        step.id = step.id or ("step_" .. stepCounter)
+        step.substeps = step.substeps or {}
+        step.estXP = math_floor(step.estXP or 0)
+        step.estTimeSec = math_floor(step.estTimeSec or 0)
+        totalEstXP = totalEstXP + step.estXP
+        totalEstTime = totalEstTime + step.estTimeSec
+        table_insert(steps, step)
+    end
+
+    local buffStr = FormatBuffSummary(simState)
+
+    -- 2. Emit "dungeon_ready" steps for any pinned dungeon goal that is already 100% prepped
+    if not constraints.soloOnly and constraints.includeDungeons ~= false then
+        for goalKey, prog in pairs(goalProgress) do
+            local goal = goalsDB[goalKey]
+            if prog.isReady and prog.category == "dungeon" and goal and simState.level >= (goal.minLevel or 1) then
+                local travelSec = 180
+                if ns.TravelGraph and curMapId and goal.mapId then
+                    travelSec = ns.TravelGraph:EstimateTravelTime(curMapId, curX, curY, goal.mapId, goal.x, goal.y, simState)
+                end
+                local dungeonXP = 0
+                local substeps = {}
+                for _, qid in ipairs(prog.readyQuests or {}) do
+                    local q = questsDB[qid]
+                    if q and not simCompleted[qid] then
+                        dungeonXP = dungeonXP + GetQuestEffectiveXP(q, simState.level, simState)
+                        table_insert(substeps, {
+                            text = "Complete: " .. (q.name or ("Quest " .. tostring(qid))),
+                            done = false,
+                            questId = qid,
+                            objectiveIndex = 0,
+                        })
+                    end
+                end
+                PushStep({
+                    type = "dungeon_ready",
+                    title = (prog.name or goalKey) .. " — READY TO RUN!",
+                    subtitle = string_format("%d/%d quests ready (2.375x Forever dungeon quest XP)", prog.readyCount, prog.totalCount),
+                    questId = prog.readyQuests and prog.readyQuests[1] or nil,
+                    npcName = nil,
+                    itemUse = nil,
+                    mapId = goal.mapId,
+                    x = goal.x or 50,
+                    y = goal.y or 50,
+                    estXP = dungeonXP,
+                    estTimeSec = travelSec + 1800,
+                    goalKey = goalKey,
+                    reason = string_format("All %d quests for %s are ready! Forever dungeon quests pay 2.375x XP.", prog.totalCount, prog.name or goalKey),
+                    substeps = substeps,
+                })
+            end
+        end
+    end
+
+    -- Build candidate hub list (real hubs + synthetic hubs for any orphaned required goal quests)
+    local visitedHubCount = {}
+
+    for _ = 1, MAX_MACRO_ITERATIONS do
+        if #steps >= MAX_TOTAL_STEPS then
+            break
+        end
+        if yieldFn then yieldFn() end
+
+        -- Gather candidate hubs
+        local candidates = {}
+        local coveredQuests = {}
+
+        for hubId, hub in pairs(hubsDB) do
+            local visits = visitedHubCount[hubId] or 0
+            local ok = (visits < 2) and IsFactionAllowed(hub.faction, simState.faction)
+            if ok and IsZoneAvoided(hub.zone, hubId, hub.zoneMapId, avoidMatchers) then
+                ok = false
+            end
+            if ok and constraints.hardcoreSafe and hub.isPvPZone then
+                ok = false
+            end
+
+            if ok then
+                local pickups = {}
+                local actives = {}
+                local turnins = {}
+                local hubQuestXP = 0
+                local hubKillXP = 0
+                local goalBonus = 0
+                local activeBonus = 0
+                local topGoalKey = nil
+
+                if hub.questIds then
+                    for _, qid in ipairs(hub.questIds) do
+                        local q = questsDB[qid]
+                        if q and not simCompleted[qid] and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers) then
+                            local req = requiredQuests[qid]
+                            local isAct = simActive[qid] ~= nil
+                            local isActComplete = isAct and (simActive[qid].isComplete == true)
+                            local qMin = q.minLevel or 1
+                            local qLvl = q.level or simState.level
+
+                            local levelOk = isAct or (simState.level >= qMin and qLvl <= simState.level + 5 and simState.level <= qLvl + 10)
+                            -- Allow pinned goal prereqs even if slightly lower level so ZF pre-quests always route!
+                            if req and simState.level >= qMin and qLvl <= simState.level + 6 then
+                                levelOk = true
+                            end
+
+                            if levelOk then
+                                if isActComplete then
+                                    table_insert(turnins, q)
+                                    coveredQuests[qid] = true
+                                    hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
+                                    activeBonus = activeBonus + 3500
+                                elseif isAct then
+                                    table_insert(actives, q)
+                                    coveredQuests[qid] = true
+                                    hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
+                                    hubKillXP = hubKillXP + EstimateObjectiveKillXP(q, simState)
+                                    activeBonus = activeBonus + 2500
+                                elseif ArePrereqsCompleted(q, simCompleted, simState) then
+                                    -- Skip dungeon-interior quests as normal hub objectives unless it's a pickup-only prep quest
+                                    if q.isDungeon and not req then
+                                        -- Still boost quest-loaded dungeon hubs if includeDungeons is true
+                                        if constraints.includeDungeons ~= false then
+                                            table_insert(pickups, q)
+                                            coveredQuests[qid] = true
+                                            hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
+                                        end
+                                    else
+                                        table_insert(pickups, q)
+                                        coveredQuests[qid] = true
+                                        hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
+                                        if not q.isDungeon then
+                                            hubKillXP = hubKillXP + EstimateObjectiveKillXP(q, simState)
+                                        end
+                                    end
+                                end
+
+                                if req and coveredQuests[qid] then
+                                    local delta = (req.targetLevel or simState.level) - simState.level
+                                    if delta <= 6 then
+                                        goalBonus = goalBonus + 18000 + (math_max(0, 6 - math_max(0, delta)) * 3500) + ((req.depth or 0) * 2500)
+                                    else
+                                        goalBonus = goalBonus + 5000 + ((req.depth or 0) * 1200)
+                                    end
+                                    if not topGoalKey then
+                                        topGoalKey = req.goalKey
+                                    end
+                                end
+                            end
+                        end
+                    end
+                end
+
+                local totalActionable = #pickups + #actives + #turnins
+                if totalActionable > 0 then
+                    local travelSec = 60
+                    if ns.TravelGraph and curMapId and hub.zoneMapId then
+                        travelSec = ns.TravelGraph:EstimateTravelTime(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
+                    end
+                    local estObjTime = (#pickups * 210) + (#actives * 170) + (#turnins * 45)
+                    -- Overlap efficiency: doing multiple quests in one hub saves walking time
+                    if (#pickups + #actives) >= 3 then
+                        estObjTime = estObjTime * 0.78
+                    end
+                    local denom = math_max(60, travelSec + estObjTime)
+                    local score = (hubQuestXP + hubKillXP + goalBonus + activeBonus) / denom
+
+                    table_insert(candidates, {
+                        hub = hub,
+                        hubId = hubId,
+                        pickups = pickups,
+                        actives = actives,
+                        turnins = turnins,
+                        questXP = hubQuestXP,
+                        killXP = hubKillXP,
+                        goalBonus = goalBonus,
+                        topGoalKey = topGoalKey,
+                        travelSec = travelSec,
+                        estObjTime = estObjTime,
+                        score = score,
+                    })
+                end
+            end
+        end
+
+        -- Synthesize virtual hubs for any actionable required goal quest not already covered by a hub
+        for qid, req in pairs(requiredQuests) do
+            if not coveredQuests[qid] and not simCompleted[qid] then
+                local q = questsDB[qid]
+                if q and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers) then
+                    local isAct = simActive[qid] ~= nil
+                    local qMin = q.minLevel or 1
+                    if isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState)) then
+                        local pLoc = q.pickup or q.turnin or {}
+                        local mapId = pLoc.mapId or q.zoneMapId or curMapId
+                        local hx = pLoc.x or 50
+                        local hy = pLoc.y or 50
+                        local travelSec = 90
+                        if ns.TravelGraph and curMapId and mapId then
+                            travelSec = ns.TravelGraph:EstimateTravelTime(curMapId, curX, curY, mapId, hx, hy, simState)
+                        end
+                        local qXP = GetQuestEffectiveXP(q, simState.level, simState)
+                        local kXP = q.isDungeon and 0 or EstimateObjectiveKillXP(q, simState)
+                        local delta = (req.targetLevel or simState.level) - simState.level
+                        local gBonus = (delta <= 6) and (22000 + (req.depth or 0) * 3000) or 6000
+                        local vHub = {
+                            id = "goal_quest_" .. tostring(qid),
+                            name = q.name or ("Goal Quest " .. tostring(qid)),
+                            zone = q.zone or "Goal Location",
+                            zoneMapId = mapId,
+                            x = hx,
+                            y = hy,
+                        }
+                        local pickups = (not isAct) and { q } or {}
+                        local actives = (isAct and not simActive[qid].isComplete) and { q } or {}
+                        local turnins = (isAct and simActive[qid].isComplete) and { q } or {}
+                        table_insert(candidates, {
+                            hub = vHub,
+                            hubId = vHub.id,
+                            pickups = pickups,
+                            actives = actives,
+                            turnins = turnins,
+                            questXP = qXP,
+                            killXP = kXP,
+                            goalBonus = gBonus,
+                            topGoalKey = req.goalKey,
+                            travelSec = travelSec,
+                            estObjTime = 200,
+                            score = (qXP + kXP + gBonus) / math_max(60, travelSec + 200),
+                        })
+                    end
+                end
+            end
+        end
+
+        if #candidates == 0 then
+            -- No eligible hub at current level -> emit a grind filler step to bridge the level gap
+            local spot, spotTravel = SelectBestGrindSpot(simState, constraints, avoidMatchers, curMapId, curX, curY)
+            if spot then
+                local nextLvl = math_min(60, simState.level + 1)
+                local xpNeeded = math_max(500, GetXPToNextLevel(simState.level) - (simState.xp or 0))
+                local mult = GetKillXPMultiplier(simState)
+                local estXPH = (spot.xpPerHourBase or 18000) * mult
+                local estSec = math_max(300, math_floor((xpNeeded / math_max(1000, estXPH)) * 3600))
+                if spotTravel and spotTravel > 30 and (curMapId ~= spot.mapId or Dist2D(curX, curY, spot.x, spot.y) > 15) then
+                    PushStep({
+                        type = "travel",
+                        title = "Travel to " .. (spot.name or spot.zone or "Grind Spot"),
+                        subtitle = spot.zone or "",
+                        mapId = spot.mapId,
+                        x = spot.x or 50,
+                        y = spot.y or 50,
+                        estXP = 0,
+                        estTimeSec = spotTravel,
+                        reason = "Heading to best non-green grind spot to bridge level gap.",
+                        substeps = { { text = "Arrive at " .. (spot.name or spot.zone or "Grind Spot"), done = false } },
+                    })
+                end
+                PushStep({
+                    type = "grind",
+                    title = "Grind to Level " .. tostring(nextLvl) .. " at " .. (spot.name or spot.zone or "Grind Spot"),
+                    subtitle = string_format("%s (Lv %d mobs%s)", spot.zone or "", spot.mobLevel or simState.level, buffStr and (", " .. buffStr) or ""),
+                    mapId = spot.mapId,
+                    x = spot.x or 50,
+                    y = spot.y or 50,
+                    estXP = xpNeeded,
+                    estTimeSec = estSec,
+                    targetLevel = nextLvl,
+                    targetXP = 0,
+                    reason = string_format("Best non-green grind spot (avoids Forever green-mob penalty)%s.", buffStr and (" with " .. buffStr) or ""),
+                    substeps = {
+                        { text = string_format("Grind ~%d XP to reach Level %d", xpNeeded, nextLvl), done = false },
+                    },
+                })
+                AdvanceSimXP(simState, xpNeeded)
+                curMapId, curX, curY = spot.mapId, spot.x or 50, spot.y or 50
+            else
+                break
+            end
+        else
+            -- Pick highest-scoring hub
+            table_sort(candidates, function(a, b)
+                if a.score ~= b.score then
+                    return a.score > b.score
+                end
+                return (a.hubId or "") < (b.hubId or "")
+            end)
+            local chosen = candidates[1]
+            local hub = chosen.hub
+            visitedHubCount[chosen.hubId] = (visitedHubCount[chosen.hubId] or 0) + 1
+
+            -- Micro Step 1: Travel step(s) to hub if not already there
+            if hub.zoneMapId and (curMapId ~= hub.zoneMapId or Dist2D(curX, curY, hub.x, hub.y) > 15) then
+                local path = ns.TravelGraph and ns.TravelGraph:FindPath(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
+                if path and path.legs and #path.legs > 0 then
+                    local emittedAny = false
+                    for _, leg in ipairs(path.legs) do
+                        if leg.timeSec >= 15 or leg.mode == "fp" or leg.mode == "boat" or leg.mode == "zeppelin" or leg.mode == "skyboat" or leg.mode == "hearthstone" or leg.mode == "portal" then
+                            local modeLabel = MakeTravelModeLabel(leg.mode)
+                            PushStep({
+                                type = "travel",
+                                title = modeLabel .. " to " .. (leg.toName or hub.name or "Hub"),
+                                subtitle = hub.zone or "",
+                                mapId = leg.mapId or hub.zoneMapId,
+                                x = leg.x or hub.x or 50,
+                                y = leg.y or hub.y or 50,
+                                estXP = 0,
+                                estTimeSec = leg.timeSec,
+                                goalKey = chosen.topGoalKey,
+                                travelMode = leg.mode,
+                                itemUse = (leg.mode == "hearthstone") and 6948 or nil,
+                                reason = chosen.topGoalKey
+                                    and string_format("Traveling to %s to advance %s.", hub.name or hub.zone or "hub", (goalProgress[chosen.topGoalKey] and goalProgress[chosen.topGoalKey].name) or chosen.topGoalKey)
+                                    or string_format("Fastest route to %s (%ds).", hub.name or hub.zone or "hub", math_floor(leg.timeSec)),
+                                substeps = {
+                                    { text = modeLabel .. " -> " .. (leg.toName or hub.name or "Destination"), done = false },
+                                },
+                            })
+                            emittedAny = true
+                        end
+                    end
+                    if not emittedAny then
+                        PushStep({
+                            type = "travel",
+                            title = "Travel to " .. (hub.name or hub.zone or "Hub"),
+                            subtitle = hub.zone or "",
+                            mapId = hub.zoneMapId,
+                            x = hub.x or 50,
+                            y = hub.y or 50,
+                            estXP = 0,
+                            estTimeSec = path.timeSec or 30,
+                            goalKey = chosen.topGoalKey,
+                            reason = "Moving to next optimal quest hub.",
+                            substeps = { { text = "Arrive at " .. (hub.name or hub.zone or "Hub"), done = false } },
+                        })
+                    end
+                end
+                curMapId = hub.zoneMapId
+                curX = hub.x or 50
+                curY = hub.y or 50
+            end
+
+            -- Micro Step 2: Pickup batch (grouped by NPC, goal quests prioritized)
+            if #chosen.pickups > 0 then
+                table_sort(chosen.pickups, function(a, b)
+                    local ra = requiredQuests[a.id] and requiredQuests[a.id].priority or 0
+                    local rb = requiredQuests[b.id] and requiredQuests[b.id].priority or 0
+                    if ra ~= rb then return ra > rb end
+                    return a.id < b.id
+                end)
+
+                local npcOrder = {}
+                local byNpc = {}
+                for _, q in ipairs(chosen.pickups) do
+                    local npcName = (q.pickup and q.pickup.npcName) or (hub.name .. " Questgiver")
+                    if not byNpc[npcName] then
+                        byNpc[npcName] = { npcName = npcName, loc = q.pickup or {}, quests = {} }
+                        table_insert(npcOrder, npcName)
+                    end
+                    table_insert(byNpc[npcName].quests, q)
+                end
+
+                for _, npcName in ipairs(npcOrder) do
+                    local group = byNpc[npcName]
+                    local firstQ = group.quests[1]
+                    local substeps = {}
+                    local gKey = nil
+                    for _, q in ipairs(group.quests) do
+                        local req = requiredQuests[q.id]
+                        if req and not gKey then gKey = req.goalKey end
+                        table_insert(substeps, {
+                            text = "Accept: " .. (q.name or ("Quest " .. tostring(q.id))),
+                            done = false,
+                            questId = q.id,
+                            objectiveIndex = 0,
+                        })
+                    end
+                    local title = (#group.quests == 1)
+                        and ("Accept: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
+                        or string_format("Accept %d quests from %s", #group.quests, npcName)
+                    local reason = gKey
+                        and string_format("Required for %s prep.", (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
+                        or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub")
+
+                    PushStep({
+                        type = "pickup",
+                        title = title,
+                        subtitle = npcName .. (hub.zone and (" — " .. hub.zone) or ""),
+                        questId = firstQ.id,
+                        npcName = npcName,
+                        itemUse = nil,
+                        mapId = group.loc.mapId or hub.zoneMapId,
+                        x = group.loc.x or hub.x or 50,
+                        y = group.loc.y or hub.y or 50,
+                        estXP = 0,
+                        estTimeSec = 20 * #group.quests,
+                        goalKey = gKey,
+                        reason = reason,
+                        substeps = substeps,
+                    })
+                end
+            end
+
+            -- Micro Step 3: Objective loop ordered via Nearest-Neighbor + 2-opt TSP
+            local objNodes = {}
+            local questsToComplete = {}
+            for _, q in ipairs(chosen.actives) do
+                table_insert(questsToComplete, q)
+            end
+            for _, q in ipairs(chosen.pickups) do
+                -- Dungeon-interior quests are picked up for the dungeon run, not solo-completed outside
+                if not q.isDungeon then
+                    table_insert(questsToComplete, q)
+                end
+            end
+
+            for _, q in ipairs(questsToComplete) do
+                local req = requiredQuests[q.id]
+                local gKey = req and req.goalKey or nil
+                if q.objectives and #q.objectives > 0 then
+                    -- Compute centroid of this quest's objectives for clean grouped execution, or individual nodes if spread out
+                    local firstObj = q.objectives[1]
+                    local substeps = {}
+                    local activeInfo = simActive[q.id]
+                    for idx, obj in ipairs(q.objectives) do
+                        local isDone = false
+                        if activeInfo and activeInfo.objectives and activeInfo.objectives[idx] then
+                            isDone = activeInfo.objectives[idx].finished == true
+                        end
+                        table_insert(substeps, {
+                            text = obj.text or ("Objective " .. tostring(idx)),
+                            done = isDone,
+                            questId = q.id,
+                            objectiveIndex = idx,
+                        })
+                    end
+                    table_insert(objNodes, {
+                        quest = q,
+                        mapId = firstObj.mapId or q.zoneMapId or hub.zoneMapId,
+                        x = firstObj.x or hub.x or 50,
+                        y = firstObj.y or hub.y or 50,
+                        goalKey = gKey,
+                        substeps = substeps,
+                        killXP = EstimateObjectiveKillXP(q, simState),
+                    })
+                end
+            end
+
+            local orderedObjs = OptimizeObjectiveTour(objNodes, curX, curY)
+            for _, node in ipairs(orderedObjs) do
+                local q = node.quest
+                local reasonParts = {}
+                if node.goalKey then
+                    local gp = goalProgress[node.goalKey]
+                    table_insert(reasonParts, string_format("Advances %s (%d/%d ready)", (gp and gp.name) or node.goalKey, gp and gp.readyCount or 0, gp and gp.totalCount or 0))
+                else
+                    table_insert(reasonParts, string_format("TSP-optimized loop in %s", hub.name or hub.zone or "zone"))
+                end
+                if buffStr then
+                    table_insert(reasonParts, buffStr)
+                end
+                PushStep({
+                    type = "objective",
+                    title = "Complete: " .. (q.name or ("Quest " .. tostring(q.id))),
+                    subtitle = hub.zone or "",
+                    questId = q.id,
+                    npcName = nil,
+                    itemUse = q.itemUse,
+                    mapId = node.mapId,
+                    x = node.x,
+                    y = node.y,
+                    estXP = node.killXP,
+                    estTimeSec = 180,
+                    goalKey = node.goalKey,
+                    reason = table.concat(reasonParts, " — "),
+                    substeps = node.substeps,
+                })
+                AdvanceSimXP(simState, node.killXP)
+                curMapId, curX, curY = node.mapId, node.x, node.y
+            end
+
+            -- Micro Step 4: Turn-in batch (completed active quests + newly completed non-dungeon hub quests)
+            local turninQuests = {}
+            for _, q in ipairs(chosen.turnins) do
+                table_insert(turninQuests, q)
+            end
+            for _, q in ipairs(questsToComplete) do
+                table_insert(turninQuests, q)
+            end
+
+            if #turninQuests > 0 then
+                local npcOrder = {}
+                local byNpc = {}
+                for _, q in ipairs(turninQuests) do
+                    local tLoc = q.turnin or q.pickup or {}
+                    local npcName = tLoc.npcName or (hub.name .. " Questgiver")
+                    if not byNpc[npcName] then
+                        byNpc[npcName] = { npcName = npcName, loc = tLoc, quests = {} }
+                        table_insert(npcOrder, npcName)
+                    end
+                    table_insert(byNpc[npcName].quests, q)
+                end
+
+                for _, npcName in ipairs(npcOrder) do
+                    local group = byNpc[npcName]
+                    local firstQ = group.quests[1]
+                    local substeps = {}
+                    local batchXP = 0
+                    local gKey = nil
+                    for _, q in ipairs(group.quests) do
+                        local qXP = GetQuestEffectiveXP(q, simState.level, simState)
+                        batchXP = batchXP + qXP
+                        local req = requiredQuests[q.id]
+                        if req and not gKey then gKey = req.goalKey end
+                        table_insert(substeps, {
+                            text = string_format("Turn in: %s (+%d XP)", q.name or ("Quest " .. tostring(q.id)), qXP),
+                            done = false,
+                            questId = q.id,
+                            objectiveIndex = 0,
+                        })
+                        simCompleted[q.id] = true
+                        simActive[q.id] = nil
+                    end
+
+                    local title = (#group.quests == 1)
+                        and ("Turn in: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
+                        or string_format("Turn in %d quests to %s", #group.quests, npcName)
+
+                    PushStep({
+                        type = "turnin",
+                        title = title,
+                        subtitle = npcName .. (hub.zone and (" — " .. hub.zone) or ""),
+                        questId = firstQ.id,
+                        npcName = npcName,
+                        itemUse = nil,
+                        mapId = group.loc.mapId or hub.zoneMapId,
+                        x = group.loc.x or hub.x or 50,
+                        y = group.loc.y or hub.y or 50,
+                        estXP = batchXP,
+                        estTimeSec = 25 * #group.quests,
+                        goalKey = gKey,
+                        reason = gKey
+                            and string_format("Unlocks next step for %s (+%d XP).", (goalProgress[gKey] and goalProgress[gKey].name) or gKey, batchXP)
+                            or string_format("Turn in batch for +%d XP.", batchXP),
+                        substeps = substeps,
+                    })
+                    AdvanceSimXP(simState, batchXP)
+                    curMapId = group.loc.mapId or curMapId
+                    curX = group.loc.x or curX
+                    curY = group.loc.y or curY
+                end
+            end
+
+            -- Mark picked-up dungeon quests as active in sim so they aren't re-picked
+            for _, q in ipairs(chosen.pickups) do
+                if q.isDungeon then
+                    simActive[q.id] = { isComplete = false, objectives = {} }
+                end
+            end
+        end
+    end
+
+    -- Optional rested-XP grind bonus step if player has high rested XP and route is very short
+    local restedThreshold = constraints.restedGrindThreshold or 0.5
+    if #steps < 3 and (simState.restedRatio or 0) >= restedThreshold and simState.level < 60 then
+        local spot, _ = SelectBestGrindSpot(simState, constraints, avoidMatchers, curMapId, curX, curY)
+        if spot then
+            local xpTarget = math_floor(math_min(simState.restedXP or 2000, GetXPToNextLevel(simState.level) * 0.5))
+            PushStep({
+                type = "grind",
+                title = "Burn Rested XP at " .. (spot.name or spot.zone or "Grind Spot"),
+                subtitle = string_format("%s (Lv %d mobs, 2x Rested)", spot.zone or "", spot.mobLevel or simState.level),
+                mapId = spot.mapId,
+                x = spot.x or 50,
+                y = spot.y or 50,
+                estXP = xpTarget,
+                estTimeSec = 600,
+                targetLevel = simState.level,
+                targetXP = (simState.xp or 0) + xpTarget,
+                reason = string_format("Rested XP is %.0f%% (>= %.0f%% threshold); non-green mobs maximize 2x kill XP.", (simState.restedRatio or 0) * 100, restedThreshold * 100),
+                substeps = { { text = string_format("Grind ~%d rested XP", xpTarget), done = false } },
+            })
+        end
+    end
+
+    local estXPPerHour = 0
+    if totalEstTime > 0 then
+        estXPPerHour = math_floor((totalEstXP / totalEstTime) * 3600)
+    end
+
+    return {
+        steps = steps,
+        goalProgress = goalProgress,
+        requiredQuests = requiredQuests,
+        estTotalXP = totalEstXP,
+        estTotalTimeSec = totalEstTime,
+        estXPPerHour = estXPPerHour,
+        generatedAt = (GetTime and GetTime()) or os.time(),
+    }
+end
+
+-- Synchronous route planning (for unit tests and instant small replans)
+function RoutePlanner:PlanSync(state, pinnedGoals, constraints)
+    return PlanCore(state, pinnedGoals, constraints, nil)
+end
+
+-- Non-blocking coroutine-based route planning (~4ms/frame budget so WoW never stutters)
+local activeAsyncId = 0
+
+function RoutePlanner:CancelAsync()
+    activeAsyncId = activeAsyncId + 1
+end
+
+function RoutePlanner:PlanAsync(state, pinnedGoals, constraints, onComplete)
+    activeAsyncId = activeAsyncId + 1
+    local myId = activeAsyncId
+
+    -- If no WoW timer/frame scheduler exists (headless tests), run synchronously
+    if not (C_Timer and C_Timer.After) and not CreateFrame then
+        local route = PlanCore(state, pinnedGoals, constraints, nil)
+        if onComplete then
+            onComplete(route)
+        end
+        return route
+    end
+
+    local frameStart = 0
+    local function NowMs()
+        if debugprofilestop then
+            return debugprofilestop()
+        elseif GetTime then
+            return GetTime() * 1000
+        end
+        return 0
+    end
+
+    local function YieldIfOverBudget()
+        if (NowMs() - frameStart) >= ASYNC_BUDGET_MS then
+            coroutine.yield()
+        end
+    end
+
+    local co = coroutine.create(function()
+        return PlanCore(state, pinnedGoals, constraints, YieldIfOverBudget)
+    end)
+
+    local function Tick()
+        if myId ~= activeAsyncId then
+            return
+        end
+        frameStart = NowMs()
+        local ok, result = coroutine.resume(co)
+        if not ok then
+            -- Fallback: if coroutine errored, propagate safely or run sync
+            if geterrorhandler then
+                geterrorhandler()(result)
+            end
+            return
+        end
+        if coroutine.status(co) == "dead" then
+            if myId == activeAsyncId and onComplete then
+                onComplete(result)
+            end
+        else
+            if C_Timer and C_Timer.After then
+                C_Timer.After(0, Tick)
+            end
+        end
+    end
+
+    if C_Timer and C_Timer.After then
+        C_Timer.After(0, Tick)
+    else
+        Tick()
+    end
+end
+
+-- Convenience delegation helpers for Core/Init.lua (/fxp replan) and Core/AutoHelper.lua
+function RoutePlanner:Replan(useSync)
+    if ns.StepTracker and ns.StepTracker.ForceReplan then
+        return ns.StepTracker:ForceReplan(useSync)
+    end
+    return nil
+end
+
+function RoutePlanner:GetCurrentPlan()
+    if ns.StepTracker and ns.StepTracker.GetRoute then
+        return ns.StepTracker:GetRoute()
+    end
+    return nil
+end
+
+function RoutePlanner:GetPlannedQuestIds()
+    local ids = {}
+    local plan = self:GetCurrentPlan()
+    if not plan or not plan.steps then
+        return ids
+    end
+    for _, step in ipairs(plan.steps) do
+        if type(step.questId) == "number" then
+            ids[step.questId] = true
+        end
+        if type(step.substeps) == "table" then
+            for _, sub in ipairs(step.substeps) do
+                if type(sub.questId) == "number" then
+                    ids[sub.questId] = true
+                end
+            end
+        end
+    end
+    return ids
+end
+
+return RoutePlanner

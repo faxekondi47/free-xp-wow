@@ -1,0 +1,29 @@
+## Interface: 16001
+## Title: FreeXP - Dynamic Leveling Agent
+## Notes: Pure in-game dynamic leveling guide agent for World of Warcraft: Forever (1-60)
+## Author: FreeXP Team
+## Version: 1.0.0
+## SavedVariables: FreeXPDB
+## SavedVariablesPerCharacter: FreeXPCharDB
+
+Core/Init.lua
+
+Data/QuestsDB.lua
+Data/HubsDB.lua
+Data/TravelData.lua
+Data/DungeonGoalsDB.lua
+Data/GrindSpotsDB.lua
+
+Core/XPModel.lua
+Core/PlayerState.lua
+Core/AutoHelper.lua
+
+Engine/TravelGraph.lua
+Engine/GoalResolver.lua
+Engine/RoutePlanner.lua
+Engine/StepTracker.lua
+
+UI/Theme.lua
+UI/ArrowFrame.lua
+UI/GoalsFrame.lua
+UI/MainFrame.lua
