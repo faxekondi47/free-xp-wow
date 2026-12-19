@@ -831,6 +831,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         mapId = spot.mapId,
                         x = spot.x or 50,
                         y = spot.y or 50,
+                        completeOnZoneEnter = (curMapId ~= spot.mapId),
                         estXP = 0,
                         estTimeSec = spotTravel,
                         reason = "Heading to best non-green grind spot to bridge level gap.",
@@ -880,8 +881,25 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
             )
             if shouldTravelToHub then
                 local travelNodes = (ns.Data and ns.Data.Travel and ns.Data.Travel.nodes) or {}
+                local hubContinent = ns.TravelGraph and ns.TravelGraph:GetMapContinent(hub.zoneMapId)
+                local canSuggestFPPickup = false
+                if not simState.assumeAllFPs then
+                    if (simState.level or 1) <= 15 then
+                        canSuggestFPPickup = true
+                    elseif simState.discoveredFPs and next(simState.discoveredFPs) ~= nil then
+                        for nodeId, known in pairs(simState.discoveredFPs) do
+                            if known then
+                                local n = travelNodes[nodeId]
+                                if n and (not hubContinent or not ns.TravelGraph or ns.TravelGraph:GetMapContinent(n.mapId) == hubContinent) then
+                                    canSuggestFPPickup = true
+                                    break
+                                end
+                            end
+                        end
+                    end
+                end
                 local function PushGetFPStep(fpNode, isOnTheWay)
-                    if not fpNode or not fpNode.id or simState.discoveredFPs[fpNode.id] then
+                    if not canSuggestFPPickup or not fpNode or not fpNode.id or simState.discoveredFPs[fpNode.id] then
                         return
                     end
                     simState.discoveredFPs[fpNode.id] = true
@@ -906,10 +924,31 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     })
                 end
 
-                local path = ns.TravelGraph and ns.TravelGraph:FindPath(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
+                -- Prefer the first actual quest action's coordinates in this zone over generic hub center
+                -- (avoids routing Alliance players into Horde towns like Kargath on shared hubs).
+                local destX, destY = hub.x or 50, hub.y or 50
+                local function TryPickDest(loc)
+                    if loc and (not loc.mapId or loc.mapId == hub.zoneMapId) and loc.x and loc.y then
+                        destX, destY = loc.x, loc.y
+                        return true
+                    end
+                    return false
+                end
+                local pickedDest = false
+                if #chosen.pickups > 0 then
+                    pickedDest = TryPickDest(chosen.pickups[1].pickup)
+                end
+                if not pickedDest and #chosen.actives > 0 and chosen.actives[1].objectives and chosen.actives[1].objectives[1] then
+                    pickedDest = TryPickDest(chosen.actives[1].objectives[1])
+                end
+                if not pickedDest and #chosen.turnins > 0 then
+                    pickedDest = TryPickDest(chosen.turnins[1].turnin or chosen.turnins[1].pickup)
+                end
+
+                local path = ns.TravelGraph and ns.TravelGraph:FindPath(curMapId, curX, curY, hub.zoneMapId, destX, destY, simState)
                 if path and path.legs and #path.legs > 0 then
                     local emittedAny = false
-                    for _, leg in ipairs(path.legs) do
+                    for legIdx, leg in ipairs(path.legs) do
                         local onTheWayFPs = {}
                         local destZoneFPs = {}
                         if (leg.mode == "walk" or leg.mode == "ride") and not simState.assumeAllFPs and ns.TravelGraph and ns.TravelGraph.FindUndiscoveredFPsOnLeg then
@@ -932,8 +971,14 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         if leg.timeSec >= 15 or leg.mode == "fp" or leg.mode == "boat" or leg.mode == "zeppelin" or leg.mode == "skyboat" or leg.mode == "hearthstone" or leg.mode == "portal" then
                             local modeLabel = MakeTravelModeLabel(leg.mode)
                             local destName = leg.toName or hub.name or "Hub"
-                            if (leg.mode == "walk" or leg.mode == "ride") and leg.mapId == hub.zoneMapId and hub.name and hub.name ~= "" then
-                                destName = hub.name
+                            local isCrossZoneDest = (leg.fromMapId and leg.mapId and leg.fromMapId ~= leg.mapId)
+                            local isFinalDestLeg = (leg.toNodeId == "__end__") or (legIdx == #path.legs and leg.mapId == hub.zoneMapId)
+                            if (leg.mode == "walk" or leg.mode == "ride") and leg.mapId == hub.zoneMapId then
+                                if isCrossZoneDest and hub.zone and hub.zone ~= "" then
+                                    destName = hub.zone
+                                elseif hub.name and hub.name ~= "" then
+                                    destName = hub.name
+                                end
                             end
                             local subtitle = hub.zone or ""
                             if leg.mode == "fp" and leg.fromName and leg.fromName ~= "" then
@@ -944,8 +989,9 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                 title = modeLabel .. " to " .. destName,
                                 subtitle = subtitle,
                                 mapId = leg.mapId or hub.zoneMapId,
-                                x = leg.x or hub.x or 50,
-                                y = leg.y or hub.y or 50,
+                                x = leg.x or destX,
+                                y = leg.y or destY,
+                                completeOnZoneEnter = (isCrossZoneDest and isFinalDestLeg and leg.mode ~= "hearthstone"),
                                 estXP = 0,
                                 estTimeSec = leg.timeSec,
                                 goalKey = chosen.topGoalKey,
@@ -953,7 +999,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                 itemUse = (leg.mode == "hearthstone") and 6948 or nil,
                                 reason = chosen.topGoalKey
                                     and string_format("Traveling to %s to advance %s.", hub.name or hub.zone or "hub", (goalProgress[chosen.topGoalKey] and goalProgress[chosen.topGoalKey].name) or chosen.topGoalKey)
-                                    or string_format("Fastest route to %s (%ds).", hub.name or hub.zone or "hub", math_floor(leg.timeSec)),
+                                    or string_format("Fastest route to %s (%ds).", hub.zone or hub.name or "hub", math_floor(leg.timeSec)),
                                 substeps = {
                                     { text = modeLabel .. " -> " .. destName, done = false },
                                 },
@@ -972,16 +1018,17 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     if not emittedAny then
                         PushStep({
                             type = "travel",
-                            title = "Travel to " .. (hub.name or hub.zone or "Hub"),
+                            title = "Travel to " .. ((curMapId ~= hub.zoneMapId and hub.zone) or hub.name or hub.zone or "Hub"),
                             subtitle = hub.zone or "",
                             mapId = hub.zoneMapId,
-                            x = hub.x or 50,
-                            y = hub.y or 50,
+                            x = destX,
+                            y = destY,
+                            completeOnZoneEnter = (curMapId ~= hub.zoneMapId),
                             estXP = 0,
                             estTimeSec = path.timeSec or 30,
                             goalKey = chosen.topGoalKey,
                             reason = "Moving to next optimal quest hub.",
-                            substeps = { { text = "Arrive at " .. (hub.name or hub.zone or "Hub"), done = false } },
+                            substeps = { { text = "Arrive at " .. (hub.zone or hub.name or "Hub"), done = false } },
                         })
                     end
                 end
