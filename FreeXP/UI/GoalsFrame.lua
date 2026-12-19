@@ -495,6 +495,57 @@ function GoalsFrame:Refresh()
     end)
     y = y - 54
 
+    -- Skipped Steps management card
+    local skipCount = 0
+    if ns.StepTracker and ns.StepTracker.GetSkippedCount then
+        skipCount = ns.StepTracker:GetSkippedCount()
+    else
+        for _, v in pairs(db.skippedQuests or {}) do
+            if v then skipCount = skipCount + 1 end
+        end
+    end
+
+    local skipCard = CreateFrame("Frame", nil, parent, "BackdropTemplate")
+    skipCard:SetSize(width, 34)
+    skipCard:SetPoint("TOPLEFT", parent, "TOPLEFT", 0, y)
+    Theme:ApplyBackdrop(skipCard, Theme.Colors.cardAltBg, Theme.Colors.border)
+    self:TrackWidget(skipCard)
+
+    local skipInfo = skipCard:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
+    skipInfo:SetPoint("LEFT", skipCard, "LEFT", 8, 0)
+    skipInfo:SetText(string.format("Skipped Quests: %s", Theme:ColorText(skipCount > 0 and Theme.Hex.amber or Theme.Hex.muted, tostring(skipCount))))
+
+    local clearSkipBtn = Theme:CreateButton(skipCard, nil, "Unskip All", 70, 22, function()
+        if ns.StepTracker and ns.StepTracker.ClearSkippedQuests then
+            ns.StepTracker:ClearSkippedQuests()
+        else
+            local charDb = EnsureCharDB()
+            charDb.skippedQuests = {}
+            TriggerReplan()
+        end
+        GoalsFrame:Refresh()
+    end)
+    clearSkipBtn:SetPoint("RIGHT", skipCard, "RIGHT", -6, 0)
+    clearSkipBtn.tooltipTitle = "Unskip All"
+    clearSkipBtn.tooltipText = "Restore all skipped quests/steps and replan."
+    if skipCount == 0 and clearSkipBtn.Disable then
+        clearSkipBtn:Disable()
+    end
+
+    local undoSkipBtn = Theme:CreateButton(skipCard, nil, "Undo Last", 66, 22, function()
+        if ns.StepTracker and ns.StepTracker.UnskipLastStep then
+            ns.StepTracker:UnskipLastStep()
+        end
+        GoalsFrame:Refresh()
+    end)
+    undoSkipBtn:SetPoint("RIGHT", clearSkipBtn, "LEFT", -4, 0)
+    undoSkipBtn.tooltipTitle = "Undo Last Skip"
+    undoSkipBtn.tooltipText = "Restore the most recently skipped step and replan."
+    if skipCount == 0 and undoSkipBtn.Disable then
+        undoSkipBtn:Disable()
+    end
+    y = y - 40
+
     -- 4. Avoid Zones
     y = y - 4
     y = self:AddSectionHeader(parent, y, "AVOID ZONES")

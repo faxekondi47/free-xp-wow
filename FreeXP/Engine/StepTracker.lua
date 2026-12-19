@@ -12,6 +12,7 @@ local StepTracker = {
     initialized = false,
     lastState = nil,
     skippedStepIds = {},
+    skipHistory = {},
 }
 
 ns.StepTracker = StepTracker
@@ -342,26 +343,39 @@ function StepTracker:SkipCurrentStep(overrideState)
 
     local db = EnsureCharDB()
     local recordedQuest = false
+    local entry = { questIds = {}, stepId = nil }
+    local seen = {}
 
     if step.questId then
         db.skippedQuests[step.questId] = true
+        if not seen[step.questId] then
+            seen[step.questId] = true
+            table_insert(entry.questIds, step.questId)
+        end
         recordedQuest = true
     end
     if step.substeps then
         for _, sub in ipairs(step.substeps) do
             if sub.questId then
                 db.skippedQuests[sub.questId] = true
+                if not seen[sub.questId] then
+                    seen[sub.questId] = true
+                    table_insert(entry.questIds, sub.questId)
+                end
                 recordedQuest = true
             end
         end
     end
 
     if recordedQuest then
+        table_insert(self.skipHistory, entry)
         -- Replan synchronously so UI and headless tests immediately see the new route
         self:ForceReplan(true, overrideState)
     else
         -- Non-quest step (e.g. travel or grind): advance past it
         self.skippedStepIds[step.id] = true
+        entry.stepId = step.id
+        table_insert(self.skipHistory, entry)
         self.currentStepIndex = self.currentStepIndex + 1
         local nextStep, idx, total = self:GetCurrentStep()
         if not nextStep then
@@ -371,6 +385,76 @@ function StepTracker:SkipCurrentStep(overrideState)
         end
     end
 
+    return true
+end
+
+function StepTracker:GetSkippedCount()
+    local db = EnsureCharDB()
+    local count = 0
+    if db.skippedQuests then
+        for _, v in pairs(db.skippedQuests) do
+            if v then
+                count = count + 1
+            end
+        end
+    end
+    if self.skippedStepIds then
+        for _, v in pairs(self.skippedStepIds) do
+            if v then
+                count = count + 1
+            end
+        end
+    end
+    return count
+end
+
+function StepTracker:UnskipLastStep(overrideState)
+    local db = EnsureCharDB()
+    if self.skipHistory and #self.skipHistory > 0 then
+        local entry = table.remove(self.skipHistory)
+        if entry.questIds then
+            for _, qid in ipairs(entry.questIds) do
+                db.skippedQuests[qid] = nil
+            end
+        end
+        if entry.stepId then
+            self.skippedStepIds[entry.stepId] = nil
+        end
+        self:ForceReplan(true, overrideState)
+        return true
+    end
+
+    -- Fallback for persisted skips from a previous session (after /reload)
+    local keys = {}
+    if db.skippedQuests then
+        for qid, v in pairs(db.skippedQuests) do
+            if v then
+                table_insert(keys, qid)
+            end
+        end
+    end
+    if #keys > 0 then
+        table_sort(keys)
+        db.skippedQuests[keys[#keys]] = nil
+        self:ForceReplan(true, overrideState)
+        return true
+    end
+
+    if self.skippedStepIds and next(self.skippedStepIds) ~= nil then
+        self.skippedStepIds = {}
+        self:ForceReplan(true, overrideState)
+        return true
+    end
+
+    return false
+end
+
+function StepTracker:ClearSkippedQuests(overrideState)
+    local db = EnsureCharDB()
+    db.skippedQuests = {}
+    self.skippedStepIds = {}
+    self.skipHistory = {}
+    self:ForceReplan(true, overrideState)
     return true
 end
 
@@ -459,9 +543,16 @@ function StepTracker:Init()
         self.eventFrame = frame
     end
 
-    -- Listen to core initialization if Core/Init.lua fires ADDON_READY
+    -- Listen to core initialization and reset/replan requests
     if ns.RegisterCallback then
         ns:RegisterCallback("ADDON_READY", function()
+            StepTracker:ForceReplan(false)
+        end)
+        ns:RegisterCallback("ROUTE_REPLAN_REQUESTED", function(reason)
+            if reason == "reset" then
+                StepTracker.skippedStepIds = {}
+                StepTracker.skipHistory = {}
+            end
             StepTracker:ForceReplan(false)
         end)
     end

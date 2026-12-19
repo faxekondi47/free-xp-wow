@@ -607,6 +607,194 @@
     "itemUse": 9241
   },
   {
+    "id": 1690,
+    "name": "Wastewander Justice",
+    "level": 43,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 3900,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7407, "npcName": "Chief Engineer Bilgewhizzle", "mapId": 1446, "x": 52.4, "y": 28.5 },
+    "turnin": { "npcId": 7407, "npcName": "Chief Engineer Bilgewhizzle", "mapId": 1446, "x": 52.4, "y": 28.5 },
+    "objectives": [
+      { "type": "kill", "text": "Wastewander Bandit slain", "mapId": 1446, "x": 63.0, "y": 30.0, "mobLevel": 41, "count": 10 },
+      { "type": "kill", "text": "Wastewander Thief slain", "mapId": 1446, "x": 63.0, "y": 30.0, "mobLevel": 41, "count": 10 }
+    ]
+  },
+  {
+    "id": 1691,
+    "name": "More Wastewander Justice",
+    "level": 44,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 4100,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [1690],
+    "pickup": { "npcId": 7407, "npcName": "Chief Engineer Bilgewhizzle", "mapId": 1446, "x": 52.4, "y": 28.5 },
+    "turnin": { "npcId": 7407, "npcName": "Chief Engineer Bilgewhizzle", "mapId": 1446, "x": 52.4, "y": 28.5 },
+    "objectives": [
+      { "type": "kill", "text": "Wastewander Rogue slain", "mapId": 1446, "x": 60.5, "y": 39.5, "mobLevel": 43, "count": 8 },
+      { "type": "kill", "text": "Wastewander Assassin slain", "mapId": 1446, "x": 60.5, "y": 39.5, "mobLevel": 43, "count": 6 },
+      { "type": "kill", "text": "Wastewander Shadow Mage slain", "mapId": 1446, "x": 60.5, "y": 39.5, "mobLevel": 44, "count": 10 }
+    ]
+  },
+  {
+    "id": 1707,
+    "name": "Water Pouch Bounty",
+    "level": 44,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 4100,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7408, "npcName": "Spigot Operator Luglunket", "mapId": 1446, "x": 52.5, "y": 28.4 },
+    "turnin": { "npcId": 7408, "npcName": "Spigot Operator Luglunket", "mapId": 1446, "x": 52.5, "y": 28.4 },
+    "objectives": [
+      { "type": "collect", "text": "Wastewander Water Pouch from Wastewander mobs", "mapId": 1446, "x": 62.5, "y": 31.5, "mobLevel": 42, "count": 5 }
+    ]
+  },
+  {
+    "id": 8365,
+    "name": "Pirate Hats Ahoy!",
+    "level": 45,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 4200,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7880, "npcName": "Haughty Modiste", "mapId": 1446, "x": 66.5, "y": 22.3 },
+    "turnin": { "npcId": 7880, "npcName": "Haughty Modiste", "mapId": 1446, "x": 66.5, "y": 22.3 },
+    "objectives": [
+      { "type": "collect", "text": "Southsea Pirate Hat from Lost Rigger Cove pirates", "mapId": 1446, "x": 72.5, "y": 46.5, "mobLevel": 44, "count": 20 }
+    ]
+  },
+  {
+    "id": 8366,
+    "name": "Southsea Shakedown",
+    "level": 45,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 4200,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7881, "npcName": "Security Chief Bilgewhizzle", "mapId": 1446, "x": 67.1, "y": 23.9 },
+    "turnin": { "npcId": 7881, "npcName": "Security Chief Bilgewhizzle", "mapId": 1446, "x": 67.1, "y": 23.9 },
+    "objectives": [
+      { "type": "kill", "text": "Southsea Pirate slain", "mapId": 1446, "x": 72.5, "y": 46.5, "mobLevel": 44, "count": 10 },
+      { "type": "kill", "text": "Southsea Freebooter slain", "mapId": 1446, "x": 72.5, "y": 46.5, "mobLevel": 44, "count": 10 },
+      { "type": "kill", "text": "Southsea Dock Worker slain", "mapId": 1446, "x": 72.5, "y": 46.5, "mobLevel": 45, "count": 10 },
+      { "type": "kill", "text": "Southsea Swashbuckler slain", "mapId": 1446, "x": 72.5, "y": 46.5, "mobLevel": 45, "count": 10 }
+    ]
+  },
+  {
+    "id": 2875,
+    "name": "WANTED: Andre Firebeard",
+    "level": 45,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 4200,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7881, "npcName": "Wanted Poster (Steamwheedle Port)", "mapId": 1446, "x": 67.0, "y": 23.8 },
+    "turnin": { "npcId": 7881, "npcName": "Security Chief Bilgewhizzle", "mapId": 1446, "x": 67.1, "y": 23.9 },
+    "objectives": [
+      { "type": "collect", "text": "Firebeard's Head in Lost Rigger Cove", "mapId": 1446, "x": 73.5, "y": 47.2, "mobLevel": 45, "count": 1 }
+    ]
+  },
+  {
+    "id": 992,
+    "name": "Gadgetzan Water Survey",
+    "level": 46,
+    "minLevel": 38,
+    "faction": "B",
+    "xp": 4350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7724, "npcName": "Senior Surveyor Fizzledowser", "mapId": 1446, "x": 50.2, "y": 27.5 },
+    "turnin": { "npcId": 7724, "npcName": "Senior Surveyor Fizzledowser", "mapId": 1446, "x": 50.2, "y": 27.5 },
+    "objectives": [
+      { "type": "interact", "text": "Tapped Dowsing Widget at Sandsorrow Watch", "mapId": 1446, "x": 39.4, "y": 29.2, "mobLevel": 45, "count": 1 }
+    ]
+  },
+  {
+    "id": 2605,
+    "name": "The Thirsty Goblin",
+    "level": 49,
+    "minLevel": 44,
+    "faction": "B",
+    "xp": 4850,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7407, "npcName": "Marin Noggenfogger", "mapId": 1446, "x": 51.8, "y": 28.7 },
+    "turnin": { "npcId": 7407, "npcName": "Marin Noggenfogger", "mapId": 1446, "x": 51.8, "y": 28.7 },
+    "objectives": [
+      { "type": "collect", "text": "Laden Dew Gland from Thistleshrub Dew Collectors", "mapId": 1446, "x": 29.5, "y": 65.0, "mobLevel": 49, "count": 1 }
+    ]
+  },
+  {
+    "id": 5863,
+    "name": "The Dunemaul Compound",
+    "level": 49,
+    "minLevel": 44,
+    "faction": "B",
+    "xp": 4850,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 11811, "npcName": "Andi Lynn", "mapId": 1446, "x": 52.8, "y": 27.4 },
+    "turnin": { "npcId": 11811, "npcName": "Andi Lynn", "mapId": 1446, "x": 52.8, "y": 27.4 },
+    "objectives": [
+      { "type": "kill", "text": "Dunemaul Brute slain", "mapId": 1446, "x": 41.5, "y": 56.5, "mobLevel": 48, "count": 10 },
+      { "type": "kill", "text": "Dunemaul Enforcer slain", "mapId": 1446, "x": 41.5, "y": 56.5, "mobLevel": 49, "count": 10 },
+      { "type": "kill", "text": "Gor'marok the Ravager slain", "mapId": 1446, "x": 41.5, "y": 57.5, "mobLevel": 49, "count": 1 }
+    ]
+  },
+  {
     "id": 2278,
     "name": "The Platinum Discs",
     "level": 47,

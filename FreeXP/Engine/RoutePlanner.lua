@@ -21,8 +21,8 @@ local string_format = string.format
 local table_insert = table.insert
 local table_sort = table.sort
 
-local MAX_MACRO_ITERATIONS = 5
-local MAX_TOTAL_STEPS = 32
+local MAX_MACRO_ITERATIONS = 14
+local MAX_TOTAL_STEPS = 56
 local ASYNC_BUDGET_MS = 4.0
 
 -- Common zone abbreviation aliases for avoidZones matching
@@ -90,6 +90,24 @@ local function GetQuestEffectiveXP(quest, playerLevel, state)
     end
     local mult = math_max(0.10, 1.0 - (diff - 5) * 0.20)
     return math_floor(baseXP * mult)
+end
+
+-- Level-appropriateness weight: prefer yellow/green quests over orange/red quests
+local function GetQuestLevelFactor(quest, playerLevel)
+    if not quest then
+        return 1.0
+    end
+    local qLvl = quest.level or playerLevel or 1
+    local diff = qLvl - (playerLevel or 1)
+    if diff <= 1 then
+        return 1.0
+    elseif diff == 2 then
+        return 0.85
+    elseif diff == 3 then
+        return 0.55
+    else
+        return 0.30
+    end
 end
 
 local function GetKillXPMultiplier(state)
@@ -508,11 +526,21 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
 
     local buffStr = FormatBuffSummary(simState)
 
-    -- 2. Emit "dungeon_ready" steps for any pinned dungeon goal that is already 100% prepped
-    if not constraints.soloOnly and constraints.includeDungeons ~= false then
-        for goalKey, prog in pairs(goalProgress) do
+    local emittedDungeonReady = {}
+    local function EmitReadyDungeons(progressMap)
+        if constraints.soloOnly or constraints.includeDungeons == false or not progressMap then
+            return
+        end
+        local keys = {}
+        for goalKey in pairs(progressMap) do
+            table_insert(keys, goalKey)
+        end
+        table_sort(keys)
+        for _, goalKey in ipairs(keys) do
+            local prog = progressMap[goalKey]
             local goal = goalsDB[goalKey]
-            if prog.isReady and prog.category == "dungeon" and goal and simState.level >= (goal.minLevel or 1) then
+            if not emittedDungeonReady[goalKey] and prog and prog.isReady and prog.category == "dungeon" and goal and simState.level >= (goal.minLevel or 1) then
+                emittedDungeonReady[goalKey] = true
                 local travelSec = 180
                 if ns.TravelGraph and curMapId and goal.mapId then
                     travelSec = ns.TravelGraph:EstimateTravelTime(curMapId, curX, curY, goal.mapId, goal.x, goal.y, simState)
@@ -551,6 +579,9 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
         end
     end
 
+    -- 2. Emit "dungeon_ready" steps for any pinned dungeon goal that is already 100% prepped
+    EmitReadyDungeons(goalProgress)
+
     -- Build candidate hub list (real hubs + synthetic hubs for any orphaned required goal quests)
     local visitedHubCount = {}
 
@@ -583,6 +614,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 local goalBonus = 0
                 local activeBonus = 0
                 local topGoalKey = nil
+                local estPickupTime = 0
 
                 if hub.questIds then
                     for _, qid in ipairs(hub.questIds) do
@@ -594,24 +626,35 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                             local qMin = q.minLevel or 1
                             local qLvl = q.level or simState.level
 
-                            local levelOk = isAct or (simState.level >= qMin and qLvl <= simState.level + 5 and simState.level <= qLvl + 10)
-                            -- Allow pinned goal prereqs even if slightly lower level so ZF pre-quests always route!
-                            if req and simState.level >= qMin and qLvl <= simState.level + 6 then
+                            local levelOk = isAct or (simState.level >= qMin and qLvl <= simState.level + 3 and simState.level <= qLvl + 10)
+                            -- Allow pinned goal prereqs & dungeon pickups as long as minLevel is met (so ZF pre-quests always route!)
+                            if req and simState.level >= qMin and (q.isDungeon or qLvl <= simState.level + 6) then
                                 levelOk = true
                             end
 
                             if levelOk then
+                                local addedAction = false
+                                local lvlFactor = q.isDungeon and 1.0 or GetQuestLevelFactor(q, simState.level)
+
                                 if isActComplete then
                                     table_insert(turnins, q)
                                     coveredQuests[qid] = true
+                                    addedAction = true
                                     hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
                                     activeBonus = activeBonus + 3500
                                 elseif isAct then
-                                    table_insert(actives, q)
-                                    coveredQuests[qid] = true
-                                    hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
-                                    hubKillXP = hubKillXP + EstimateObjectiveKillXP(q, simState)
-                                    activeBonus = activeBonus + 2500
+                                    if q.isDungeon then
+                                        -- Active incomplete dungeon quest is already picked up and waiting for the dungeon run;
+                                        -- never route it as a solo outdoor objective before prep is finished.
+                                        coveredQuests[qid] = true
+                                    else
+                                        table_insert(actives, q)
+                                        coveredQuests[qid] = true
+                                        addedAction = true
+                                        hubQuestXP = hubQuestXP + (GetQuestEffectiveXP(q, simState.level, simState) * lvlFactor)
+                                        hubKillXP = hubKillXP + (EstimateObjectiveKillXP(q, simState) * lvlFactor)
+                                        activeBonus = activeBonus + (2500 * lvlFactor)
+                                    end
                                 elseif ArePrereqsCompleted(q, simCompleted, simState) then
                                     -- Skip dungeon-interior quests as normal hub objectives unless it's a pickup-only prep quest
                                     if q.isDungeon and not req then
@@ -619,19 +662,23 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                         if constraints.includeDungeons ~= false then
                                             table_insert(pickups, q)
                                             coveredQuests[qid] = true
+                                            addedAction = true
+                                            estPickupTime = estPickupTime + 30
                                             hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
                                         end
                                     else
                                         table_insert(pickups, q)
                                         coveredQuests[qid] = true
-                                        hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
+                                        addedAction = true
+                                        estPickupTime = estPickupTime + (q.isDungeon and 30 or 210)
+                                        hubQuestXP = hubQuestXP + (GetQuestEffectiveXP(q, simState.level, simState) * lvlFactor)
                                         if not q.isDungeon then
-                                            hubKillXP = hubKillXP + EstimateObjectiveKillXP(q, simState)
+                                            hubKillXP = hubKillXP + (EstimateObjectiveKillXP(q, simState) * lvlFactor)
                                         end
                                     end
                                 end
 
-                                if req and coveredQuests[qid] then
+                                if req and addedAction then
                                     local delta = (req.targetLevel or simState.level) - simState.level
                                     if delta <= 6 then
                                         goalBonus = goalBonus + 18000 + (math_max(0, 6 - math_max(0, delta)) * 3500) + ((req.depth or 0) * 2500)
@@ -653,7 +700,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     if ns.TravelGraph and curMapId and hub.zoneMapId then
                         travelSec = ns.TravelGraph:EstimateTravelTime(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
                     end
-                    local estObjTime = (#pickups * 210) + (#actives * 170) + (#turnins * 45)
+                    local estObjTime = estPickupTime + (#actives * 170) + (#turnins * 45)
                     -- Overlap efficiency: doing multiple quests in one hub saves walking time
                     if (#pickups + #actives) >= 3 then
                         estObjTime = estObjTime * 0.78
@@ -685,8 +732,10 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 local q = questsDB[qid]
                 if q and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers) then
                     local isAct = simActive[qid] ~= nil
+                    local isActComplete = isAct and (simActive[qid].isComplete == true)
                     local qMin = q.minLevel or 1
-                    if isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState)) then
+                    -- Active incomplete dungeon quests are already in the quest log and ready for the dungeon run
+                    if not (q.isDungeon and isAct and not isActComplete) and (isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState))) then
                         local pLoc = q.pickup or q.turnin or {}
                         local mapId = pLoc.mapId or q.zoneMapId or curMapId
                         local hx = pLoc.x or 50
@@ -708,8 +757,9 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                             y = hy,
                         }
                         local pickups = (not isAct) and { q } or {}
-                        local actives = (isAct and not simActive[qid].isComplete) and { q } or {}
-                        local turnins = (isAct and simActive[qid].isComplete) and { q } or {}
+                        local actives = (isAct and not isActComplete and not q.isDungeon) and { q } or {}
+                        local turnins = (isActComplete) and { q } or {}
+                        local estObjTime = q.isDungeon and 30 or 200
                         table_insert(candidates, {
                             hub = vHub,
                             hubId = vHub.id,
@@ -721,8 +771,8 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                             goalBonus = gBonus,
                             topGoalKey = req.goalKey,
                             travelSec = travelSec,
-                            estObjTime = 200,
-                            score = (qXP + kXP + gBonus) / math_max(60, travelSec + 200),
+                            estObjTime = estObjTime,
+                            score = (qXP + kXP + gBonus) / math_max(60, travelSec + estObjTime),
                         })
                     end
                 end
@@ -901,7 +951,9 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
             local objNodes = {}
             local questsToComplete = {}
             for _, q in ipairs(chosen.actives) do
-                table_insert(questsToComplete, q)
+                if not q.isDungeon then
+                    table_insert(questsToComplete, q)
+                end
             end
             for _, q in ipairs(chosen.pickups) do
                 -- Dungeon-interior quests are picked up for the dungeon run, not solo-completed outside
@@ -1051,6 +1103,30 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
             for _, q in ipairs(chosen.pickups) do
                 if q.isDungeon then
                     simActive[q.id] = { isComplete = false, objectives = {} }
+                end
+            end
+
+            -- If simulated prep just finished all requirements for a pinned dungeon goal, emit dungeon_ready now!
+            if ns.GoalResolver and next(goalProgress) ~= nil then
+                local simGoalSnap = {
+                    level = simState.level,
+                    faction = simState.faction,
+                    race = simState.race,
+                    class = simState.class,
+                    completedQuests = simCompleted,
+                    activeQuests = simActive,
+                }
+                local simProgressMap = {}
+                for goalKey in pairs(goalProgress) do
+                    if not emittedDungeonReady[goalKey] then
+                        local simProg = ns.GoalResolver:ResolveSingleGoal(goalKey, simGoalSnap)
+                        if simProg and simProg.isReady then
+                            simProgressMap[goalKey] = simProg
+                        end
+                    end
+                end
+                if next(simProgressMap) ~= nil then
+                    EmitReadyDungeons(simProgressMap)
                 end
             end
         end
