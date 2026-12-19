@@ -63,6 +63,7 @@ local function EnsureCharDB()
         avoidZones = {},
         restedGrindThreshold = 0.5,
         includeDungeons = true,
+        straightToDungeon = false,
     }
     FreeXPCharDB.constraints.avoidZones = FreeXPCharDB.constraints.avoidZones or {}
     if FreeXPCharDB.constraints.restedGrindThreshold == nil then
@@ -70,6 +71,9 @@ local function EnsureCharDB()
     end
     if FreeXPCharDB.constraints.includeDungeons == nil then
         FreeXPCharDB.constraints.includeDungeons = true
+    end
+    if FreeXPCharDB.constraints.straightToDungeon == nil then
+        FreeXPCharDB.constraints.straightToDungeon = false
     end
     FreeXPDB = FreeXPDB or {}
     return FreeXPCharDB
@@ -438,6 +442,11 @@ function GoalsFrame:Refresh()
             field = "includeDungeons",
             label = "Include Dungeon Recommendations",
             tip = "Factors in Forever's 2.375x dungeon quest XP when planning.",
+        },
+        {
+            field = "straightToDungeon",
+            label = "Straight to dungeon",
+            tip = "When a dungeon goal is pinned, skip unrelated open-world quests and only route its immediate pickups and pre-quests until you are ready to run.",
         },
     }
 

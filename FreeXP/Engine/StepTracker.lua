@@ -62,6 +62,7 @@ local function EnsureCharDB()
             avoidZones = {},
             restedGrindThreshold = 0.5,
             includeDungeons = true,
+            straightToDungeon = false,
         }
     end
     return db

@@ -595,6 +595,27 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
         local candidates = {}
         local coveredQuests = {}
 
+        -- Straight-to-Dungeon mode: when enabled and at least one pinned goal quest/prereq
+        -- is currently actionable, skip unrelated open-world quests until all pinned goals are ready.
+        local straightModeActive = false
+        if constraints.straightToDungeon == true then
+            for qid in pairs(requiredQuests) do
+                if not simCompleted[qid] then
+                    local rq = questsDB[qid]
+                    if rq and IsQuestAllowedByConstraints(rq, simState, constraints, skippedSet, avoidMatchers) then
+                        local isAct = simActive[qid] ~= nil
+                        local isActComplete = isAct and (simActive[qid].isComplete == true)
+                        local qMin = rq.minLevel or 1
+                        if not (rq.isDungeon and isAct and not isActComplete)
+                            and (isAct or (simState.level >= qMin and ArePrereqsCompleted(rq, simCompleted, simState))) then
+                            straightModeActive = true
+                            break
+                        end
+                    end
+                end
+            end
+        end
+
         for hubId, hub in pairs(hubsDB) do
             local visits = visitedHubCount[hubId] or 0
             local ok = (visits < 2) and IsFactionAllowed(hub.faction, simState.faction)
@@ -619,7 +640,8 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 if hub.questIds then
                     for _, qid in ipairs(hub.questIds) do
                         local q = questsDB[qid]
-                        if q and not simCompleted[qid] and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers) then
+                        if q and not simCompleted[qid] and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers)
+                            and (not straightModeActive or requiredQuests[qid] ~= nil) then
                             local req = requiredQuests[qid]
                             local isAct = simActive[qid] ~= nil
                             local isActComplete = isAct and (simActive[qid].isComplete == true)
@@ -835,17 +857,28 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
             local hub = chosen.hub
             visitedHubCount[chosen.hubId] = (visitedHubCount[chosen.hubId] or 0) + 1
 
-            -- Micro Step 1: Travel step(s) to hub if not already there
-            if hub.zoneMapId and (curMapId ~= hub.zoneMapId or Dist2D(curX, curY, hub.x, hub.y) > 15) then
+            -- Micro Step 1: Travel step(s) to hub if not already there.
+            -- Skip same-zone hub-center travel when there are no pickups and we are heading
+            -- straight to outdoor objectives (e.g. already in Tanaris with only active objectives).
+            local needsHubVisit = (#chosen.pickups > 0) or (#chosen.actives == 0 and #chosen.turnins > 0)
+            local shouldTravelToHub = hub.zoneMapId and (
+                curMapId ~= hub.zoneMapId
+                or (needsHubVisit and Dist2D(curX, curY, hub.x, hub.y) > 15)
+            )
+            if shouldTravelToHub then
                 local path = ns.TravelGraph and ns.TravelGraph:FindPath(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
                 if path and path.legs and #path.legs > 0 then
                     local emittedAny = false
                     for _, leg in ipairs(path.legs) do
                         if leg.timeSec >= 15 or leg.mode == "fp" or leg.mode == "boat" or leg.mode == "zeppelin" or leg.mode == "skyboat" or leg.mode == "hearthstone" or leg.mode == "portal" then
                             local modeLabel = MakeTravelModeLabel(leg.mode)
+                            local destName = leg.toName or hub.name or "Hub"
+                            if leg.mode == "walk" and curMapId == hub.zoneMapId and leg.mapId == hub.zoneMapId and hub.name and hub.name ~= "" then
+                                destName = hub.name
+                            end
                             PushStep({
                                 type = "travel",
-                                title = modeLabel .. " to " .. (leg.toName or hub.name or "Hub"),
+                                title = modeLabel .. " to " .. destName,
                                 subtitle = hub.zone or "",
                                 mapId = leg.mapId or hub.zoneMapId,
                                 x = leg.x or hub.x or 50,
@@ -859,7 +892,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                     and string_format("Traveling to %s to advance %s.", hub.name or hub.zone or "hub", (goalProgress[chosen.topGoalKey] and goalProgress[chosen.topGoalKey].name) or chosen.topGoalKey)
                                     or string_format("Fastest route to %s (%ds).", hub.name or hub.zone or "hub", math_floor(leg.timeSec)),
                                 substeps = {
-                                    { text = modeLabel .. " -> " .. (leg.toName or hub.name or "Destination"), done = false },
+                                    { text = modeLabel .. " -> " .. destName, done = false },
                                 },
                             })
                             emittedAny = true
