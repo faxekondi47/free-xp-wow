@@ -772,7 +772,7 @@ ns.Data.Hubs = {
     x = 78,
     y = 77.1,
     isPvPZone = true,
-    questIds = { 1104, 1105, 1106, 2770 },
+    questIds = { 1104, 1105, 2770, 1106 },
   },
   ["thunderbluff_city"] = {
     id = "thunderbluff_city",

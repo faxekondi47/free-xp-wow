@@ -261,6 +261,25 @@ def test_forever_zones_dungeons_zf_and_sleeping_bag():
         if q.get("prereqs") and len(q["prereqs"]) > 0:
             has_prereq = True
     assert has_prereq, "Expected Zul'Farrak quests to have prerequisite chains"
+    for bad_qid in (1106, 1108, 1137):
+        assert bad_qid not in zf_qids, f"ZF goal should not include non-ZF Badlands quest {bad_qid}"
+    gahzrilla = quests.get("2770")
+    assert gahzrilla is not None and not (gahzrilla.get("prereqs") or []), (
+        "Gahz'rilla (2770) should not require the Martek the Exiled / News for Fizzle chain"
+    )
+    # Verify no dungeon goal's questIds includes a non-dungeon quest that is a prereq of another quest in the same goal
+    for gkey, goal in dungeons.items():
+        if goal.get("category") != "dungeon":
+            continue
+        gqids = goal.get("questIds") or []
+        prereqs_in_goal = set()
+        for qid in gqids:
+            prereqs_in_goal.update((quests.get(str(qid)) or {}).get("prereqs") or [])
+        for qid in gqids:
+            q = quests.get(str(qid)) or {}
+            assert q.get("isDungeon") or qid not in prereqs_in_goal, (
+                f"Dungeon goal '{gkey}' includes non-dungeon prereq {qid} in questIds"
+            )
 
     # 4. Verify Cozy Sleeping Bag milestone exists
     has_bag = any(

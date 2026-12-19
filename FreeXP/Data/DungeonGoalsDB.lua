@@ -91,7 +91,7 @@ ns.Data.DungeonGoals = {
     mapId = 1436,
     x = 42.6,
     y = 71.7,
-    questIds = { 65, 167, 214, 166 },
+    questIds = { 167, 214, 166 },
     description = "Defias Brotherhood stronghold beneath Moonbrook, culminating in Edwin VanCleef.",
   },
   ["DROWNED"] = {
@@ -136,7 +136,7 @@ ns.Data.DungeonGoals = {
     mapId = 2548,
     x = 47.2,
     y = 21.8,
-    questIds = { 90101, 90103, 90104, 90102, 90106, 90107, 90108, 90105 },
+    questIds = { 90104, 90106, 90107, 90108, 90105 },
     description = "WoW Forever capital fortress of the Krol'dok Ogres and Twilight's Hammer in northern Riverglades. Features Key Ingredients shortcut and Overlord Mugg.",
   },
   ["LORDAERON"] = {
@@ -181,7 +181,7 @@ ns.Data.DungeonGoals = {
     mapId = 1454,
     x = 52.6,
     y = 49,
-    questIds = { 5726, 5722, 5728 },
+    questIds = { 5722, 5728 },
     description = "Orgrimmar's Cleft of Shadow cavern filled with Searing Blade cultists and troggs.",
   },
   ["RFD"] = {
@@ -406,7 +406,7 @@ ns.Data.DungeonGoals = {
     mapId = 1446,
     x = 38.7,
     y = 20,
-    questIds = { 3520, 2865, 2936, 3042, 2846, 2768, 29990, 1106, 2991, 3527, 1108, 1137, 2770 },
+    questIds = { 2865, 3042, 2846, 2768, 2770, 29990, 2991, 3527 },
     description = "Sandfury Troll city in Tanaris. Prepare all 7 dungeon quests including Gahz'rilla, Mallet of Zul'Farrak, and Prophecy of Mosh'aru for a massive XP windfall.",
   },
 }
