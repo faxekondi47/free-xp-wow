@@ -107,7 +107,7 @@ ns.Data.GrindSpots = {
     faction = "A",
     xpPerHourBase = 8400,
     isHardcoreSafe = true,
-    notes = "Mechanical golems that do not flee and drop linen/vendor trash.",
+    notes = "Mechanical golems that do not flee and drop Flask of Oil and vendor trash.",
   },
   {
     id = "grind_barrens_savannah",
@@ -137,7 +137,7 @@ ns.Data.GrindSpots = {
     faction = "A",
     xpPerHourBase = 8800,
     isHardcoreSafe = true,
-    notes = "Wide beach with neutral/low-burst beasts and skinning value.",
+    notes = "Wide beach with neutral/low-burst crustaceans dropping cooking meat and vendor trash.",
   },
   {
     id = "grind_redridge_gnolls",

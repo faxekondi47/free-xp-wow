@@ -467,6 +467,21 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
 
     local skippedSet = CopySet(constraints.skippedQuests)
     local avoidMatchers = BuildAvoidZoneMatchers(constraints.avoidZones)
+    local avoidMapIds = nil
+    if next(avoidMatchers) ~= nil then
+        avoidMapIds = {}
+        for pattern in pairs(avoidMatchers) do
+            local num = tonumber(pattern)
+            if num then
+                avoidMapIds[num] = true
+            end
+        end
+        for hubId, hub in pairs(hubsDB) do
+            if hub.zoneMapId and IsZoneAvoided(hub.zone, hubId, hub.zoneMapId, avoidMatchers) then
+                avoidMapIds[hub.zoneMapId] = true
+            end
+        end
+    end
 
     -- 1. Resolve pinned goals via GoalResolver DAG
     local goalResult = { requiredQuests = {}, goalProgress = {} }
@@ -494,6 +509,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
         buffs = state.buffs or {},
         discoveredFPs = state.discoveredFPs or {},
         assumeAllFPs = state.assumeAllFPs,
+        avoidMapIds = avoidMapIds,
     }
 
     local simCompleted = CopySet(state.completedQuests)

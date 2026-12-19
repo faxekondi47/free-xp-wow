@@ -128,7 +128,7 @@
     "id": 60,
     "name": "Kobold Candles",
     "level": 7,
-    "minLevel": 4,
+    "minLevel": 3,
     "faction": "A",
     "xp": 480,
     "isDungeon": false,
@@ -170,7 +170,7 @@
     "level": 9,
     "minLevel": 6,
     "faction": "A",
-    "xp": 780,
+    "xp": 775,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -182,15 +182,15 @@
       "npcId": 244,
       "npcName": "Ma Stonefield",
       "mapId": 1429,
-      "x": 34.5,
-      "y": 84.3
+      "x": 34.7,
+      "y": 84.5
     },
     "turnin": {
       "npcId": 244,
       "npcName": "Ma Stonefield",
       "mapId": 1429,
-      "x": 34.5,
-      "y": 84.3
+      "x": 34.7,
+      "y": 84.5
     },
     "objectives": [
       {
@@ -251,10 +251,10 @@
   {
     "id": 317,
     "name": "Stocking Jetsteam",
-    "level": 7,
-    "minLevel": 4,
+    "level": 6,
+    "minLevel": 2,
     "faction": "A",
-    "xp": 540,
+    "xp": 675,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -352,10 +352,10 @@
   {
     "id": 997,
     "name": "Denalan's Earth",
-    "level": 6,
+    "level": 5,
     "minLevel": 4,
     "faction": "A",
-    "xp": 450,
+    "xp": 230,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -368,7 +368,7 @@
       "npcName": "Syral Bladeleaf",
       "mapId": 1438,
       "x": 56.1,
-      "y": 57.8
+      "y": 57.7
     },
     "turnin": {
       "npcId": 2080,
@@ -384,7 +384,7 @@
         "mapId": 1438,
         "x": 60.9,
         "y": 68.5,
-        "mobLevel": 6,
+        "mobLevel": 5,
         "count": 1
       }
     ]
@@ -437,7 +437,7 @@
     "id": 784,
     "name": "Vanquish the Betrayers",
     "level": 7,
-    "minLevel": 4,
+    "minLevel": 3,
     "faction": "H",
     "xp": 625,
     "isDungeon": false,
@@ -473,6 +473,15 @@
       },
       {
         "type": "kill",
+        "text": "Kul Tiras Marine slain",
+        "mapId": 1411,
+        "x": 58.5,
+        "y": 56.5,
+        "mobLevel": 7,
+        "count": 8
+      },
+      {
+        "type": "kill",
         "text": "Lieutenant Benedict slain",
         "mapId": 1411,
         "x": 59.7,
@@ -503,15 +512,15 @@
       "npcId": 2980,
       "npcName": "Grull Hawkwind",
       "mapId": 1412,
-      "x": 44.9,
-      "y": 77.1
+      "x": 44.5,
+      "y": 77.5
     },
     "turnin": {
       "npcId": 2980,
       "npcName": "Grull Hawkwind",
       "mapId": 1412,
-      "x": 44.9,
-      "y": 77.1
+      "x": 44.5,
+      "y": 77.5
     },
     "objectives": [
       {
@@ -537,10 +546,10 @@
   {
     "id": 761,
     "name": "Swoop Hunting",
-    "level": 7,
-    "minLevel": 5,
+    "level": 6,
+    "minLevel": 4,
     "faction": "H",
-    "xp": 625,
+    "xp": 675,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -552,15 +561,15 @@
       "npcId": 2947,
       "npcName": "Harken Windtotem",
       "mapId": 1412,
-      "x": 48.7,
-      "y": 59.3
+      "x": 47.7,
+      "y": 62.7
     },
     "turnin": {
       "npcId": 2947,
       "npcName": "Harken Windtotem",
       "mapId": 1412,
-      "x": 48.7,
-      "y": 59.3
+      "x": 47.7,
+      "y": 62.7
     },
     "objectives": [
       {
@@ -623,7 +632,7 @@
     "level": 6,
     "minLevel": 4,
     "faction": "H",
-    "xp": 540,
+    "xp": 410,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -632,14 +641,14 @@
     "zoneMapId": 1420,
     "prereqs": [],
     "pickup": {
-      "npcId": 1495,
+      "npcId": 1496,
       "npcName": "Deathguard Dillinger",
       "mapId": 1420,
       "x": 58.2,
       "y": 51.4
     },
     "turnin": {
-      "npcId": 1495,
+      "npcId": 1496,
       "npcName": "Deathguard Dillinger",
       "mapId": 1420,
       "x": 58.2,
@@ -676,14 +685,14 @@
       "npcId": 4949,
       "npcName": "Thrall",
       "mapId": 1454,
-      "x": 32.0,
+      "x": 31.7,
       "y": 37.8
     },
     "turnin": {
       "npcId": 4949,
       "npcName": "Thrall",
       "mapId": 1454,
-      "x": 32.0,
+      "x": 31.7,
       "y": 37.8
     },
     "objectives": [
@@ -702,9 +711,9 @@
     "id": 5728,
     "name": "Hidden Enemies (Ragefire Chasm)",
     "level": 16,
-    "minLevel": 12,
+    "minLevel": 9,
     "faction": "H",
-    "xp": 1450,
+    "xp": 1150,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -713,20 +722,20 @@
     "hubId": "orgrimmar_city",
     "zoneMapId": 1454,
     "prereqs": [
-      5726
+      5727
     ],
     "pickup": {
       "npcId": 4949,
       "npcName": "Thrall",
       "mapId": 1454,
-      "x": 32.0,
+      "x": 31.7,
       "y": 37.8
     },
     "turnin": {
       "npcId": 4949,
       "npcName": "Thrall",
       "mapId": 1454,
-      "x": 32.0,
+      "x": 31.7,
       "y": 37.8
     },
     "objectives": [
@@ -754,9 +763,9 @@
     "id": 5722,
     "name": "Searching for the Lost Satchel",
     "level": 16,
-    "minLevel": 13,
+    "minLevel": 9,
     "faction": "H",
-    "xp": 1150,
+    "xp": 875,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -769,8 +778,8 @@
       "npcId": 11833,
       "npcName": "Rahauro",
       "mapId": 1456,
-      "x": 70.4,
-      "y": 29.6
+      "x": 70.1,
+      "y": 29.5
     },
     "turnin": {
       "npcId": 11834,
@@ -806,14 +815,14 @@
     "zoneMapId": 1436,
     "prereqs": [],
     "pickup": {
-      "npcId": 821,
+      "npcId": 878,
       "npcName": "Scout Galiaan",
       "mapId": 1436,
       "x": 54.0,
       "y": 53.0
     },
     "turnin": {
-      "npcId": 821,
+      "npcId": 878,
       "npcName": "Scout Galiaan",
       "mapId": 1436,
       "x": 54.0,
@@ -876,9 +885,9 @@
     "id": 166,
     "name": "The Defias Brotherhood (VanCleef)",
     "level": 22,
-    "minLevel": 16,
+    "minLevel": 14,
     "faction": "A",
-    "xp": 2450,
+    "xp": 2600,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -887,7 +896,7 @@
     "hubId": "westfall_sentinel",
     "zoneMapId": 1436,
     "prereqs": [
-      65
+      155
     ],
     "pickup": {
       "npcId": 234,
@@ -918,10 +927,10 @@
   {
     "id": 214,
     "name": "Red Silk Bandanas",
-    "level": 20,
-    "minLevel": 16,
+    "level": 17,
+    "minLevel": 14,
     "faction": "A",
-    "xp": 1850,
+    "xp": 1250,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -930,21 +939,21 @@
     "hubId": "westfall_sentinel",
     "zoneMapId": 1436,
     "prereqs": [
-      153
+      155
     ],
     "pickup": {
-      "npcId": 821,
-      "npcName": "Scout Galiaan",
+      "npcId": 820,
+      "npcName": "Scout Riell",
       "mapId": 1436,
-      "x": 54.0,
-      "y": 53.0
+      "x": 56.7,
+      "y": 47.3
     },
     "turnin": {
-      "npcId": 821,
-      "npcName": "Scout Galiaan",
+      "npcId": 820,
+      "npcName": "Scout Riell",
       "mapId": 1436,
-      "x": 54.0,
-      "y": 53.0
+      "x": 56.7,
+      "y": 47.3
     },
     "objectives": [
       {
@@ -962,9 +971,9 @@
     "id": 167,
     "name": "Oh Brother...",
     "level": 20,
-    "minLevel": 16,
+    "minLevel": 15,
     "faction": "A",
-    "xp": 1900,
+    "xp": 1550,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -974,18 +983,18 @@
     "zoneMapId": 1453,
     "prereqs": [],
     "pickup": {
-      "npcId": 820,
+      "npcId": 656,
       "npcName": "Wilder Thistlenettle",
       "mapId": 1453,
-      "x": 65.5,
-      "y": 21.1
+      "x": 65.4,
+      "y": 21.2
     },
     "turnin": {
-      "npcId": 820,
+      "npcId": 656,
       "npcName": "Wilder Thistlenettle",
       "mapId": 1453,
-      "x": 65.5,
-      "y": 21.1
+      "x": 65.4,
+      "y": 21.2
     },
     "objectives": [
       {
@@ -994,60 +1003,18 @@
         "mapId": 1436,
         "x": 42.6,
         "y": 71.7,
-        "mobLevel": 18,
+        "mobLevel": 20,
         "count": 1
       }
     ]
   },
   {
     "id": 79007,
-    "name": "...and that note you found (Alliance)",
-    "level": 14,
-    "minLevel": 14,
-    "faction": "A",
-    "xp": 950,
-    "isDungeon": false,
-    "isElite": false,
-    "isGroup": false,
-    "isHardcoreRisky": false,
-    "dungeon": "SLEEPING_BAG",
-    "hubId": "westfall_sentinel",
-    "zoneMapId": 1436,
-    "prereqs": [],
-    "pickup": {
-      "npcId": 215880,
-      "npcName": "Burned-Out Remains (Alexston Farmstead)",
-      "mapId": 1436,
-      "x": 37.4,
-      "y": 50.8
-    },
-    "turnin": {
-      "npcId": 215881,
-      "npcName": "Burned-Out Remains (Southern Barrens)",
-      "mapId": 1413,
-      "x": 46.4,
-      "y": 74.0
-    },
-    "objectives": [
-      {
-        "type": "interact",
-        "text": "Investigate the Burned-Out Remains south of Camp Taurajo in The Barrens",
-        "mapId": 1413,
-        "x": 46.4,
-        "y": 74.0,
-        "mobLevel": 18,
-        "count": 1
-      }
-    ],
-    "completionItemId": 211527
-  },
-  {
-    "id": 79008,
-    "name": "...and that note you found (Horde)",
-    "level": 14,
+    "name": "... and that note you found (Horde)",
+    "level": 22,
     "minLevel": 14,
     "faction": "H",
-    "xp": 950,
+    "xp": 1750,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1061,23 +1028,65 @@
       "npcName": "Burned-Out Remains (Southern Barrens)",
       "mapId": 1413,
       "x": 46.4,
-      "y": 74.0
+      "y": 73.9
     },
     "turnin": {
       "npcId": 215880,
       "npcName": "Burned-Out Remains (Alexston Farmstead)",
       "mapId": 1436,
-      "x": 37.4,
-      "y": 50.8
+      "x": 37.5,
+      "y": 50.7
     },
     "objectives": [
       {
         "type": "interact",
         "text": "Investigate the Burned-Out Remains at Alexston Farmstead in Westfall",
         "mapId": 1436,
-        "x": 37.4,
-        "y": 50.8,
-        "mobLevel": 16,
+        "x": 37.5,
+        "y": 50.7,
+        "mobLevel": 22,
+        "count": 1
+      }
+    ],
+    "completionItemId": 211527
+  },
+  {
+    "id": 79008,
+    "name": "... and that note you found (Alliance)",
+    "level": 22,
+    "minLevel": 14,
+    "faction": "A",
+    "xp": 1750,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "SLEEPING_BAG",
+    "hubId": "westfall_sentinel",
+    "zoneMapId": 1436,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 215880,
+      "npcName": "Burned-Out Remains (Alexston Farmstead)",
+      "mapId": 1436,
+      "x": 37.5,
+      "y": 50.7
+    },
+    "turnin": {
+      "npcId": 215881,
+      "npcName": "Burned-Out Remains (Southern Barrens)",
+      "mapId": 1413,
+      "x": 46.4,
+      "y": 73.9
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Investigate the Burned-Out Remains south of Camp Taurajo in The Barrens",
+        "mapId": 1413,
+        "x": 46.4,
+        "y": 73.9,
+        "mobLevel": 22,
         "count": 1
       }
     ],
@@ -1086,93 +1095,7 @@
   {
     "id": 79192,
     "name": "Stepping Stones",
-    "level": 16,
-    "minLevel": 14,
-    "faction": "B",
-    "xp": 1200,
-    "isDungeon": false,
-    "isElite": false,
-    "isGroup": false,
-    "isHardcoreRisky": false,
-    "dungeon": "SLEEPING_BAG",
-    "hubId": "stonetalon_sunrock",
-    "zoneMapId": 1442,
-    "prereqs": [],
-    "pickup": {
-      "npcId": 215882,
-      "npcName": "Pocket Litter (Windshear Crag)",
-      "mapId": 1442,
-      "x": 50.8,
-      "y": 52.5
-    },
-    "turnin": {
-      "npcId": 215883,
-      "npcName": "Heap of Rubble (Stonetalon)",
-      "mapId": 1442,
-      "x": 40.7,
-      "y": 52.5
-    },
-    "objectives": [
-      {
-        "type": "interact",
-        "text": "Follow the trail to the Heap of Rubble north of Sun Rock Retreat",
-        "mapId": 1442,
-        "x": 40.7,
-        "y": 52.5,
-        "mobLevel": 20,
-        "count": 1
-      }
-    ],
-    "completionItemId": 211527
-  },
-  {
-    "id": 79974,
-    "name": "Scramble",
-    "level": 18,
-    "minLevel": 14,
-    "faction": "B",
-    "xp": 1400,
-    "isDungeon": false,
-    "isElite": false,
-    "isGroup": false,
-    "isHardcoreRisky": false,
-    "dungeon": "SLEEPING_BAG",
-    "hubId": "loch_modan_thelsamar",
-    "zoneMapId": 1432,
-    "prereqs": [
-      79192
-    ],
-    "pickup": {
-      "npcId": 215883,
-      "npcName": "Heap of Rubble (Stonetalon)",
-      "mapId": 1442,
-      "x": 40.7,
-      "y": 52.5
-    },
-    "turnin": {
-      "npcId": 215884,
-      "npcName": "Carved Figurine (Stonewrought Dam)",
-      "mapId": 1432,
-      "x": 49.4,
-      "y": 12.8
-    },
-    "objectives": [
-      {
-        "type": "interact",
-        "text": "Inspect the Carved Figurine atop Stonewrought Dam in Loch Modan",
-        "mapId": 1432,
-        "x": 49.4,
-        "y": 12.8,
-        "mobLevel": 18,
-        "count": 1
-      }
-    ],
-    "completionItemId": 211527
-  },
-  {
-    "id": 79975,
-    "name": "Wet Job",
-    "level": 20,
+    "level": 24,
     "minLevel": 14,
     "faction": "B",
     "xp": 1950,
@@ -1181,8 +1104,94 @@
     "isGroup": false,
     "isHardcoreRisky": false,
     "dungeon": "SLEEPING_BAG",
-    "hubId": "hillsbrad_southshore",
-    "zoneMapId": 1424,
+    "hubId": "barrens_ratchet",
+    "zoneMapId": 1413,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 215881,
+      "npcName": "Nailed Plank (Southern Barrens / Westfall)",
+      "mapId": 1413,
+      "x": 46.4,
+      "y": 73.9
+    },
+    "turnin": {
+      "npcId": 215882,
+      "npcName": "Pocket Litter (Stonetalon)",
+      "mapId": 1442,
+      "x": 40.8,
+      "y": 52.6
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Follow the trail to the Pocket Litter north of Sun Rock Retreat in Stonetalon Mountains",
+        "mapId": 1442,
+        "x": 40.8,
+        "y": 52.6,
+        "mobLevel": 24,
+        "count": 1
+      }
+    ],
+    "completionItemId": 211527
+  },
+  {
+    "id": 79974,
+    "name": "Wet Job",
+    "level": 32,
+    "minLevel": 14,
+    "faction": "B",
+    "xp": 2550,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "SLEEPING_BAG",
+    "hubId": "stonetalon_sunrock",
+    "zoneMapId": 1442,
+    "prereqs": [
+      79980
+    ],
+    "pickup": {
+      "npcId": 215883,
+      "npcName": "Mound of Dirt (Stonetalon)",
+      "mapId": 1442,
+      "x": 39.6,
+      "y": 49.9
+    },
+    "turnin": {
+      "npcId": 215884,
+      "npcName": "Carved Figurine (Stonewrought Dam)",
+      "mapId": 1432,
+      "x": 49.5,
+      "y": 12.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Inspect the Carved Figurine atop Stonewrought Dam in Loch Modan",
+        "mapId": 1432,
+        "x": 49.5,
+        "y": 12.8,
+        "mobLevel": 32,
+        "count": 1
+      }
+    ],
+    "completionItemId": 211527
+  },
+  {
+    "id": 79975,
+    "name": "Eagle's Fist",
+    "level": 32,
+    "minLevel": 14,
+    "faction": "B",
+    "xp": 2550,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "SLEEPING_BAG",
+    "hubId": "loch_modan_thelsamar",
+    "zoneMapId": 1432,
     "prereqs": [
       79974
     ],
@@ -1190,7 +1199,7 @@
       "npcId": 215884,
       "npcName": "Carved Figurine (Stonewrought Dam)",
       "mapId": 1432,
-      "x": 49.4,
+      "x": 49.5,
       "y": 12.8
     },
     "turnin": {
@@ -1203,11 +1212,11 @@
     "objectives": [
       {
         "type": "interact",
-        "text": "Retrieve the Cozy Sleeping Bag from the Messenger Bag at Thoradin's Wall (awards +3% XP portable rested item)",
+        "text": "Reach the Messenger Bag atop Thoradin's Wall on the Hillsbrad/Arathi border",
         "mapId": 1424,
         "x": 87.3,
         "y": 49.6,
-        "mobLevel": 24,
+        "mobLevel": 32,
         "count": 1
       }
     ],
@@ -1235,11 +1244,11 @@
       "y": 73.1
     },
     "turnin": {
-      "npcId": 1090,
-      "npcName": "Captain Rugelfuss",
+      "npcId": 1089,
+      "npcName": "Mountaineer Cobbleflint",
       "mapId": 1432,
-      "x": 23.2,
-      "y": 73.7
+      "x": 22.1,
+      "y": 73.1
     },
     "objectives": [
       {
@@ -1265,10 +1274,10 @@
   {
     "id": 983,
     "name": "Buzzbox 827",
-    "level": 12,
-    "minLevel": 10,
+    "level": 10,
+    "minLevel": 7,
     "faction": "A",
-    "xp": 875,
+    "xp": 850,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1288,7 +1297,7 @@
       "npcName": "Buzzbox 827",
       "mapId": 1439,
       "x": 36.6,
-      "y": 46.2
+      "y": 46.3
     },
     "objectives": [
       {
@@ -1297,7 +1306,7 @@
         "mapId": 1439,
         "x": 36.2,
         "y": 50.4,
-        "mobLevel": 12,
+        "mobLevel": 10,
         "count": 6
       }
     ]
@@ -1306,9 +1315,9 @@
     "id": 871,
     "name": "Disrupt the Attacks",
     "level": 12,
-    "minLevel": 10,
+    "minLevel": 9,
     "faction": "H",
-    "xp": 900,
+    "xp": 910,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1321,33 +1330,42 @@
       "npcName": "Thork",
       "mapId": 1413,
       "x": 51.5,
-      "y": 30.8
+      "y": 30.9
     },
     "turnin": {
       "npcId": 3429,
       "npcName": "Thork",
       "mapId": 1413,
       "x": 51.5,
-      "y": 30.8
+      "y": 30.9
     },
     "objectives": [
       {
         "type": "kill",
         "text": "Razormane Water Seeker slain",
         "mapId": 1413,
-        "x": 55.2,
-        "y": 27.1,
-        "mobLevel": 12,
+        "x": 54.8,
+        "y": 26.1,
+        "mobLevel": 11,
         "count": 8
       },
       {
         "type": "kill",
         "text": "Razormane Thornweaver slain",
         "mapId": 1413,
-        "x": 55.8,
-        "y": 26.8,
-        "mobLevel": 12,
+        "x": 55.0,
+        "y": 26.0,
+        "mobLevel": 11,
         "count": 8
+      },
+      {
+        "type": "kill",
+        "text": "Razormane Hunter slain",
+        "mapId": 1413,
+        "x": 55.2,
+        "y": 25.8,
+        "mobLevel": 12,
+        "count": 3
       }
     ]
   },
@@ -1357,28 +1375,28 @@
     "level": 17,
     "minLevel": 13,
     "faction": "B",
-    "xp": 1450,
+    "xp": 1600,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": false,
     "dungeon": "WC",
-    "hubId": "barrens_crossroads",
+    "hubId": "barrens_ratchet",
     "zoneMapId": 1413,
     "prereqs": [],
     "pickup": {
-      "npcId": 5768,
+      "npcId": 5767,
       "npcName": "Nalpak",
       "mapId": 1413,
       "x": 46.0,
-      "y": 35.6
+      "y": 35.7
     },
     "turnin": {
-      "npcId": 5768,
+      "npcId": 5767,
       "npcName": "Nalpak",
       "mapId": 1413,
       "x": 46.0,
-      "y": 35.6
+      "y": 35.7
     },
     "objectives": [
       {
@@ -1396,9 +1414,9 @@
     "id": 914,
     "name": "Leaders of the Fang",
     "level": 22,
-    "minLevel": 15,
+    "minLevel": 11,
     "faction": "H",
-    "xp": 2300,
+    "xp": 2200,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1406,20 +1424,22 @@
     "dungeon": "WC",
     "hubId": "thunderbluff_city",
     "zoneMapId": 1456,
-    "prereqs": [],
+    "prereqs": [
+      1490
+    ],
     "pickup": {
-      "npcId": 5769,
-      "npcName": "Arch Druid Hamuul Runetotem",
+      "npcId": 5770,
+      "npcName": "Nara Wildmane",
       "mapId": 1456,
-      "x": 78.6,
-      "y": 28.6
+      "x": 75.6,
+      "y": 31.6
     },
     "turnin": {
       "npcId": 5770,
       "npcName": "Nara Wildmane",
       "mapId": 1456,
       "x": 75.6,
-      "y": 31.2
+      "y": 31.6
     },
     "objectives": [
       {
@@ -1452,14 +1472,14 @@
       "npcName": "Mebok Mizzyrix",
       "mapId": 1413,
       "x": 62.4,
-      "y": 37.3
+      "y": 37.6
     },
     "turnin": {
       "npcId": 3446,
       "npcName": "Mebok Mizzyrix",
       "mapId": 1413,
       "x": 62.4,
-      "y": 37.3
+      "y": 37.6
     },
     "objectives": [
       {
@@ -1479,7 +1499,7 @@
     "level": 18,
     "minLevel": 14,
     "faction": "B",
-    "xp": 1650,
+    "xp": 1350,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1489,14 +1509,14 @@
     "zoneMapId": 1413,
     "prereqs": [],
     "pickup": {
-      "npcId": 3453,
+      "npcId": 3665,
       "npcName": "Crane Operator Bigglefuzz",
       "mapId": 1413,
       "x": 63.1,
       "y": 37.6
     },
     "turnin": {
-      "npcId": 3453,
+      "npcId": 3665,
       "npcName": "Crane Operator Bigglefuzz",
       "mapId": 1413,
       "x": 63.1,
@@ -1509,7 +1529,7 @@
         "mapId": 1413,
         "x": 46.0,
         "y": 35.6,
-        "mobLevel": 19,
+        "mobLevel": 18,
         "count": 1
       }
     ]
@@ -1518,9 +1538,9 @@
     "id": 477,
     "name": "Border Crossings",
     "level": 14,
-    "minLevel": 11,
+    "minLevel": 10,
     "faction": "H",
-    "xp": 980,
+    "xp": 975,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1529,18 +1549,18 @@
     "zoneMapId": 1421,
     "prereqs": [],
     "pickup": {
-      "npcId": 1952,
+      "npcId": 2121,
       "npcName": "Shadow Priest Allister",
       "mapId": 1421,
       "x": 44.0,
       "y": 40.9
     },
     "turnin": {
-      "npcId": 1952,
-      "npcName": "Shadow Priest Allister",
+      "npcId": 1627,
+      "npcName": "Dalaran Crate",
       "mapId": 1421,
-      "x": 44.0,
-      "y": 40.9
+      "x": 49.9,
+      "y": 60.3
     },
     "objectives": [
       {
@@ -1548,7 +1568,7 @@
         "text": "Inspect the Dalaran Crate at the Greymane border",
         "mapId": 1421,
         "x": 49.9,
-        "y": 60.4,
+        "y": 60.3,
         "mobLevel": 14,
         "count": 1
       }
@@ -1560,7 +1580,7 @@
     "level": 27,
     "minLevel": 18,
     "faction": "H",
-    "xp": 2900,
+    "xp": 3300,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1601,26 +1621,28 @@
     "level": 20,
     "minLevel": 15,
     "faction": "A",
-    "xp": 1550,
+    "xp": 1150,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
     "hubId": "redridge_lakeshire",
     "zoneMapId": 1433,
-    "prereqs": [],
+    "prereqs": [
+      119
+    ],
     "pickup": {
       "npcId": 415,
       "npcName": "Verner Osgood",
       "mapId": 1433,
-      "x": 31.0,
+      "x": 25.9,
       "y": 47.3
     },
     "turnin": {
       "npcId": 415,
       "npcName": "Verner Osgood",
       "mapId": 1433,
-      "x": 31.0,
+      "x": 25.9,
       "y": 47.3
     },
     "objectives": [
@@ -1630,7 +1652,7 @@
         "mapId": 1433,
         "x": 38.2,
         "y": 37.5,
-        "mobLevel": 18,
+        "mobLevel": 19,
         "count": 10
       },
       {
@@ -1650,7 +1672,7 @@
     "level": 24,
     "minLevel": 18,
     "faction": "A",
-    "xp": 1950,
+    "xp": 1450,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1662,23 +1684,23 @@
       "npcId": 264,
       "npcName": "Commander Althea Ebonlocke",
       "mapId": 1431,
-      "x": 73.6,
-      "y": 46.9
+      "x": 73.5,
+      "y": 46.8
     },
     "turnin": {
       "npcId": 264,
       "npcName": "Commander Althea Ebonlocke",
       "mapId": 1431,
-      "x": 73.6,
-      "y": 46.9
+      "x": 73.5,
+      "y": 46.8
     },
     "objectives": [
       {
         "type": "kill",
         "text": "Skeletal Warrior slain",
         "mapId": 1431,
-        "x": 20.5,
-        "y": 45.2,
+        "x": 77.0,
+        "y": 69.0,
         "mobLevel": 22,
         "count": 8
       },
@@ -1686,8 +1708,8 @@
         "type": "kill",
         "text": "Skeletal Mage slain",
         "mapId": 1431,
-        "x": 21.8,
-        "y": 46.8,
+        "x": 77.0,
+        "y": 69.0,
         "mobLevel": 23,
         "count": 6
       }
@@ -1699,7 +1721,7 @@
     "level": 26,
     "minLevel": 22,
     "faction": "A",
-    "xp": 2100,
+    "xp": 2650,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1712,32 +1734,41 @@
       "npcId": 1719,
       "npcName": "Warden Thelwater",
       "mapId": 1453,
-      "x": 51.3,
-      "y": 67.5
+      "x": 41.4,
+      "y": 58.2
     },
     "turnin": {
       "npcId": 1719,
       "npcName": "Warden Thelwater",
       "mapId": 1453,
-      "x": 51.3,
-      "y": 67.5
+      "x": 41.4,
+      "y": 58.2
     },
     "objectives": [
       {
         "type": "kill",
         "text": "Defias Prisoner slain in The Stockade",
         "mapId": 1453,
-        "x": 50.6,
-        "y": 66.2,
-        "mobLevel": 24,
+        "x": 41.4,
+        "y": 58.2,
+        "mobLevel": 23,
         "count": 10
       },
       {
         "type": "kill",
         "text": "Defias Convict slain in The Stockade",
         "mapId": 1453,
-        "x": 50.6,
-        "y": 66.2,
+        "x": 41.4,
+        "y": 58.2,
+        "mobLevel": 24,
+        "count": 8
+      },
+      {
+        "type": "kill",
+        "text": "Defias Insurgent slain in The Stockade",
+        "mapId": 1453,
+        "x": 41.4,
+        "y": 58.2,
         "mobLevel": 25,
         "count": 8
       }
@@ -1746,10 +1777,10 @@
   {
     "id": 469,
     "name": "Daily Delivery",
-    "level": 22,
-    "minLevel": 20,
+    "level": 21,
+    "minLevel": 18,
     "faction": "A",
-    "xp": 1550,
+    "xp": 825,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1758,38 +1789,38 @@
     "zoneMapId": 1437,
     "prereqs": [],
     "pickup": {
+      "npcId": 2093,
+      "npcName": "Einar Stonegrip",
+      "mapId": 1437,
+      "x": 49.9,
+      "y": 39.4
+    },
+    "turnin": {
       "npcId": 2094,
       "npcName": "James Halloran",
       "mapId": 1437,
       "x": 8.5,
       "y": 55.7
     },
-    "turnin": {
-      "npcId": 1244,
-      "npcName": "Einar Stonegrip",
-      "mapId": 1437,
-      "x": 49.9,
-      "y": 18.2
-    },
     "objectives": [
       {
-        "type": "collect",
-        "text": "Young Crocolisk Skin",
+        "type": "interact",
+        "text": "Deliver Bundle of Crocolisk Skins to James Halloran in Menethil Harbor",
         "mapId": 1437,
-        "x": 22.5,
-        "y": 48.0,
-        "mobLevel": 22,
-        "count": 6
+        "x": 8.5,
+        "y": 55.7,
+        "mobLevel": 21,
+        "count": 1
       }
     ]
   },
   {
     "id": 1008,
     "name": "The Zoram Strand",
-    "level": 20,
-    "minLevel": 18,
+    "level": 19,
+    "minLevel": 14,
     "faction": "A",
-    "xp": 1650,
+    "xp": 1450,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -1802,14 +1833,14 @@
       "npcName": "Shindrell Swiftfire",
       "mapId": 1440,
       "x": 34.7,
-      "y": 48.9
+      "y": 48.8
     },
     "turnin": {
       "npcId": 3845,
       "npcName": "Shindrell Swiftfire",
       "mapId": 1440,
       "x": 34.7,
-      "y": 48.9
+      "y": 48.8
     },
     "objectives": [
       {
@@ -1818,7 +1849,7 @@
         "mapId": 1440,
         "x": 15.2,
         "y": 24.0,
-        "mobLevel": 20,
+        "mobLevel": 19,
         "count": 20
       }
     ]
@@ -1827,9 +1858,9 @@
     "id": 971,
     "name": "Knowledge in the Deeps",
     "level": 23,
-    "minLevel": 18,
+    "minLevel": 10,
     "faction": "A",
-    "xp": 2150,
+    "xp": 2750,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -1839,14 +1870,14 @@
     "zoneMapId": 1455,
     "prereqs": [],
     "pickup": {
-      "npcId": 3691,
+      "npcId": 2786,
       "npcName": "Gerrig Bonegrip",
       "mapId": 1455,
       "x": 50.8,
       "y": 5.6
     },
     "turnin": {
-      "npcId": 3691,
+      "npcId": 2786,
       "npcName": "Gerrig Bonegrip",
       "mapId": 1455,
       "x": 50.8,
@@ -1870,28 +1901,28 @@
     "level": 27,
     "minLevel": 18,
     "faction": "H",
-    "xp": 2650,
+    "xp": 1700,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "BFD",
-    "hubId": "thunderbluff_city",
-    "zoneMapId": 1456,
+    "hubId": "ashenvale_splintertree",
+    "zoneMapId": 1440,
     "prereqs": [],
     "pickup": {
-      "npcId": 12736,
-      "npcName": "Bashana Runetotem",
-      "mapId": 1456,
-      "x": 70.8,
-      "y": 33.8
+      "npcId": 4787,
+      "npcName": "Argent Guard Thaelrid",
+      "mapId": 1440,
+      "x": 14.5,
+      "y": 14.0
     },
     "turnin": {
-      "npcId": 12736,
+      "npcId": 9087,
       "npcName": "Bashana Runetotem",
       "mapId": 1456,
-      "x": 70.8,
-      "y": 33.8
+      "x": 71.1,
+      "y": 34.2
     },
     "objectives": [
       {
@@ -1920,14 +1951,14 @@
     "zoneMapId": 1440,
     "prereqs": [],
     "pickup": {
-      "npcId": 12696,
+      "npcId": 12724,
       "npcName": "Pixel",
       "mapId": 1440,
       "x": 73.1,
       "y": 61.5
     },
     "turnin": {
-      "npcId": 12696,
+      "npcId": 12724,
       "npcName": "Pixel",
       "mapId": 1440,
       "x": 73.1,
@@ -1948,30 +1979,32 @@
   {
     "id": 1068,
     "name": "Shredding Machines",
-    "level": 25,
-    "minLevel": 20,
+    "level": 23,
+    "minLevel": 13,
     "faction": "H",
-    "xp": 1950,
+    "xp": 1850,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
-    "hubId": "stonetalon_sunrock",
-    "zoneMapId": 1442,
-    "prereqs": [],
+    "hubId": "barrens_crossroads",
+    "zoneMapId": 1413,
+    "prereqs": [
+      1062
+    ],
     "pickup": {
       "npcId": 4049,
       "npcName": "Seereth Stonebreak",
-      "mapId": 1442,
+      "mapId": 1413,
       "x": 35.3,
-      "y": 27.8
+      "y": 27.9
     },
     "turnin": {
       "npcId": 4049,
       "npcName": "Seereth Stonebreak",
-      "mapId": 1442,
+      "mapId": 1413,
       "x": 35.3,
-      "y": 27.8
+      "y": 27.9
     },
     "objectives": [
       {
@@ -1980,7 +2013,7 @@
         "mapId": 1442,
         "x": 63.0,
         "y": 51.0,
-        "mobLevel": 24,
+        "mobLevel": 23,
         "count": 2
       }
     ]
@@ -1988,30 +2021,32 @@
   {
     "id": 1071,
     "name": "A Gnome's Respite",
-    "level": 25,
-    "minLevel": 20,
+    "level": 21,
+    "minLevel": 17,
     "faction": "A",
-    "xp": 1950,
+    "xp": 1650,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
     "isHardcoreRisky": false,
     "hubId": "stonetalon_peak",
     "zoneMapId": 1442,
-    "prereqs": [],
+    "prereqs": [
+      1085
+    ],
     "pickup": {
       "npcId": 4077,
-      "npcName": "Gerenzo Wrenchwhistle",
+      "npcName": "Gaxim Rustfizzle",
       "mapId": 1442,
-      "x": 59.0,
-      "y": 62.5
+      "x": 59.5,
+      "y": 67.1
     },
     "turnin": {
       "npcId": 4077,
-      "npcName": "Gerenzo Wrenchwhistle",
+      "npcName": "Gaxim Rustfizzle",
       "mapId": 1442,
-      "x": 59.0,
-      "y": 62.5
+      "x": 59.5,
+      "y": 67.1
     },
     "objectives": [
       {
@@ -2020,7 +2055,16 @@
         "mapId": 1442,
         "x": 66.2,
         "y": 52.4,
-        "mobLevel": 24,
+        "mobLevel": 21,
+        "count": 10
+      },
+      {
+        "type": "kill",
+        "text": "Venture Co. Deforester slain",
+        "mapId": 1442,
+        "x": 66.2,
+        "y": 52.4,
+        "mobLevel": 21,
         "count": 10
       }
     ]
@@ -2028,10 +2072,10 @@
   {
     "id": 500,
     "name": "Crushridge Bounty",
-    "level": 30,
-    "minLevel": 24,
+    "level": 36,
+    "minLevel": 30,
     "faction": "A",
-    "xp": 2450,
+    "xp": 3500,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -2043,15 +2087,15 @@
       "npcId": 2263,
       "npcName": "Marshal Redpath",
       "mapId": 1424,
-      "x": 49.6,
-      "y": 58.6
+      "x": 49.5,
+      "y": 58.7
     },
     "turnin": {
       "npcId": 2263,
       "npcName": "Marshal Redpath",
       "mapId": 1424,
-      "x": 49.6,
-      "y": 58.6
+      "x": 49.5,
+      "y": 58.7
     },
     "objectives": [
       {
@@ -2060,7 +2104,7 @@
         "mapId": 1416,
         "x": 45.2,
         "y": 56.0,
-        "mobLevel": 29,
+        "mobLevel": 35,
         "count": 9
       }
     ]
@@ -2084,19 +2128,28 @@
       "npcName": "High Executor Darthalia",
       "mapId": 1424,
       "x": 62.3,
-      "y": 20.4
+      "y": 20.5
     },
     "turnin": {
       "npcId": 2215,
       "npcName": "High Executor Darthalia",
       "mapId": 1424,
       "x": 62.3,
-      "y": 20.4
+      "y": 20.5
     },
     "objectives": [
       {
         "type": "kill",
         "text": "Hillsbrad Farmer slain",
+        "mapId": 1424,
+        "x": 35.8,
+        "y": 42.6,
+        "mobLevel": 23,
+        "count": 6
+      },
+      {
+        "type": "kill",
+        "text": "Hillsbrad Farmhand slain",
         "mapId": 1424,
         "x": 35.8,
         "y": 42.6,
@@ -2111,6 +2164,15 @@
         "y": 35.0,
         "mobLevel": 24,
         "count": 1
+      },
+      {
+        "type": "kill",
+        "text": "Farmer Getz slain",
+        "mapId": 1424,
+        "x": 36.6,
+        "y": 39.4,
+        "mobLevel": 24,
+        "count": 1
       }
     ]
   },
@@ -2120,7 +2182,7 @@
     "level": 29,
     "minLevel": 25,
     "faction": "H",
-    "xp": 2350,
+    "xp": 1750,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -2129,18 +2191,18 @@
     "zoneMapId": 1441,
     "prereqs": [],
     "pickup": {
-      "npcId": 10427,
+      "npcId": 10377,
       "npcName": "Elu",
       "mapId": 1441,
-      "x": 44.8,
-      "y": 49.0
+      "x": 44.9,
+      "y": 48.9
     },
     "turnin": {
-      "npcId": 10427,
+      "npcId": 10377,
       "npcName": "Elu",
       "mapId": 1441,
-      "x": 44.8,
-      "y": 49.0
+      "x": 44.9,
+      "y": 48.9
     },
     "objectives": [
       {
@@ -2158,9 +2220,9 @@
     "id": 1104,
     "name": "Salt Flat Venom",
     "level": 30,
-    "minLevel": 26,
+    "minLevel": 28,
     "faction": "B",
-    "xp": 2450,
+    "xp": 1850,
     "isDungeon": false,
     "isElite": false,
     "isGroup": false,
@@ -2169,17 +2231,17 @@
     "zoneMapId": 1441,
     "prereqs": [],
     "pickup": {
-      "npcId": 4630,
+      "npcId": 4454,
       "npcName": "Fizzle Brassbolts",
       "mapId": 1441,
-      "x": 78.0,
+      "x": 78.1,
       "y": 77.1
     },
     "turnin": {
-      "npcId": 4630,
+      "npcId": 4454,
       "npcName": "Fizzle Brassbolts",
       "mapId": 1441,
-      "x": 78.0,
+      "x": 78.1,
       "y": 77.1
     },
     "objectives": [
@@ -2198,7 +2260,7 @@
     "id": 1105,
     "name": "Hardened Shells",
     "level": 30,
-    "minLevel": 26,
+    "minLevel": 28,
     "faction": "B",
     "xp": 2450,
     "isDungeon": false,
@@ -2209,18 +2271,18 @@
     "zoneMapId": 1441,
     "prereqs": [],
     "pickup": {
-      "npcId": 4631,
+      "npcId": 4453,
       "npcName": "Wizzle Brassbolts",
       "mapId": 1441,
       "x": 78.1,
-      "y": 77.0
+      "y": 77.1
     },
     "turnin": {
-      "npcId": 4631,
+      "npcId": 4453,
       "npcName": "Wizzle Brassbolts",
       "mapId": 1441,
       "x": 78.1,
-      "y": 77.0
+      "y": 77.1
     },
     "objectives": [
       {
@@ -2240,13 +2302,13 @@
     "level": 30,
     "minLevel": 25,
     "faction": "A",
-    "xp": 2650,
+    "xp": 3050,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": false,
     "dungeon": "RFK",
-    "hubId": "barrens_taurajo",
+    "hubId": "barrens_ratchet",
     "zoneMapId": 1413,
     "prereqs": [],
     "pickup": {
@@ -2257,11 +2319,11 @@
       "y": 89.4
     },
     "turnin": {
-      "npcId": 4510,
-      "npcName": "Heralath Fallowbrook",
-      "mapId": 1413,
-      "x": 42.1,
-      "y": 89.4
+      "npcId": 4521,
+      "npcName": "Treshala Fallowbrook",
+      "mapId": 1457,
+      "x": 69.5,
+      "y": 67.8
     },
     "objectives": [
       {
@@ -2281,7 +2343,7 @@
     "level": 15,
     "minLevel": 9,
     "faction": "H",
-    "xp": 2150,
+    "xp": 850,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2294,25 +2356,34 @@
       "npcId": 11833,
       "npcName": "Rahauro",
       "mapId": 1456,
-      "x": 70.4,
-      "y": 29.6
+      "x": 70.1,
+      "y": 29.5
     },
     "turnin": {
       "npcId": 11833,
       "npcName": "Rahauro",
       "mapId": 1456,
-      "x": 70.4,
-      "y": 29.6
+      "x": 70.1,
+      "y": 29.5
     },
     "objectives": [
       {
         "type": "kill",
-        "text": "Ragefire Troggs and Shamans slain inside Ragefire Chasm",
+        "text": "Ragefire Trogg slain inside Ragefire Chasm",
         "mapId": 1454,
         "x": 52.6,
         "y": 49.0,
         "mobLevel": 14,
-        "count": 16
+        "count": 8
+      },
+      {
+        "type": "kill",
+        "text": "Ragefire Shaman slain inside Ragefire Chasm",
+        "mapId": 1454,
+        "x": 52.6,
+        "y": 49.0,
+        "mobLevel": 14,
+        "count": 8
       }
     ]
   },
@@ -2322,7 +2393,7 @@
     "level": 16,
     "minLevel": 9,
     "faction": "H",
-    "xp": 2950,
+    "xp": 1450,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2335,25 +2406,34 @@
       "npcId": 2425,
       "npcName": "Varimathras",
       "mapId": 1458,
-      "x": 56.2,
+      "x": 56.3,
       "y": 92.2
     },
     "turnin": {
       "npcId": 2425,
       "npcName": "Varimathras",
       "mapId": 1458,
-      "x": 56.2,
+      "x": 56.3,
       "y": 92.2
     },
     "objectives": [
       {
         "type": "collect",
-        "text": "Spells of Shadow and Incantations from the Nether inside Ragefire Chasm",
+        "text": "Spells of Shadow inside Ragefire Chasm",
         "mapId": 1454,
         "x": 52.6,
         "y": 49.0,
         "mobLevel": 15,
-        "count": 2
+        "count": 1
+      },
+      {
+        "type": "collect",
+        "text": "Incantations from the Nether inside Ragefire Chasm",
+        "mapId": 1454,
+        "x": 52.6,
+        "y": 49.0,
+        "mobLevel": 15,
+        "count": 1
       }
     ]
   },
@@ -2363,7 +2443,7 @@
     "level": 16,
     "minLevel": 9,
     "faction": "H",
-    "xp": 2350,
+    "xp": 1150,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2376,20 +2456,20 @@
       "npcId": 3216,
       "npcName": "Neeru Fireblade",
       "mapId": 1454,
-      "x": 49.6,
+      "x": 49.5,
       "y": 50.6
     },
     "turnin": {
       "npcId": 3216,
       "npcName": "Neeru Fireblade",
       "mapId": 1454,
-      "x": 49.6,
+      "x": 49.5,
       "y": 50.6
     },
     "objectives": [
       {
-        "type": "kill",
-        "text": "Taragaman the Hungerer slain inside Ragefire Chasm",
+        "type": "collect",
+        "text": "Taragaman the Hungerer's Heart inside Ragefire Chasm",
         "mapId": 1454,
         "x": 52.6,
         "y": 49.0,
@@ -2445,7 +2525,7 @@
     "level": 20,
     "minLevel": 15,
     "faction": "A",
-    "xp": 3700,
+    "xp": 1550,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2486,7 +2566,7 @@
     "level": 18,
     "minLevel": 14,
     "faction": "H",
-    "xp": 3300,
+    "xp": 1350,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2500,14 +2580,14 @@
       "npcName": "Apothecary Zamah",
       "mapId": 1456,
       "x": 22.8,
-      "y": 20.8
+      "y": 20.9
     },
     "turnin": {
       "npcId": 3419,
       "npcName": "Apothecary Zamah",
       "mapId": 1456,
       "x": 22.8,
-      "y": 20.8
+      "y": 20.9
     },
     "objectives": [
       {
@@ -2527,13 +2607,13 @@
     "level": 21,
     "minLevel": 15,
     "faction": "B",
-    "xp": 4000,
+    "xp": 2050,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "WC",
-    "hubId": "barrens_crossroads",
+    "hubId": "barrens_ratchet",
     "zoneMapId": 1413,
     "prereqs": [],
     "pickup": {
@@ -2541,24 +2621,51 @@
       "npcName": "Ebru",
       "mapId": 1413,
       "x": 46.0,
-      "y": 36.4
+      "y": 35.7
     },
     "turnin": {
       "npcId": 5768,
       "npcName": "Ebru",
       "mapId": 1413,
       "x": 46.0,
-      "y": 36.4
+      "y": 35.7
     },
     "objectives": [
       {
         "type": "kill",
-        "text": "Deviate Ravagers, Vipers, Shamblers, and Dreadfangs slain in Wailing Caverns",
+        "text": "Deviate Ravager slain in Wailing Caverns",
         "mapId": 1413,
         "x": 46.0,
-        "y": 36.4,
+        "y": 35.7,
+        "mobLevel": 19,
+        "count": 7
+      },
+      {
+        "type": "kill",
+        "text": "Deviate Viper slain in Wailing Caverns",
+        "mapId": 1413,
+        "x": 46.0,
+        "y": 35.7,
         "mobLevel": 20,
-        "count": 21
+        "count": 7
+      },
+      {
+        "type": "kill",
+        "text": "Deviate Shambler slain in Wailing Caverns",
+        "mapId": 1413,
+        "x": 46.0,
+        "y": 35.7,
+        "mobLevel": 20,
+        "count": 7
+      },
+      {
+        "type": "kill",
+        "text": "Deviate Dreadfang slain in Wailing Caverns",
+        "mapId": 1413,
+        "x": 46.0,
+        "y": 35.7,
+        "mobLevel": 21,
+        "count": 7
       }
     ]
   },
@@ -2568,7 +2675,7 @@
     "level": 18,
     "minLevel": 13,
     "faction": "B",
-    "xp": 2650,
+    "xp": 1350,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2576,7 +2683,9 @@
     "dungeon": "WC",
     "hubId": "barrens_ratchet",
     "zoneMapId": 1413,
-    "prereqs": [],
+    "prereqs": [
+      865
+    ],
     "pickup": {
       "npcId": 3446,
       "npcName": "Mebok Mizzyrix",
@@ -2609,7 +2718,7 @@
     "level": 25,
     "minLevel": 18,
     "faction": "H",
-    "xp": 5350,
+    "xp": 2000,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2626,11 +2735,11 @@
       "y": 40.8
     },
     "turnin": {
-      "npcId": 1938,
-      "npcName": "High Executor Hadrec",
+      "npcId": 4444,
+      "npcName": "Deathstalker Vincent",
       "mapId": 1421,
-      "x": 43.4,
-      "y": 40.8
+      "x": 44.8,
+      "y": 67.8
     },
     "objectives": [
       {
@@ -2650,7 +2759,7 @@
     "level": 26,
     "minLevel": 16,
     "faction": "H",
-    "xp": 5600,
+    "xp": 2100,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2691,18 +2800,18 @@
     "level": 24,
     "minLevel": 18,
     "faction": "A",
-    "xp": 5700,
+    "xp": 2400,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "BFD",
-    "hubId": "darkshore_auberdine",
+    "hubId": "darnassus_city",
     "zoneMapId": 1457,
     "prereqs": [],
     "pickup": {
-      "npcId": 4784,
-      "npcName": "Argent Guard Manados",
+      "npcId": 4786,
+      "npcName": "Dawnwatcher Shaedlass",
       "mapId": 1457,
       "x": 55.4,
       "y": 24.4
@@ -2732,13 +2841,13 @@
     "level": 25,
     "minLevel": 20,
     "faction": "A",
-    "xp": 6050,
+    "xp": 2550,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "BFD",
-    "hubId": "darkshore_auberdine",
+    "hubId": "darnassus_city",
     "zoneMapId": 1457,
     "prereqs": [],
     "pickup": {
@@ -2773,7 +2882,7 @@
     "level": 27,
     "minLevel": 18,
     "faction": "A",
-    "xp": 7850,
+    "xp": 3300,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2790,8 +2899,8 @@
       "y": 13.9
     },
     "turnin": {
-      "npcId": 4786,
-      "npcName": "Dawnwatcher Shaedlass",
+      "npcId": 4783,
+      "npcName": "Dawnwatcher Selgorm",
       "mapId": 1457,
       "x": 55.4,
       "y": 24.4
@@ -2852,10 +2961,10 @@
   {
     "id": 6564,
     "name": "Allegiance to the Old Gods",
-    "level": 26,
+    "level": 22,
     "minLevel": 17,
     "faction": "H",
-    "xp": 6300,
+    "xp": 1750,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2865,11 +2974,11 @@
     "zoneMapId": 1440,
     "prereqs": [],
     "pickup": {
-      "npcId": 12736,
-      "npcName": "Je'neu Sancrea",
+      "npcId": 4822,
+      "npcName": "Damp Note (Blackfathom Tide Priestess)",
       "mapId": 1440,
-      "x": 11.6,
-      "y": 34.3
+      "x": 14.5,
+      "y": 13.9
     },
     "turnin": {
       "npcId": 12736,
@@ -2880,12 +2989,12 @@
     },
     "objectives": [
       {
-        "type": "kill",
-        "text": "Lorgus Jett slain inside Blackfathom Deeps",
+        "type": "collect",
+        "text": "Deliver Damp Note from Blackfathom Tide Priestesses to Je'neu Sancrea",
         "mapId": 1440,
         "x": 14.5,
         "y": 13.9,
-        "mobLevel": 26,
+        "mobLevel": 22,
         "count": 1
       }
     ]
@@ -2896,7 +3005,7 @@
     "level": 27,
     "minLevel": 21,
     "faction": "H",
-    "xp": 6550,
+    "xp": 2750,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2937,7 +3046,7 @@
     "level": 26,
     "minLevel": 22,
     "faction": "A",
-    "xp": 4400,
+    "xp": 2100,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -2978,7 +3087,7 @@
     "level": 25,
     "minLevel": 22,
     "faction": "A",
-    "xp": 4200,
+    "xp": 2000,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -3019,7 +3128,7 @@
     "level": 26,
     "minLevel": 22,
     "faction": "A",
-    "xp": 5550,
+    "xp": 2650,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -3068,7 +3177,9 @@
     "dungeon": "STOCKS",
     "hubId": "wetlands_menethil",
     "zoneMapId": 1437,
-    "prereqs": [],
+    "prereqs": [
+      303
+    ],
     "pickup": {
       "npcId": 1074,
       "npcName": "Motley Garmason",
@@ -3101,7 +3212,7 @@
     "level": 29,
     "minLevel": 16,
     "faction": "A",
-    "xp": 4950,
+    "xp": 2650,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -3109,7 +3220,9 @@
     "dungeon": "STOCKS",
     "hubId": "stormwind_city",
     "zoneMapId": 1453,
-    "prereqs": [],
+    "prereqs": [
+      389
+    ],
     "pickup": {
       "npcId": 1719,
       "npcName": "Warden Thelwater",
@@ -3142,7 +3255,7 @@
     "level": 26,
     "minLevel": 20,
     "faction": "B",
-    "xp": 5000,
+    "xp": 2100,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -3183,7 +3296,7 @@
     "level": 30,
     "minLevel": 22,
     "faction": "B",
-    "xp": 7250,
+    "xp": 3050,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -3200,11 +3313,11 @@
       "y": 89.6
     },
     "turnin": {
-      "npcId": 3446,
-      "npcName": "Mebok Mizzyrix",
+      "npcId": 4508,
+      "npcName": "Willix the Importer",
       "mapId": 1413,
-      "x": 62.4,
-      "y": 37.6
+      "x": 42.2,
+      "y": 89.6
     },
     "objectives": [
       {
@@ -3230,7 +3343,7 @@
     "isGroup": true,
     "isHardcoreRisky": true,
     "dungeon": "RFK",
-    "hubId": "thousand_needles_shimmering",
+    "hubId": "feralas_thalanaar",
     "zoneMapId": 1444,
     "prereqs": [],
     "pickup": {
@@ -3306,7 +3419,7 @@
     "level": 34,
     "minLevel": 29,
     "faction": "H",
-    "xp": 8500,
+    "xp": 4050,
     "isDungeon": true,
     "isElite": true,
     "isGroup": true,
@@ -3332,11 +3445,969 @@
     "objectives": [
       {
         "type": "collect",
-        "text": "Heart of Razorflank from Charlga Razorflank in Razorfen Kraul",
+        "text": "Razorflank's Heart from Charlga Razorflank in Razorfen Kraul",
         "mapId": 1413,
         "x": 42.2,
         "y": 89.6,
         "mobLevel": 33,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 5727,
+    "name": "Hidden Enemies (Neeru Fireblade)",
+    "level": 12,
+    "minLevel": 9,
+    "faction": "H",
+    "xp": 460,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "RFC",
+    "hubId": "orgrimmar_city",
+    "zoneMapId": 1454,
+    "prereqs": [
+      5726
+    ],
+    "pickup": {
+      "npcId": 4949,
+      "npcName": "Thrall",
+      "mapId": 1454,
+      "x": 31.7,
+      "y": 37.8
+    },
+    "turnin": {
+      "npcId": 4949,
+      "npcName": "Thrall",
+      "mapId": 1454,
+      "x": 31.7,
+      "y": 37.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Gauge Neeru Fireblade's reaction to you being a member of the Burning Blade",
+        "mapId": 1454,
+        "x": 49.5,
+        "y": 50.6,
+        "mobLevel": 12,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 132,
+    "name": "The Defias Brotherhood (Part 2)",
+    "level": 18,
+    "minLevel": 14,
+    "faction": "A",
+    "xp": 675,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "DM",
+    "hubId": "redridge_lakeshire",
+    "zoneMapId": 1433,
+    "prereqs": [
+      65
+    ],
+    "pickup": {
+      "npcId": 266,
+      "npcName": "Wiley the Black",
+      "mapId": 1433,
+      "x": 26.6,
+      "y": 45.3
+    },
+    "turnin": {
+      "npcId": 234,
+      "npcName": "Gryan Stoutmantle",
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Take Wiley's Note to Gryan Stoutmantle in Westfall",
+        "mapId": 1436,
+        "x": 56.3,
+        "y": 47.5,
+        "mobLevel": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 135,
+    "name": "The Defias Brotherhood (Part 3)",
+    "level": 18,
+    "minLevel": 14,
+    "faction": "A",
+    "xp": 675,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "DM",
+    "hubId": "westfall_sentinel",
+    "zoneMapId": 1436,
+    "prereqs": [
+      132
+    ],
+    "pickup": {
+      "npcId": 234,
+      "npcName": "Gryan Stoutmantle",
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5
+    },
+    "turnin": {
+      "npcId": 332,
+      "npcName": "Master Mathias Shaw",
+      "mapId": 1453,
+      "x": 75.8,
+      "y": 59.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Take Wiley's Note to Mathias Shaw in Stormwind",
+        "mapId": 1453,
+        "x": 75.8,
+        "y": 59.8,
+        "mobLevel": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 141,
+    "name": "The Defias Brotherhood (Part 4)",
+    "level": 18,
+    "minLevel": 14,
+    "faction": "A",
+    "xp": 340,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "DM",
+    "hubId": "stormwind_city",
+    "zoneMapId": 1453,
+    "prereqs": [
+      135
+    ],
+    "pickup": {
+      "npcId": 332,
+      "npcName": "Master Mathias Shaw",
+      "mapId": 1453,
+      "x": 75.8,
+      "y": 59.8
+    },
+    "turnin": {
+      "npcId": 234,
+      "npcName": "Gryan Stoutmantle",
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Take Shaw's report to Gryan Stoutmantle in Westfall",
+        "mapId": 1436,
+        "x": 56.3,
+        "y": 47.5,
+        "mobLevel": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 142,
+    "name": "The Defias Brotherhood (Part 5)",
+    "level": 18,
+    "minLevel": 14,
+    "faction": "A",
+    "xp": 1350,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "DM",
+    "hubId": "westfall_sentinel",
+    "zoneMapId": 1436,
+    "prereqs": [
+      141
+    ],
+    "pickup": {
+      "npcId": 234,
+      "npcName": "Gryan Stoutmantle",
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5
+    },
+    "turnin": {
+      "npcId": 234,
+      "npcName": "Gryan Stoutmantle",
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "A Mysterious Message from Defias Messenger",
+        "mapId": 1436,
+        "x": 43.0,
+        "y": 65.0,
+        "mobLevel": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 155,
+    "name": "The Defias Brotherhood (Escort)",
+    "level": 18,
+    "minLevel": 14,
+    "faction": "A",
+    "xp": 1650,
+    "isDungeon": false,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": true,
+    "dungeon": "DM",
+    "hubId": "westfall_sentinel",
+    "zoneMapId": 1436,
+    "prereqs": [
+      142
+    ],
+    "pickup": {
+      "npcId": 467,
+      "npcName": "The Defias Traitor",
+      "mapId": 1436,
+      "x": 55.7,
+      "y": 47.5
+    },
+    "turnin": {
+      "npcId": 234,
+      "npcName": "Gryan Stoutmantle",
+      "mapId": 1436,
+      "x": 56.3,
+      "y": 47.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Escort The Defias Traitor to discover where VanCleef is hiding",
+        "mapId": 1436,
+        "x": 42.6,
+        "y": 71.7,
+        "mobLevel": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 79980,
+    "name": "Scramble",
+    "level": 24,
+    "minLevel": 14,
+    "faction": "B",
+    "xp": 200,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "SLEEPING_BAG",
+    "completionItemId": 211527,
+    "hubId": "stonetalon_sunrock",
+    "zoneMapId": 1442,
+    "prereqs": [
+      79192
+    ],
+    "pickup": {
+      "npcId": 215882,
+      "npcName": "Pocket Litter (Stonetalon)",
+      "mapId": 1442,
+      "x": 40.8,
+      "y": 52.6
+    },
+    "turnin": {
+      "npcId": 215883,
+      "npcName": "Mound of Dirt (Stonetalon)",
+      "mapId": 1442,
+      "x": 39.6,
+      "y": 49.9
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Find the Mound of Dirt north of the camp in Stonetalon Mountains",
+        "mapId": 1442,
+        "x": 39.6,
+        "y": 49.9,
+        "mobLevel": 24,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 79976,
+    "name": "This Must Be The Place",
+    "level": 32,
+    "minLevel": 14,
+    "faction": "B",
+    "xp": 1950,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "SLEEPING_BAG",
+    "completionItemId": 211527,
+    "hubId": "hillsbrad_southshore",
+    "zoneMapId": 1424,
+    "prereqs": [
+      79975
+    ],
+    "pickup": {
+      "npcId": 215885,
+      "npcName": "Messenger Bag (Thoradin's Wall)",
+      "mapId": 1424,
+      "x": 87.3,
+      "y": 49.6
+    },
+    "turnin": {
+      "npcId": 215886,
+      "npcName": "Hastily Rolled-Up Satchel (Thoradin's Wall)",
+      "mapId": 1424,
+      "x": 87.3,
+      "y": 49.6
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Inspect the Hastily Rolled-Up Satchel at Thoradin's Wall (awards Cozy Sleeping Bag +3% XP item)",
+        "mapId": 1424,
+        "x": 87.3,
+        "y": 49.6,
+        "mobLevel": 32,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 870,
+    "name": "The Forgotten Pools",
+    "level": 13,
+    "minLevel": 10,
+    "faction": "H",
+    "xp": 675,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "WC",
+    "hubId": "barrens_crossroads",
+    "zoneMapId": 1413,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 3448,
+      "npcName": "Tonga Runetotem",
+      "mapId": 1413,
+      "x": 52.3,
+      "y": 31.9
+    },
+    "turnin": {
+      "npcId": 3448,
+      "npcName": "Tonga Runetotem",
+      "mapId": 1413,
+      "x": 52.3,
+      "y": 31.9
+    },
+    "objectives": [
+      {
+        "type": "explore",
+        "text": "Explore the waters of the Forgotten Pools",
+        "mapId": 1413,
+        "x": 45.1,
+        "y": 22.5,
+        "mobLevel": 13,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 877,
+    "name": "The Stagnant Oasis",
+    "level": 16,
+    "minLevel": 10,
+    "faction": "H",
+    "xp": 1150,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "WC",
+    "hubId": "barrens_crossroads",
+    "zoneMapId": 1413,
+    "prereqs": [
+      870
+    ],
+    "pickup": {
+      "npcId": 3448,
+      "npcName": "Tonga Runetotem",
+      "mapId": 1413,
+      "x": 52.3,
+      "y": 31.9
+    },
+    "turnin": {
+      "npcId": 3448,
+      "npcName": "Tonga Runetotem",
+      "mapId": 1413,
+      "x": 52.3,
+      "y": 31.9
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Test the Dried Seeds at the Stagnant Oasis fissure",
+        "mapId": 1413,
+        "x": 55.6,
+        "y": 42.7,
+        "mobLevel": 16,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 880,
+    "name": "Altered Beings",
+    "level": 16,
+    "minLevel": 10,
+    "faction": "H",
+    "xp": 1150,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "WC",
+    "hubId": "barrens_crossroads",
+    "zoneMapId": 1413,
+    "prereqs": [
+      877
+    ],
+    "pickup": {
+      "npcId": 3448,
+      "npcName": "Tonga Runetotem",
+      "mapId": 1413,
+      "x": 52.3,
+      "y": 31.9
+    },
+    "turnin": {
+      "npcId": 3448,
+      "npcName": "Tonga Runetotem",
+      "mapId": 1413,
+      "x": 52.3,
+      "y": 31.9
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Altered Snapjaw Shell",
+        "mapId": 1413,
+        "x": 55.6,
+        "y": 42.7,
+        "mobLevel": 15,
+        "count": 8
+      }
+    ]
+  },
+  {
+    "id": 1489,
+    "name": "Hamuul Runetotem",
+    "level": 16,
+    "minLevel": 12,
+    "faction": "H",
+    "xp": 290,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "WC",
+    "hubId": "barrens_crossroads",
+    "zoneMapId": 1413,
+    "prereqs": [
+      880
+    ],
+    "pickup": {
+      "npcId": 3448,
+      "npcName": "Tonga Runetotem",
+      "mapId": 1413,
+      "x": 52.3,
+      "y": 31.9
+    },
+    "turnin": {
+      "npcId": 5769,
+      "npcName": "Arch Druid Hamuul Runetotem",
+      "mapId": 1456,
+      "x": 78.6,
+      "y": 28.6
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Arch Druid Hamuul Runetotem in Thunder Bluff",
+        "mapId": 1456,
+        "x": 78.6,
+        "y": 28.6,
+        "mobLevel": 16,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1490,
+    "name": "Nara Wildmane",
+    "level": 16,
+    "minLevel": 12,
+    "faction": "H",
+    "xp": 120,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "WC",
+    "hubId": "thunderbluff_city",
+    "zoneMapId": 1456,
+    "prereqs": [
+      1489
+    ],
+    "pickup": {
+      "npcId": 5769,
+      "npcName": "Arch Druid Hamuul Runetotem",
+      "mapId": 1456,
+      "x": 78.6,
+      "y": 28.6
+    },
+    "turnin": {
+      "npcId": 5770,
+      "npcName": "Nara Wildmane",
+      "mapId": 1456,
+      "x": 75.6,
+      "y": 31.6
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Nara Wildmane in Thunder Bluff",
+        "mapId": 1456,
+        "x": 75.6,
+        "y": 31.6,
+        "mobLevel": 16,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 118,
+    "name": "The Price of Shoes",
+    "level": 18,
+    "minLevel": 14,
+    "faction": "A",
+    "xp": 340,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "redridge_lakeshire",
+    "zoneMapId": 1433,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 415,
+      "npcName": "Verner Osgood",
+      "mapId": 1433,
+      "x": 25.9,
+      "y": 47.3
+    },
+    "turnin": {
+      "npcId": 514,
+      "npcName": "Smith Argus",
+      "mapId": 1429,
+      "x": 41.7,
+      "y": 65.5
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Deliver Verner's Note to Smith Argus in Goldshire",
+        "mapId": 1429,
+        "x": 41.7,
+        "y": 65.5,
+        "mobLevel": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 119,
+    "name": "Return to Verner",
+    "level": 18,
+    "minLevel": 13,
+    "faction": "A",
+    "xp": 675,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "elwynn_northshire",
+    "zoneMapId": 1429,
+    "prereqs": [
+      118
+    ],
+    "pickup": {
+      "npcId": 514,
+      "npcName": "Smith Argus",
+      "mapId": 1429,
+      "x": 41.7,
+      "y": 65.5
+    },
+    "turnin": {
+      "npcId": 415,
+      "npcName": "Verner Osgood",
+      "mapId": 1433,
+      "x": 25.9,
+      "y": 47.3
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Return Crate of Horseshoes to Verner Osgood in Lakeshire",
+        "mapId": 1433,
+        "x": 25.9,
+        "y": 47.3,
+        "mobLevel": 18,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1062,
+    "name": "Goblin Invaders",
+    "level": 19,
+    "minLevel": 13,
+    "faction": "H",
+    "xp": 1450,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "barrens_crossroads",
+    "zoneMapId": 1413,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 4049,
+      "npcName": "Seereth Stonebreak",
+      "mapId": 1413,
+      "x": 35.3,
+      "y": 27.9
+    },
+    "turnin": {
+      "npcId": 4049,
+      "npcName": "Seereth Stonebreak",
+      "mapId": 1413,
+      "x": 35.3,
+      "y": 27.9
+    },
+    "objectives": [
+      {
+        "type": "kill",
+        "text": "Venture Co. Logger slain",
+        "mapId": 1442,
+        "x": 66.2,
+        "y": 52.4,
+        "mobLevel": 21,
+        "count": 15
+      }
+    ]
+  },
+  {
+    "id": 1070,
+    "name": "On Guard in Stonetalon",
+    "level": 21,
+    "minLevel": 17,
+    "faction": "A",
+    "xp": 825,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "ashenvale_astranaar",
+    "zoneMapId": 1440,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 4079,
+      "npcName": "Sentinel Thenysil",
+      "mapId": 1440,
+      "x": 34.9,
+      "y": 49.8
+    },
+    "turnin": {
+      "npcId": 4080,
+      "npcName": "Kaela Shadowspear",
+      "mapId": 1442,
+      "x": 59.9,
+      "y": 66.8
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Find Kaela Shadowspear in Stonetalon Mountains",
+        "mapId": 1442,
+        "x": 59.9,
+        "y": 66.8,
+        "mobLevel": 21,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 1085,
+    "name": "On Guard in Stonetalon (Part 2)",
+    "level": 21,
+    "minLevel": 17,
+    "faction": "A",
+    "xp": 170,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "stonetalon_peak",
+    "zoneMapId": 1442,
+    "prereqs": [
+      1070
+    ],
+    "pickup": {
+      "npcId": 4080,
+      "npcName": "Kaela Shadowspear",
+      "mapId": 1442,
+      "x": 59.9,
+      "y": 66.8
+    },
+    "turnin": {
+      "npcId": 4077,
+      "npcName": "Gaxim Rustfizzle",
+      "mapId": 1442,
+      "x": 59.5,
+      "y": 67.1
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak to Gaxim Rustfizzle in Stonetalon Mountains",
+        "mapId": 1442,
+        "x": 59.5,
+        "y": 67.1,
+        "mobLevel": 21,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 6565,
+    "name": "Allegiance to the Old Gods (Lorgus Jett)",
+    "level": 26,
+    "minLevel": 17,
+    "faction": "H",
+    "xp": 2650,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "dungeon": "BFD",
+    "hubId": "ashenvale_splintertree",
+    "zoneMapId": 1440,
+    "prereqs": [
+      6564
+    ],
+    "pickup": {
+      "npcId": 12736,
+      "npcName": "Je'neu Sancrea",
+      "mapId": 1440,
+      "x": 11.6,
+      "y": 34.3
+    },
+    "turnin": {
+      "npcId": 12736,
+      "npcName": "Je'neu Sancrea",
+      "mapId": 1440,
+      "x": 11.6,
+      "y": 34.3
+    },
+    "objectives": [
+      {
+        "type": "kill",
+        "text": "Lorgus Jett slain inside Blackfathom Deeps",
+        "mapId": 1440,
+        "x": 14.5,
+        "y": 13.9,
+        "mobLevel": 26,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 303,
+    "name": "The Dark Iron War",
+    "level": 30,
+    "minLevel": 25,
+    "faction": "A",
+    "xp": 2450,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "dungeon": "STOCKS",
+    "hubId": "wetlands_menethil",
+    "zoneMapId": 1437,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 1074,
+      "npcName": "Motley Garmason",
+      "mapId": 1437,
+      "x": 49.8,
+      "y": 18.2
+    },
+    "turnin": {
+      "npcId": 1074,
+      "npcName": "Motley Garmason",
+      "mapId": 1437,
+      "x": 49.8,
+      "y": 18.2
+    },
+    "objectives": [
+      {
+        "type": "kill",
+        "text": "Dark Iron Dwarf slain",
+        "mapId": 1437,
+        "x": 48.0,
+        "y": 18.0,
+        "mobLevel": 28,
+        "count": 10
+      },
+      {
+        "type": "kill",
+        "text": "Dark Iron Tunneler slain",
+        "mapId": 1437,
+        "x": 48.0,
+        "y": 18.0,
+        "mobLevel": 29,
+        "count": 5
+      },
+      {
+        "type": "kill",
+        "text": "Dark Iron Saboteur slain",
+        "mapId": 1437,
+        "x": 48.0,
+        "y": 18.0,
+        "mobLevel": 29,
+        "count": 5
+      },
+      {
+        "type": "kill",
+        "text": "Dark Iron Demolitionist slain",
+        "mapId": 1437,
+        "x": 48.0,
+        "y": 18.0,
+        "mobLevel": 30,
+        "count": 5
+      }
+    ]
+  },
+  {
+    "id": 373,
+    "name": "The Unsent Letter",
+    "level": 22,
+    "minLevel": 16,
+    "faction": "A",
+    "xp": 875,
+    "isDungeon": true,
+    "isElite": true,
+    "isGroup": true,
+    "isHardcoreRisky": false,
+    "dungeon": "DM",
+    "hubId": "westfall_sentinel",
+    "zoneMapId": 1436,
+    "prereqs": [],
+    "pickup": {
+      "npcId": 639,
+      "npcName": "An Unsent Letter (Edwin VanCleef)",
+      "mapId": 1436,
+      "x": 42.6,
+      "y": 71.7
+    },
+    "turnin": {
+      "npcId": 1646,
+      "npcName": "Baros Alexston",
+      "mapId": 1453,
+      "x": 49.0,
+      "y": 30.2
+    },
+    "objectives": [
+      {
+        "type": "collect",
+        "text": "Deliver An Unsent Letter from Edwin VanCleef to Baros Alexston in Stormwind",
+        "mapId": 1436,
+        "x": 42.6,
+        "y": 71.7,
+        "mobLevel": 21,
+        "count": 1
+      }
+    ]
+  },
+  {
+    "id": 389,
+    "name": "Bazil Thredd",
+    "level": 22,
+    "minLevel": 16,
+    "faction": "A",
+    "xp": 440,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "dungeon": "STOCKS",
+    "hubId": "stormwind_city",
+    "zoneMapId": 1453,
+    "prereqs": [
+      373
+    ],
+    "pickup": {
+      "npcId": 1646,
+      "npcName": "Baros Alexston",
+      "mapId": 1453,
+      "x": 49.0,
+      "y": 30.2
+    },
+    "turnin": {
+      "npcId": 1719,
+      "npcName": "Warden Thelwater",
+      "mapId": 1453,
+      "x": 41.4,
+      "y": 58.2
+    },
+    "objectives": [
+      {
+        "type": "interact",
+        "text": "Speak with Warden Thelwater outside The Stockade",
+        "mapId": 1453,
+        "x": 41.4,
+        "y": 58.2,
+        "mobLevel": 22,
         "count": 1
       }
     ]

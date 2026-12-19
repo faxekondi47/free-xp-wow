@@ -300,6 +300,21 @@
     "innNodeId": "inn_thunderbluff"
   },
   {
+    "id": "darnassus_city",
+    "name": "Darnassus",
+    "zone": "Darnassus",
+    "zoneMapId": 1457,
+    "continent": "Kalimdor",
+    "faction": "A",
+    "minLevel": 10,
+    "maxLevel": 60,
+    "x": 55.0,
+    "y": 42.0,
+    "isPvPZone": false,
+    "fpNodeId": "fp_ruttheran",
+    "innNodeId": "inn_darnassus"
+  },
+  {
     "id": "duskwood_darkshire",
     "name": "Darkshire",
     "zone": "Duskwood",
@@ -328,6 +343,19 @@
     "isPvPZone": true,
     "fpNodeId": "fp_menethil",
     "innNodeId": "inn_menethil"
+  },
+  {
+    "id": "wetlands_excavation",
+    "name": "Whelgar's Excavation Site",
+    "zone": "Wetlands",
+    "zoneMapId": 1437,
+    "continent": "EK",
+    "faction": "B",
+    "minLevel": 24,
+    "maxLevel": 30,
+    "x": 38.2,
+    "y": 51.8,
+    "isPvPZone": true
   },
   {
     "id": "ashenvale_astranaar",
@@ -682,6 +710,20 @@
     "innNodeId": "inn_feathermoon"
   },
   {
+    "id": "feralas_thalanaar",
+    "name": "Thalanaar",
+    "zone": "Feralas",
+    "zoneMapId": 1444,
+    "continent": "Kalimdor",
+    "faction": "A",
+    "minLevel": 28,
+    "maxLevel": 40,
+    "x": 89.4,
+    "y": 45.8,
+    "isPvPZone": true,
+    "fpNodeId": "fp_thalanaar"
+  },
+  {
     "id": "feralas_mojache",
     "name": "Camp Mojache",
     "zone": "Feralas",
@@ -723,7 +765,8 @@
     "x": 11.1,
     "y": 46.2,
     "isPvPZone": true,
-    "fpNodeId": "fp_aerie"
+    "fpNodeId": "fp_aerie",
+    "innNodeId": "inn_aerie"
   },
   {
     "id": "hinterlands_revantusk",
@@ -737,7 +780,8 @@
     "x": 81.7,
     "y": 81.8,
     "isPvPZone": true,
-    "fpNodeId": "fp_revantusk"
+    "fpNodeId": "fp_revantusk",
+    "innNodeId": "inn_revantusk"
   },
   {
     "id": "searing_thorium",
@@ -752,6 +796,20 @@
     "y": 30.8,
     "isPvPZone": true,
     "fpNodeId": "fp_thorium"
+  },
+  {
+    "id": "blasted_nethergarde",
+    "name": "Nethergarde Keep",
+    "zone": "Blasted Lands",
+    "zoneMapId": 1419,
+    "continent": "EK",
+    "faction": "A",
+    "minLevel": 45,
+    "maxLevel": 58,
+    "x": 65.5,
+    "y": 24.4,
+    "isPvPZone": true,
+    "fpNodeId": "fp_nethergarde"
   },
   {
     "id": "ungoro_marshals",
@@ -778,8 +836,7 @@
     "maxLevel": 55,
     "x": 51.2,
     "y": 82.2,
-    "isPvPZone": true,
-    "fpNodeId": "fp_emerald"
+    "isPvPZone": true
   },
   {
     "id": "burning_steppes_morgans",
@@ -808,6 +865,19 @@
     "y": 85.1,
     "isPvPZone": true,
     "fpNodeId": "fp_chillwind"
+  },
+  {
+    "id": "tirisfal_bulwark",
+    "name": "The Bulwark",
+    "zone": "Tirisfal Glades",
+    "zoneMapId": 1420,
+    "continent": "EK",
+    "faction": "H",
+    "minLevel": 50,
+    "maxLevel": 60,
+    "x": 83.1,
+    "y": 71.6,
+    "isPvPZone": false
   },
   {
     "id": "epl_lights_hope",
