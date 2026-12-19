@@ -25,5 +25,6 @@ Engine/StepTracker.lua
 
 UI/Theme.lua
 UI/ArrowFrame.lua
+UI/MapPin.lua
 UI/GoalsFrame.lua
 UI/MainFrame.lua

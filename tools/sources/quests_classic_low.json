@@ -1028,7 +1028,9 @@
       "npcName": "Burned-Out Remains (Southern Barrens)",
       "mapId": 1413,
       "x": 46.4,
-      "y": 73.9
+      "y": 73.9,
+      "pickupType": "object",
+      "objectName": "Burned-Out Remains"
     },
     "turnin": {
       "npcId": 215880,
@@ -1070,7 +1072,9 @@
       "npcName": "Burned-Out Remains (Alexston Farmstead)",
       "mapId": 1436,
       "x": 37.5,
-      "y": 50.7
+      "y": 50.7,
+      "pickupType": "object",
+      "objectName": "Burned-Out Remains"
     },
     "turnin": {
       "npcId": 215881,
@@ -1112,7 +1116,9 @@
       "npcName": "Nailed Plank (Southern Barrens / Westfall)",
       "mapId": 1413,
       "x": 46.4,
-      "y": 73.9
+      "y": 73.9,
+      "pickupType": "object",
+      "objectName": "Nailed Plank"
     },
     "turnin": {
       "npcId": 215882,
@@ -1156,7 +1162,9 @@
       "npcName": "Mound of Dirt (Stonetalon)",
       "mapId": 1442,
       "x": 39.6,
-      "y": 49.9
+      "y": 49.9,
+      "pickupType": "object",
+      "objectName": "Mound of Dirt"
     },
     "turnin": {
       "npcId": 215884,
@@ -1200,7 +1208,9 @@
       "npcName": "Carved Figurine (Stonewrought Dam)",
       "mapId": 1432,
       "x": 49.5,
-      "y": 12.8
+      "y": 12.8,
+      "pickupType": "object",
+      "objectName": "Carved Figurine"
     },
     "turnin": {
       "npcId": 215885,
@@ -2978,7 +2988,10 @@
       "npcName": "Damp Note (Blackfathom Tide Priestess)",
       "mapId": 1440,
       "x": 14.5,
-      "y": 13.9
+      "y": 13.9,
+      "pickupType": "drop",
+      "dropFrom": "Blackfathom Tide Priestess",
+      "dropItem": "Damp Note"
     },
     "turnin": {
       "npcId": 12736,
@@ -3735,7 +3748,9 @@
       "npcName": "Pocket Litter (Stonetalon)",
       "mapId": 1442,
       "x": 40.8,
-      "y": 52.6
+      "y": 52.6,
+      "pickupType": "object",
+      "objectName": "Pocket Litter"
     },
     "turnin": {
       "npcId": 215883,
@@ -3779,7 +3794,9 @@
       "npcName": "Messenger Bag (Thoradin's Wall)",
       "mapId": 1424,
       "x": 87.3,
-      "y": 49.6
+      "y": 49.6,
+      "pickupType": "object",
+      "objectName": "Messenger Bag"
     },
     "turnin": {
       "npcId": 215886,
@@ -4348,7 +4365,10 @@
       "npcName": "An Unsent Letter (Edwin VanCleef)",
       "mapId": 1436,
       "x": 42.6,
-      "y": 71.7
+      "y": 71.7,
+      "pickupType": "drop",
+      "dropFrom": "Edwin VanCleef",
+      "dropItem": "An Unsent Letter"
     },
     "turnin": {
       "npcId": 1646,

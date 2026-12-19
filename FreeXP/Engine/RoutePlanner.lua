@@ -1032,31 +1032,74 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 for _, npcName in ipairs(npcOrder) do
                     local group = byNpc[npcName]
                     local firstQ = group.quests[1]
+                    local firstPickup = firstQ.pickup or {}
+                    local pickupType = firstPickup.pickupType
                     local substeps = {}
                     local gKey = nil
                     for _, q in ipairs(group.quests) do
                         local req = requiredQuests[q.id]
                         if req and not gKey then gKey = req.goalKey end
+                        local qPickup = q.pickup or {}
+                        local subText
+                        if qPickup.pickupType == "drop" then
+                            local mob = qPickup.dropFrom or npcName
+                            local item = qPickup.dropItem or "quest item"
+                            if q.activeItemId then
+                                subText = string_format("Kill %s -> loot %s", mob, item)
+                            else
+                                subText = string_format("Kill %s -> loot %s (use to accept %s)", mob, item, q.name or ("Quest " .. tostring(q.id)))
+                            end
+                        elseif qPickup.pickupType == "object" then
+                            local obj = qPickup.objectName or npcName
+                            subText = string_format("Click %s to accept: %s", obj, q.name or ("Quest " .. tostring(q.id)))
+                        else
+                            subText = "Accept: " .. (q.name or ("Quest " .. tostring(q.id)))
+                        end
                         table_insert(substeps, {
-                            text = "Accept: " .. (q.name or ("Quest " .. tostring(q.id))),
+                            text = subText,
                             done = false,
                             questId = q.id,
                             objectiveIndex = 0,
                         })
                     end
-                    local title = (#group.quests == 1)
-                        and ("Accept: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
-                        or string_format("Accept %d quests from %s", #group.quests, npcName)
-                    local reason = gKey
-                        and string_format("Required for %s prep.", (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
-                        or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub")
+
+                    local title, subtitle, stepNpcName, reason
+                    if pickupType == "drop" and #group.quests == 1 then
+                        local mob = firstPickup.dropFrom or npcName
+                        local item = firstPickup.dropItem or "quest item"
+                        title = string_format("Kill %s for %s", mob, item)
+                        subtitle = string_format("Quest drop: %s%s", firstQ.name or ("Quest " .. tostring(firstQ.id)), hub.zone and (" — " .. hub.zone) or "")
+                        stepNpcName = mob
+                        if firstQ.activeItemId then
+                            reason = string_format("Kill %s to loot %s for %s.", mob, item, (gKey and goalProgress[gKey] and goalProgress[gKey].name) or (firstQ.name or "quest"))
+                        else
+                            reason = string_format("Drop-started quest: kill %s to loot %s and right-click it to accept %s.", mob, item, firstQ.name or ("Quest " .. tostring(firstQ.id)))
+                        end
+                    elseif pickupType == "object" and #group.quests == 1 then
+                        local obj = firstPickup.objectName or npcName
+                        title = string_format("Inspect %s: %s", obj, firstQ.name or ("Quest " .. tostring(firstQ.id)))
+                        subtitle = obj .. (hub.zone and (" — " .. hub.zone) or "")
+                        stepNpcName = nil
+                        reason = gKey
+                            and string_format("Interact with %s for %s prep.", obj, (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
+                            or string_format("Interact with %s in %s to accept quest.", obj, hub.name or hub.zone or "zone")
+                    else
+                        title = (#group.quests == 1)
+                            and ("Accept: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
+                            or string_format("Accept %d quests from %s", #group.quests, npcName)
+                        subtitle = npcName .. (hub.zone and (" — " .. hub.zone) or "")
+                        stepNpcName = npcName
+                        reason = gKey
+                            and string_format("Required for %s prep.", (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
+                            or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub")
+                    end
 
                     PushStep({
                         type = "pickup",
                         title = title,
-                        subtitle = npcName .. (hub.zone and (" — " .. hub.zone) or ""),
+                        subtitle = subtitle,
                         questId = firstQ.id,
-                        npcName = npcName,
+                        npcName = stepNpcName,
                         itemUse = nil,
                         mapId = group.loc.mapId or hub.zoneMapId,
                         x = group.loc.x or hub.x or 50,

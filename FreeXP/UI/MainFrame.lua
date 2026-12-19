@@ -903,6 +903,9 @@ eventFrame:SetScript("OnEvent", function(_, event)
         if ns.UI.ArrowFrame and ns.UI.ArrowFrame.Init then
             ns.UI.ArrowFrame:Init()
         end
+        if ns.UI.MapPin and ns.UI.MapPin.Init then
+            ns.UI.MapPin:Init()
+        end
         if ns.UI.GoalsFrame and ns.UI.GoalsFrame.Init then
             ns.UI.GoalsFrame:Init()
         end

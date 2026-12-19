@@ -722,5 +722,117 @@ test("Overland travel without FPs emits Get Flight Path steps on the way and com
     assert(stepAfter and stepAfter.id == "step_ride_badlands", "Expected StepTracker to advance past get_fp step once fp_thelsamar is discovered")
 end)
 
+-- 16. World Map Pin shows waypoint on both zone map and continent map, hides on unrelated map
+test("MapPin displays waypoint on WorldMapFrame for zone and continent maps", function()
+    local mapPin = ns.UI.MapPin
+    assert(mapPin, "ns.UI.MapPin missing")
+
+    MockWoW.ResetState({
+        level = 32,
+        faction = "Alliance",
+        mapId = 1424,
+        worldPosResolver = function(mapId, pos)
+            if mapId == 1416 then
+                return 0, { x = 900, y = 200, GetXY = function(s) return s.x, s.y end }
+            end
+            return nil, nil
+        end,
+        mapPosResolver = function(contId, worldPos, displayMapId)
+            if contId == 0 and displayMapId == 1415 then -- Eastern Kingdoms continent map
+                return 1415, { x = 0.44, y = 0.38, GetXY = function(s) return s.x, s.y end }
+            end
+            return nil, nil
+        end,
+    })
+
+    mapPin:Init()
+    WorldMapFrame:SetMapID(1416) -- Alterac Mountains
+    mapPin:SetTarget({
+        type = "objective",
+        title = "Dalaran City",
+        subtitle = "Alterac Mountains",
+        mapId = 1416,
+        x = 20.4,
+        y = 78.2,
+    })
+    assert(mapPin.pin and mapPin.pin:IsShown(), "Expected MapPin to be visible when viewing target zone map")
+    local _, _, _, px, py = mapPin.pin:GetPoint(1)
+    assert(math.abs(px - 204) < 1 and math.abs(py - (-78.2 * 6.67)) < 2,
+        string.format("Unexpected zone pin coords: (%.1f, %.1f)", px or 0, py or 0))
+
+    -- Switching World Map to Eastern Kingdoms (1415) should project pin onto continent map
+    WorldMapFrame:SetMapID(1415)
+    assert(mapPin.pin:IsShown(), "Expected MapPin to remain visible when viewing parent continent map (1415)")
+    local _, _, _, cx, cy = mapPin.pin:GetPoint(1)
+    assert(math.abs(cx - 440) < 1, "Expected continent pin X ~440, got " .. tostring(cx))
+
+    -- Switching to an unrelated map (Kalimdor 1414) should hide the pin
+    WorldMapFrame:SetMapID(1414)
+    assert(not mapPin.pin:IsShown(), "Expected MapPin to hide when viewing unrelated continent map (1414)")
+end)
+
+-- 17. Drop-started and object-started quests show clear kill/loot and interact instructions
+test("Drop-started and object-started quests show clear mob-drop and interact instructions", function()
+    -- Lv45 Alliance in Hinterlands with ZF pinned and without Sacred Mallet -> should tell player to Kill Qiaga the Keeper for Sacred Mallet
+    local state = makeState(ns, {
+        level = 45,
+        faction = "Alliance",
+        mapId = 1425, -- The Hinterlands
+        x = 49.0,
+        y = 68.0,
+        completedQuests = {},
+        activeQuests = {},
+    })
+    local route = ns.RoutePlanner:PlanSync(state, { ZF = true }, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+        straightToDungeon = true,
+    })
+    local malletPickup = nil
+    for _, step in ipairs(route.steps) do
+        if step.type == "pickup" and step.questId == 29990 then
+            malletPickup = step
+            break
+        end
+    end
+    assert(malletPickup, "Expected pickup step for Mallet of Zul'Farrak (29990)")
+    assert(malletPickup.title:find("Kill Qiaga the Keeper", 1, true),
+        "Expected drop pickup title to say 'Kill Qiaga the Keeper...', got: " .. tostring(malletPickup.title))
+    assert(malletPickup.npcName == "Qiaga the Keeper",
+        "Expected drop pickup npcName to be clean mob name 'Qiaga the Keeper', got: " .. tostring(malletPickup.npcName))
+    assert(malletPickup.substeps[1] and malletPickup.substeps[1].text:find("Kill Qiaga the Keeper", 1, true),
+        "Expected substep to clearly instruct killing mob for drop, got: " .. tostring(malletPickup.substeps[1] and malletPickup.substeps[1].text))
+
+    -- Wanted Poster quest (2875 WANTED: Andre Firebeard) in Tanaris should show Inspect Wanted Poster and nil npcName
+    local tanarisState = makeState(ns, {
+        level = 45,
+        faction = "Alliance",
+        mapId = 1446,
+        x = 51.5,
+        y = 28.0,
+        completedQuests = {},
+        activeQuests = {},
+    })
+    local tanarisRoute = ns.RoutePlanner:PlanSync(tanarisState, {}, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = false,
+    })
+    local posterPickup = nil
+    for _, step in ipairs(tanarisRoute.steps) do
+        if step.type == "pickup" and step.questId == 2875 then
+            posterPickup = step
+            break
+        end
+    end
+    assert(posterPickup, "Expected pickup step for WANTED: Andre Firebeard (2875)")
+    assert(posterPickup.title:find("Inspect Wanted Poster", 1, true),
+        "Expected object pickup title to say 'Inspect Wanted Poster...', got: " .. tostring(posterPickup.title))
+    assert(posterPickup.npcName == nil, "Object pickup should not set targetable npcName")
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end
