@@ -205,7 +205,7 @@ local function EvaluateStep(step, state)
 
         if step.mapId and state.mapId and step.mapId == state.mapId then
             local closeEnough = true
-            if step.x and step.y and state.x and state.y then
+            if not step.completeOnZoneEnter and step.x and step.y and state.x and state.y then
                 closeEnough = Dist2D(state.x, state.y, step.x, step.y) <= 12
             end
             if closeEnough then

@@ -398,7 +398,7 @@ function AutoHelper:RecordFlightPaths()
     end
 
     if #newlyDiscovered > 0 then
-        ns:Debug("Recorded", #newlyDiscovered, "new flight path(s).")
+        ns:Print("Synced " .. tostring(#newlyDiscovered) .. " flight path(s) for route planning.")
         ns:Fire("FP_DISCOVERED", newlyDiscovered)
         ns:Fire("PLAYER_STATE_CHANGED", "FP_DISCOVERED")
     end

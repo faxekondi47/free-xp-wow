@@ -887,5 +887,69 @@ test("Unpinned dungeon quests and inside-dungeon pickups are never routed as out
     assert(sawUldaPrepLabel, "Expected Uldaman outdoor pre-quest pickups to be clearly labeled '[Uldaman Prep]'")
 end)
 
+-- 19. Regression: Cross-zone travel step completes immediately on entering target zone (never forces riding into Kargath)
+test("Cross-zone travel completes immediately on entering destination zone and targets faction quest coords", function()
+    -- Alliance player in Loch Modan (1432) heading to Badlands (1418) for Uldaman prep
+    local lochState = makeState(ns, {
+        level = 42,
+        faction = "Alliance",
+        mapId = 1432, -- Loch Modan
+        x = 45.0,
+        y = 85.0,
+        discoveredFPs = { fp_thelsamar = true },
+        completedQuests = {},
+        activeQuests = {},
+    })
+    local route = ns.RoutePlanner:PlanSync(lochState, { ULDA = true }, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+        straightToDungeon = true,
+    })
+    local badlandsTravel = nil
+    for _, step in ipairs(route.steps) do
+        if step.type == "travel" and step.mapId == 1418 and step.travelMode ~= "get_fp" then
+            badlandsTravel = step
+            break
+        end
+    end
+    assert(badlandsTravel, "Expected a cross-zone travel step into Badlands (1418)")
+    assert(badlandsTravel.completeOnZoneEnter == true, "Cross-zone destination travel step must set completeOnZoneEnter = true")
+    assert(not (badlandsTravel.x <= 6 and badlandsTravel.y >= 40 and badlandsTravel.y <= 50),
+        string.format("Alliance travel into Badlands should not target Horde Kargath (4.0, 44.8), got (%.1f, %.1f)",
+            badlandsTravel.x or 0, badlandsTravel.y or 0))
+
+    -- Entering Badlands anywhere (e.g. northern border 53, 10 — far from step coords) immediately advances past the travel step
+    local testRoute = {
+        steps = {
+            badlandsTravel,
+            {
+                id = "step_after_badlands",
+                type = "pickup",
+                questId = 2418,
+                title = "Accept: Power Stones",
+                mapId = 1418,
+                x = 42.4,
+                y = 52.8,
+                substeps = { { text = "Accept: Power Stones", done = false, questId = 2418 } },
+            },
+        },
+        goalProgress = {},
+    }
+    MockWoW.ResetState({ level = 42, faction = "Alliance", mapId = 1432, x = 45, y = 85 })
+    ns.StepTracker:SetRoute(testRoute, ns.PlayerState:Snapshot())
+    assert(ns.StepTracker:GetCurrentStep().type == "travel", "Expected travel step active while still in Loch Modan")
+
+    -- Cross border into Badlands at (53, 10)
+    MockWoW.state.mapId = 1418
+    MockWoW.state.x = 53.0
+    MockWoW.state.y = 10.0
+    MockWoW.FireEvent("ZONE_CHANGED_NEW_AREA")
+    local nextStep = ns.StepTracker:GetCurrentStep()
+    assert(nextStep and nextStep.id == "step_after_badlands",
+        "Expected travel step to complete immediately upon entering Badlands, still on: " .. tostring(nextStep and nextStep.title))
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end
