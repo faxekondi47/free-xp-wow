@@ -694,17 +694,10 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                                         activeBonus = activeBonus + (2500 * lvlFactor)
                                     end
                                 elseif ArePrereqsCompleted(q, simCompleted, simState) then
-                                    -- Skip dungeon-interior quests as normal hub objectives unless it's a pickup-only prep quest
-                                    if q.isDungeon and not req then
-                                        -- Still boost quest-loaded dungeon hubs if includeDungeons is true
-                                        if constraints.includeDungeons ~= false then
-                                            table_insert(pickups, q)
-                                            coveredQuests[qid] = true
-                                            addedAction = true
-                                            estPickupTime = estPickupTime + 30
-                                            hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
-                                        end
-                                    else
+                                    -- Never route quests picked up inside a dungeon instance as outdoor pickups,
+                                    -- and never route unpinned dungeon quests as standalone open-world pickups.
+                                    local isInsideDungeonPickup = (q.pickup and q.pickup.insideDungeon == true)
+                                    if not isInsideDungeonPickup and (not q.isDungeon or req) then
                                         table_insert(pickups, q)
                                         coveredQuests[qid] = true
                                         addedAction = true
@@ -772,8 +765,12 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     local isAct = simActive[qid] ~= nil
                     local isActComplete = isAct and (simActive[qid].isComplete == true)
                     local qMin = q.minLevel or 1
-                    -- Active incomplete dungeon quests are already in the quest log and ready for the dungeon run
-                    if not (q.isDungeon and isAct and not isActComplete) and (isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState))) then
+                    -- Active incomplete dungeon quests are already in the quest log and ready for the dungeon run;
+                    -- quests picked up inside a dungeon instance are never routed as outdoor pickups.
+                    local isInsideDungeonPickup = (q.pickup and q.pickup.insideDungeon == true)
+                    if not (q.isDungeon and isAct and not isActComplete)
+                        and not (not isAct and isInsideDungeonPickup)
+                        and (isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState))) then
                         local pLoc = q.pickup or q.turnin or {}
                         local mapId = pLoc.mapId or q.zoneMapId or curMapId
                         local hx = pLoc.x or 50
@@ -1063,35 +1060,46 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         })
                     end
 
+                    local dungeonPrepPrefix = ""
+                    local dungeonPrepName = nil
+                    if gKey and goalProgress[gKey] and goalProgress[gKey].category == "dungeon" then
+                        dungeonPrepName = goalProgress[gKey].name or gKey
+                        dungeonPrepPrefix = string_format("[%s Prep] ", dungeonPrepName)
+                    end
+
                     local title, subtitle, stepNpcName, reason
                     if pickupType == "drop" and #group.quests == 1 then
                         local mob = firstPickup.dropFrom or npcName
                         local item = firstPickup.dropItem or "quest item"
                         title = string_format("Kill %s for %s", mob, item)
-                        subtitle = string_format("Quest drop: %s%s", firstQ.name or ("Quest " .. tostring(firstQ.id)), hub.zone and (" — " .. hub.zone) or "")
+                        subtitle = string_format("%sQuest drop: %s%s", dungeonPrepPrefix, firstQ.name or ("Quest " .. tostring(firstQ.id)), hub.zone and (" — " .. hub.zone) or "")
                         stepNpcName = mob
                         if firstQ.activeItemId then
-                            reason = string_format("Kill %s to loot %s for %s.", mob, item, (gKey and goalProgress[gKey] and goalProgress[gKey].name) or (firstQ.name or "quest"))
+                            reason = string_format("Kill %s to loot %s for %s.", mob, item, dungeonPrepName or (gKey and goalProgress[gKey] and goalProgress[gKey].name) or (firstQ.name or "quest"))
                         else
                             reason = string_format("Drop-started quest: kill %s to loot %s and right-click it to accept %s.", mob, item, firstQ.name or ("Quest " .. tostring(firstQ.id)))
                         end
                     elseif pickupType == "object" and #group.quests == 1 then
                         local obj = firstPickup.objectName or npcName
                         title = string_format("Inspect %s: %s", obj, firstQ.name or ("Quest " .. tostring(firstQ.id)))
-                        subtitle = obj .. (hub.zone and (" — " .. hub.zone) or "")
+                        subtitle = dungeonPrepPrefix .. obj .. (hub.zone and (" — " .. hub.zone) or "")
                         stepNpcName = nil
-                        reason = gKey
-                            and string_format("Interact with %s for %s prep.", obj, (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
-                            or string_format("Interact with %s in %s to accept quest.", obj, hub.name or hub.zone or "zone")
+                        reason = dungeonPrepName
+                            and string_format("Dungeon pre-quest for %s: interact with %s before entering %s.", dungeonPrepName, obj, dungeonPrepName)
+                            or (gKey
+                                and string_format("Interact with %s for %s prep.", obj, (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
+                                or string_format("Interact with %s in %s to accept quest.", obj, hub.name or hub.zone or "zone"))
                     else
                         title = (#group.quests == 1)
                             and ("Accept: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
                             or string_format("Accept %d quests from %s", #group.quests, npcName)
-                        subtitle = npcName .. (hub.zone and (" — " .. hub.zone) or "")
+                        subtitle = dungeonPrepPrefix .. npcName .. (hub.zone and (" — " .. hub.zone) or "")
                         stepNpcName = npcName
-                        reason = gKey
-                            and string_format("Required for %s prep.", (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
-                            or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub")
+                        reason = dungeonPrepName
+                            and string_format("Dungeon pre-quest for %s: pick up before entering %s.", dungeonPrepName, dungeonPrepName)
+                            or (gKey
+                                and string_format("Required for %s prep.", (goalProgress[gKey] and goalProgress[gKey].name) or gKey)
+                                or string_format("Batch pickup in %s for overlapping loop.", hub.name or hub.zone or "hub"))
                     end
 
                     PushStep({

@@ -834,5 +834,58 @@ test("Drop-started and object-started quests show clear mob-drop and interact in
     assert(posterPickup.npcName == nil, "Object pickup should not set targetable npcName")
 end)
 
+-- 18. Regression: Never route unpinned dungeon quests or inside-dungeon pickups as outdoor steps
+test("Unpinned dungeon quests and inside-dungeon pickups are never routed as outdoor pickups", function()
+    -- Exact screenshot scenario: Lv46 Alliance in Badlands with NO pinned goals
+    local badlandsState = makeState(ns, {
+        level = 46,
+        faction = "Alliance",
+        mapId = 1418, -- Badlands
+        x = 46.8,
+        y = 13.2,
+        completedQuests = {},
+        activeQuests = {},
+    })
+    local unpinnedRoute = ns.RoutePlanner:PlanSync(badlandsState, {}, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+    })
+    assert(unpinnedRoute and unpinnedRoute.steps and #unpinnedRoute.steps > 0, "Expected non-empty route in Badlands")
+    for _, step in ipairs(unpinnedRoute.steps) do
+        if step.type == "pickup" and step.questId then
+            local q = ns.Data.Quests[step.questId]
+            assert(not (q and q.isDungeon),
+                string.format("Unpinned dungeon quest %d (%s) should not be routed without pinning its dungeon goal!",
+                    step.questId, q and q.name or "?"))
+        end
+    end
+
+    -- Now pin Uldaman (ULDA): outdoor pre-quests should be labeled [Uldaman Prep],
+    -- while inside-dungeon pickups (2198 Shattered Necklace, 2278 Platinum Discs, 2240 Hidden Chamber, 722 Amulet of Secrets)
+    -- must NEVER be routed as outdoor pickups!
+    local uldaRoute = ns.RoutePlanner:PlanSync(badlandsState, { ULDA = true }, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+        straightToDungeon = true,
+    })
+    assert(uldaRoute and uldaRoute.steps and #uldaRoute.steps > 0, "Expected non-empty Uldaman prep route")
+    local forbiddenInside = { [2198] = true, [2278] = true, [2240] = true, [722] = true }
+    local sawUldaPrepLabel = false
+    for _, step in ipairs(uldaRoute.steps) do
+        if step.type == "pickup" then
+            assert(not forbiddenInside[step.questId],
+                "Inside-dungeon pickup quest " .. tostring(step.questId) .. " must never be routed as an outdoor pickup!")
+            if step.subtitle and step.subtitle:find("[Uldaman Prep]", 1, true) then
+                sawUldaPrepLabel = true
+            end
+        end
+    end
+    assert(sawUldaPrepLabel, "Expected Uldaman outdoor pre-quest pickups to be clearly labeled '[Uldaman Prep]'")
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

@@ -1692,7 +1692,8 @@
       "x": 42.8,
       "y": 13.4,
       "pickupType": "object",
-      "objectName": "The Discs of Norgannon"
+      "objectName": "The Discs of Norgannon",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 0,
@@ -2186,7 +2187,8 @@
       "npcName": "Princess Moira Bronzebeard",
       "mapId": 1428,
       "x": 29.2,
-      "y": 37.8
+      "y": 37.8,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 4949,
@@ -2642,7 +2644,8 @@
       "npcName": "Belnistrasz",
       "mapId": 1413,
       "x": 48.9,
-      "y": 95.3
+      "y": 95.3,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 8516,
@@ -2686,7 +2689,8 @@
       "y": 89.6,
       "pickupType": "drop",
       "dropFrom": "Charlga Razorflank",
-      "dropItem": "Small Scroll"
+      "dropItem": "Small Scroll",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 2425,
@@ -2934,7 +2938,8 @@
       "npcName": "Baelog",
       "mapId": 1418,
       "x": 42.9,
-      "y": 13.4
+      "y": 13.4,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 1356,
@@ -3146,7 +3151,8 @@
       "y": 13.4,
       "pickupType": "drop",
       "dropFrom": "Uldaman mobs",
-      "dropItem": "Shattered Necklace"
+      "dropItem": "Shattered Necklace",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 6826,
@@ -3642,7 +3648,8 @@
       "npcName": "Celebras the Redeemed",
       "mapId": 1443,
       "x": 29.2,
-      "y": 62.6
+      "y": 62.6,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 13716,
@@ -4021,7 +4028,8 @@
       "npcName": "Mistress Nagmara",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 9500,
@@ -4839,7 +4847,8 @@
       "y": 14.4,
       "pickupType": "drop",
       "dropFrom": "Balnazzar",
-      "dropItem": "Head of Balnazzar"
+      "dropItem": "Head of Balnazzar",
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 11039,
@@ -6170,7 +6179,8 @@
       "npcName": "Kharan Mighthammer",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 9021,
@@ -6213,7 +6223,8 @@
       "npcName": "Kharan Mighthammer",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 2784,
@@ -6297,7 +6308,8 @@
       "npcName": "Commander Gor'shak",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 9020,
@@ -6340,7 +6352,8 @@
       "npcName": "Commander Gor'shak",
       "mapId": 1428,
       "x": 29.4,
-      "y": 38.2
+      "y": 38.2,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 4949,
@@ -6921,7 +6934,8 @@
       "npcName": "Belnistrasz",
       "mapId": 1413,
       "x": 48.9,
-      "y": 95.3
+      "y": 95.3,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 8516,
@@ -7172,7 +7186,8 @@
       "npcName": "Hammertoe Grez",
       "mapId": 1418,
       "x": 37.9,
-      "y": 10.6
+      "y": 10.6,
+      "insideDungeon": true
     },
     "turnin": {
       "npcId": 2909,

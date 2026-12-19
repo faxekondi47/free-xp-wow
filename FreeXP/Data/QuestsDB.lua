@@ -1225,6 +1225,7 @@ ns.Data.Quests = {
       pickupType = "drop",
       dropFrom = "Edwin VanCleef",
       dropItem = "An Unsent Letter",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 1646,
@@ -2181,6 +2182,7 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 37.9,
       y = 10.6,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 2909,
@@ -4139,6 +4141,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 42.1,
       y = 89.4,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4521,
@@ -4180,6 +4183,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 42.2,
       y = 89.6,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4508,
@@ -4584,6 +4588,7 @@ ns.Data.Quests = {
       mapId = 1440,
       x = 14.5,
       y = 13.9,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4783,
@@ -6035,6 +6040,7 @@ ns.Data.Quests = {
       pickupType = "drop",
       dropFrom = "Uldaman mobs",
       dropItem = "Shattered Necklace",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 6826,
@@ -6117,6 +6123,7 @@ ns.Data.Quests = {
       mapId = 1418,
       x = 42.9,
       y = 13.4,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 1356,
@@ -6200,6 +6207,7 @@ ns.Data.Quests = {
       y = 13.4,
       pickupType = "object",
       objectName = "The Discs of Norgannon",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 0,
@@ -7359,6 +7367,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 48.9,
       y = 95.3,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 8516,
@@ -7400,6 +7409,7 @@ ns.Data.Quests = {
       mapId = 1413,
       x = 48.9,
       y = 95.3,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 8516,
@@ -7849,6 +7859,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9020,
@@ -7890,6 +7901,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4949,
@@ -8013,6 +8025,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.2,
       y = 37.8,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 4949,
@@ -8360,6 +8373,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9500,
@@ -8564,6 +8578,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9021,
@@ -8605,6 +8620,7 @@ ns.Data.Quests = {
       mapId = 1428,
       x = 29.4,
       y = 38.2,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 2784,
@@ -9257,6 +9273,7 @@ ns.Data.Quests = {
       pickupType = "drop",
       dropFrom = "Balnazzar",
       dropItem = "Head of Balnazzar",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 11039,
@@ -10455,6 +10472,7 @@ ns.Data.Quests = {
       pickupType = "drop",
       dropFrom = "Charlga Razorflank",
       dropItem = "Small Scroll",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 2425,
@@ -10496,6 +10514,7 @@ ns.Data.Quests = {
       mapId = 1440,
       x = 14.5,
       y = 14,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 9087,
@@ -10540,6 +10559,7 @@ ns.Data.Quests = {
       pickupType = "drop",
       dropFrom = "Blackfathom Tide Priestess",
       dropItem = "Damp Note",
+      insideDungeon = true,
     },
     turnin = {
       npcId = 12736,
@@ -10908,6 +10928,7 @@ ns.Data.Quests = {
       mapId = 1443,
       x = 29.2,
       y = 62.6,
+      insideDungeon = true,
     },
     turnin = {
       npcId = 13716,
