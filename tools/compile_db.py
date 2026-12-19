@@ -407,8 +407,22 @@ def compile_database(questiedb_json: Path | None = None, questiedb_lua: Path | N
         )
 
     for gkey, goal in goals_by_key.items():
+        qids = goal_quests[gkey]
+        if goal.get("category") == "dungeon":
+            # Only include leaf target quests (actual dungeon quests or standalone
+            # prep/attunement quests like Mallet of Zul'Farrak). Non-dungeon quests
+            # that are prerequisites of another quest in this dungeon are resolved
+            # dynamically by GoalResolver only if the target quest is not yet active
+            # or completed.
+            referenced_prereqs: set[int] = set()
+            for qid in qids:
+                referenced_prereqs.update(quests_by_id[qid].get("prereqs") or [])
+            qids = [
+                qid for qid in qids
+                if quests_by_id[qid].get("isDungeon") or qid not in referenced_prereqs
+            ]
         goal["questIds"] = sorted(
-            goal_quests[gkey],
+            qids,
             key=lambda qid: (topo_depth[qid], quests_by_id[qid]["minLevel"], quests_by_id[qid]["level"], qid),
         )
 
