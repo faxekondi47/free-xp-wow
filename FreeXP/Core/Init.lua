@@ -105,6 +105,22 @@ function ns:Debug(...)
     end
 end
 
+function ns:GetAddonVersion()
+    local ver = nil
+    if C_AddOns and type(C_AddOns.GetAddOnMetadata) == "function" then
+        local ok, meta = pcall(C_AddOns.GetAddOnMetadata, self.Name or "FreeXP", "Version")
+        if ok and type(meta) == "string" and meta ~= "" and meta ~= "@project-version@" then
+            ver = meta
+        end
+    elseif type(GetAddOnMetadata) == "function" then
+        local ok, meta = pcall(GetAddOnMetadata, self.Name or "FreeXP", "Version")
+        if ok and type(meta) == "string" and meta ~= "" and meta ~= "@project-version@" then
+            ver = meta
+        end
+    end
+    return ver or self.Version or "unknown"
+end
+
 -- ============================================================================
 -- SavedVariables Defaults & Initialization
 -- ============================================================================
@@ -276,7 +292,8 @@ function Init:HandleSlashCommand(msg)
         if ns.db.debug and ns.PlayerState and ns.PlayerState.Snapshot then
             local snap = ns.PlayerState:Snapshot()
             ns:Print(string.format(
-                "State: Lv%d (%d/%d XP, Rested %.0f%%) %s %s %s | Map %s (%.1f, %.1f) | Mount %.0f%%",
+                "v%s | State: Lv%d (%d/%d XP, Rested %.0f%%) %s %s %s | Map %s (%.1f, %.1f) | Mount %.0f%%",
+                ns:GetAddonVersion(),
                 snap.level or 0,
                 snap.xp or 0,
                 snap.xpMax or 0,
@@ -290,9 +307,141 @@ function Init:HandleSlashCommand(msg)
                 ((snap.mountSpeed or 1.0) - 1.0) * 100
             ))
         end
+    elseif cmd == "bug" then
+        local dump = self:BuildDebugDump()
+        if ns.UI and ns.UI.BugReportFrame and ns.UI.BugReportFrame.ShowDump then
+            ns.UI.BugReportFrame:ShowDump(dump)
+        else
+            ns:Print(dump)
+        end
     else
-        ns:Print("Commands: /fxp <show|hide|goals|replan|unskip [all]|reset|debug>")
+        ns:Print("Commands: /fxp <show|hide|goals|replan|unskip [all]|reset|debug|bug>")
     end
+end
+
+local function CountTableEntries(tbl)
+    if type(tbl) ~= "table" then return 0 end
+    local n = 0
+    for _ in pairs(tbl) do
+        n = n + 1
+    end
+    return n
+end
+
+local function SortedTruthyKeys(tbl)
+    if type(tbl) ~= "table" then return {} end
+    local out = {}
+    for k, v in pairs(tbl) do
+        if v then
+            table.insert(out, tostring(k))
+        end
+    end
+    table.sort(out)
+    return out
+end
+
+function Init:BuildDebugDump()
+    local lines = {}
+    local version = ns:GetAddonVersion()
+
+    local clientStr = "Interface " .. tostring(ns.Interface or "unknown")
+    if type(GetBuildInfo) == "function" then
+        local ok, buildVer, buildNum, _, tocVer = pcall(GetBuildInfo)
+        if ok and buildVer then
+            clientStr = string.format(
+                "%s (build %s, interface %s)",
+                tostring(buildVer),
+                tostring(buildNum or "?"),
+                tostring(tocVer or ns.Interface or "?")
+            )
+        end
+    end
+
+    table.insert(lines, "FreeXP Version: " .. tostring(version))
+    table.insert(lines, "WoW Client: " .. clientStr)
+
+    -- Player state snapshot
+    local snap = nil
+    if ns.PlayerState and ns.PlayerState.Snapshot then
+        local ok, s = pcall(ns.PlayerState.Snapshot, ns.PlayerState)
+        if ok and type(s) == "table" then
+            snap = s
+        end
+    end
+    if snap then
+        table.insert(lines, string.format(
+            "Player: Lv%d (%d/%d XP, Rested %.0f%%) %s %s %s",
+            snap.level or 0,
+            snap.xp or 0,
+            snap.xpMax or 0,
+            (snap.restedRatio or 0) * 100,
+            tostring(snap.faction),
+            tostring(snap.race),
+            tostring(snap.class)
+        ))
+        table.insert(lines, string.format(
+            "Location: Map %s (%.1f, %.1f) | Bind: %s | Mount: %.0f%%",
+            tostring(snap.mapId),
+            snap.x or 0,
+            snap.y or 0,
+            tostring(snap.bindLocation or "unknown"),
+            ((snap.mountSpeed or 1.0) - 1.0) * 100
+        ))
+        table.insert(lines, string.format(
+            "Progress: ActiveQuests=%d | CompletedQuests=%d | KnownFPs=%d",
+            CountTableEntries(snap.activeQuests),
+            CountTableEntries(snap.completedQuests),
+            CountTableEntries(snap.discoveredFPs)
+        ))
+    else
+        table.insert(lines, "Player: unavailable")
+    end
+
+    -- Character settings: pinned goals, constraints, skipped quests
+    local cdb = ns.charDB or _G.FreeXPCharDB or {}
+    local pinned = SortedTruthyKeys(cdb.pinnedGoals)
+    table.insert(lines, "Pinned Goals: " .. (#pinned > 0 and table.concat(pinned, ", ") or "none"))
+
+    local c = cdb.constraints or {}
+    local avoided = SortedTruthyKeys(c.avoidZones)
+    table.insert(lines, string.format(
+        "Constraints: soloOnly=%s hardcoreSafe=%s includeDungeons=%s straightToDungeon=%s restedGrindThreshold=%.2f avoidZones=[%s]",
+        tostring(c.soloOnly == true),
+        tostring(c.hardcoreSafe == true),
+        tostring(c.includeDungeons ~= false),
+        tostring(c.straightToDungeon == true),
+        tonumber(c.restedGrindThreshold) or 0.5,
+        table.concat(avoided, ", ")
+    ))
+
+    local skipped = SortedTruthyKeys(cdb.skippedQuests)
+    table.insert(lines, "Skipped Quests: " .. (#skipped > 0 and table.concat(skipped, ", ") or "none"))
+
+    -- Active route & current step
+    local tracker = ns.StepTracker or (ns.Engine and ns.Engine.StepTracker)
+    local route = tracker and tracker.activeRoute
+    local steps = route and route.steps
+    if steps and #steps > 0 then
+        local idx = tracker.currentStepIndex or 1
+        local step = steps[idx]
+        table.insert(lines, string.format("Active Route: Step %d/%d", idx, #steps))
+        if step then
+            table.insert(lines, string.format(
+                "Current Step: [%s] %s (questId=%s, mapId=%s, coords=%.1f,%.1f, hub=%s)",
+                tostring(step.type or "?"),
+                tostring(step.title or step.label or step.text or ""),
+                tostring(step.questId or "none"),
+                tostring(step.mapId or step.zoneMapId or "?"),
+                tonumber(step.x) or 0,
+                tonumber(step.y) or 0,
+                tostring(step.hubId or step.zone or "none")
+            ))
+        end
+    else
+        table.insert(lines, "Active Route: none")
+    end
+
+    return table.concat(lines, "\n")
 end
 
 function Init:RegisterSlashCommands()

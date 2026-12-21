@@ -17,3 +17,7 @@ Thumbs.db
 # Optional local QuestieDB cache / downloads (not committed)
 tools/.cache/
 tools/questiedb_import/
+
+# Local BigWigsMods/packager build output
+.release/
+

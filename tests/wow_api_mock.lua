@@ -339,6 +339,14 @@ local function createMockObject(objType, name, parent, template)
     function obj:AddDoubleLine(l, r) end
     function obj:ClearLines() end
 
+    -- EditBox methods
+    function obj:SetMultiLine(v) self._multiLine = not not v end
+    function obj:SetAutoFocus(v) self._autoFocus = not not v end
+    function obj:HighlightText(s, e) self._highlighted = { s or 0, e or -1 } end
+    function obj:SetFocus() self._focused = true end
+    function obj:ClearFocus() self._focused = false end
+    function obj:SetCursorPosition(pos) self._cursorPos = pos end
+
     -- Common sub-properties for CheckButton/Slider templates
     if objType == "CheckButton" then
         obj.Text = obj:CreateFontString(name and (name .. "Text") or nil, "ARTWORK")

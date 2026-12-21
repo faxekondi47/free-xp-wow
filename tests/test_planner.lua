@@ -1044,5 +1044,76 @@ test("AutoHelper RecordFlightPaths reports both new and total known flight paths
         "Expected sync message to report '2 new' and '4 total', got: " .. tostring(printed))
 end)
 
+-- 22. /fxp bug opens copyable modal with addon version & full state dump, and /fxp debug includes version
+test("/fxp bug modal and /fxp debug include addon version and full state snapshot", function()
+    MockWoW.ResetState({
+        level = 42,
+        xp = 12345,
+        xpMax = 95800,
+        restedXP = 47900,
+        faction = "Alliance",
+        race = "Human",
+        className = "Mage",
+        classFile = "MAGE",
+        mapId = 1446,
+        x = 52.4,
+        y = 28.1,
+        bindLocation = "Gadgetzan",
+    })
+    ns.charDB.pinnedGoals = { ZF = true }
+    ns.charDB.skippedQuests = { [2768] = true }
+    ns.charDB.constraints.soloOnly = true
+    ns.charDB.constraints.avoidZones = { STV = true }
+    ns.StepTracker.activeRoute = {
+        steps = {
+            {
+                type = "pickup",
+                title = "Pick up Tiara of the Deep",
+                questId = 2846,
+                mapId = 1446,
+                x = 51.5,
+                y = 26.8,
+                hubId = "gadgetzan",
+            },
+        },
+    }
+    ns.StepTracker.currentStepIndex = 1
+
+    -- Invoke /fxp bug
+    ns.Init:HandleSlashCommand("bug")
+    local bugUI = ns.UI.BugReportFrame
+    assert(bugUI and bugUI.frame and bugUI.frame:IsShown(), "Expected /fxp bug to show BugReportFrame")
+    assert(bugUI.editBox and bugUI.editBox._focused, "Expected /fxp bug EditBox to be focused")
+    assert(bugUI.editBox._highlighted ~= nil, "Expected /fxp bug EditBox text to be highlighted for Ctrl+C")
+
+    local dump = bugUI.editBox:GetText()
+    assert(dump:find("FreeXP Version: " .. ns:GetAddonVersion(), 1, true), "Missing FreeXP Version in dump: " .. dump)
+    assert(dump:find("Lv42", 1, true), "Missing player level in dump: " .. dump)
+    assert(dump:find("Map 1446", 1, true), "Missing mapId in dump: " .. dump)
+    assert(dump:find("Pinned Goals: ZF", 1, true), "Missing pinned goals in dump: " .. dump)
+    assert(dump:find("soloOnly=true", 1, true), "Missing constraints in dump: " .. dump)
+    assert(dump:find("avoidZones=[STV]", 1, true), "Missing avoidZones in dump: " .. dump)
+    assert(dump:find("Skipped Quests: 2768", 1, true), "Missing skipped quests in dump: " .. dump)
+    assert(dump:find("Active Route: Step 1/1", 1, true), "Missing active route in dump: " .. dump)
+    assert(dump:find("questId=2846", 1, true), "Missing current step questId in dump: " .. dump)
+
+    -- Invoke /fxp debug (ensure toggling on prints version)
+    ns.db.debug = false
+    local debugMessages = {}
+    local origPrint = ns.Print
+    ns.Print = function(_, ...)
+        local parts = {}
+        for i = 1, select("#", ...) do parts[i] = tostring(select(i, ...)) end
+        table.insert(debugMessages, table.concat(parts, " "))
+    end
+    ns.Init:HandleSlashCommand("debug")
+    ns.Print = origPrint
+
+    local combined = table.concat(debugMessages, "\n")
+    assert(combined:find("v" .. ns:GetAddonVersion(), 1, true), "Expected /fxp debug output to include addon version: " .. combined)
+    ns.db.debug = false
+    bugUI:Hide()
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end
