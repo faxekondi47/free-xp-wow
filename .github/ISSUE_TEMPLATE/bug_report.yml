@@ -1,0 +1,92 @@
+name: Bug Report
+description: Report a bug, Lua error, or routing issue in FreeXP
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug in **FreeXP**!
+        Structured reports help us (and our automated triage) reproduce and fix issues much faster.
+        If possible, run `/fxp debug` in-game and paste the output below, along with any Lua error from BugSack/BugGrabber.
+
+  - type: input
+    id: addon_version
+    attributes:
+      label: FreeXP Version
+      description: Version shown on the AddOns screen or in `/fxp debug`.
+      placeholder: "e.g. 1.0.0"
+    validations:
+      required: true
+
+  - type: input
+    id: wow_client
+    attributes:
+      label: WoW Client / Patch
+      description: Game client flavor and patch version.
+      placeholder: "e.g. WoW: Forever 1.60.1 (Interface 16001)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Issue Category
+      description: Which part of FreeXP does this issue affect?
+      options:
+        - Route / Quest recommendation
+        - Travel / Flight path / Hearthstone
+        - Dungeon Prep / Goals
+        - UI / Waypoint Arrow
+        - Lua error / Crash
+        - XP calculation
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: character_info
+    attributes:
+      label: Character Context
+      description: Faction, Class, Level, and Current Zone when the issue occurred.
+      placeholder: "e.g. Alliance / Mage / Lv 38 / Tanaris"
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe what went wrong and what you expected to happen instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro_steps
+    attributes:
+      label: Steps to Reproduce
+      description: How can we trigger this issue?
+      placeholder: |
+        1. Pin Zul'Farrak Prep in `/fxp goals`
+        2. Enter Tanaris at level 42
+        3. Observe step 2 recommends...
+    validations:
+      required: true
+
+  - type: textarea
+    id: debug_output
+    attributes:
+      label: "`/fxp debug` Output"
+      description: Run `/fxp debug` in-game and paste the chat output here (optional, but very helpful).
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: lua_error
+    attributes:
+      label: Lua Error / Stack Trace
+      description: If a Lua error occurred, paste the full stack trace from BugSack / BugGrabber (optional).
+      render: lua
+    validations:
+      required: false

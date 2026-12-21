@@ -1,0 +1,49 @@
+name: Release to CurseForge
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  test:
+    name: Run Headless Test Suite
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lua 5.1
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y lua5.1
+
+      - name: Run database compiler & DAG tests
+        run: python3 tests/test_compiler.py
+
+      - name: Run XP model unit tests
+        run: lua5.1 tests/test_xp_model.lua
+
+      - name: Run planner, DAG & UI smoke tests
+        run: lua5.1 tests/test_planner.lua
+
+      - name: Syntax check all Lua files
+        run: luac5.1 -p FreeXP/Core/*.lua FreeXP/Data/*.lua FreeXP/Engine/*.lua FreeXP/UI/*.lua
+
+  release:
+    name: Package and Publish
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Package and Upload to CurseForge & GitHub Releases
+        uses: BigWigsMods/packager@v2
+        env:
+          CF_API_KEY: ${{ secrets.CF_API_KEY }}
+          GITHUB_OAUTH: ${{ secrets.GITHUB_TOKEN }}

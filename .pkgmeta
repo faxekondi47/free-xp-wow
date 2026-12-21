@@ -1,0 +1,9 @@
+package-as: FreeXP
+
+move-folders:
+  FreeXP/FreeXP: FreeXP
+
+ignore:
+  - README.md
+  - tests
+  - tools
