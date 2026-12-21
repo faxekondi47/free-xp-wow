@@ -27,4 +27,5 @@ UI/Theme.lua
 UI/ArrowFrame.lua
 UI/MapPin.lua
 UI/GoalsFrame.lua
+UI/BugReportFrame.lua
 UI/MainFrame.lua

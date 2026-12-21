@@ -55,7 +55,8 @@ Use `/fxp` or `/freexp`:
 | `/fxp goals` | Toggle the Goals & Constraints panel |
 | `/fxp replan` | Force an immediate route recalculation from your current state |
 | `/fxp reset` | Reset skipped quests and window positions to defaults |
-| `/fxp debug` | Print current player state snapshot and active route summary to chat |
+| `/fxp debug` | Toggle debug mode and print addon version & player state snapshot to chat |
+| `/fxp bug` | Open a copyable (Ctrl+C) debug snapshot window for bug reports |
 
 ---
 

@@ -8,13 +8,13 @@ body:
       value: |
         Thanks for reporting a bug in **FreeXP**!
         Structured reports help us (and our automated triage) reproduce and fix issues much faster.
-        If possible, run `/fxp debug` in-game and paste the output below, along with any Lua error from BugSack/BugGrabber.
+        Run `/fxp bug` in-game, press **Ctrl+C** to copy the snapshot, and paste it below along with any Lua error from BugSack/BugGrabber.
 
   - type: input
     id: addon_version
     attributes:
       label: FreeXP Version
-      description: Version shown on the AddOns screen or in `/fxp debug`.
+      description: Version shown on the AddOns screen or at the top of `/fxp bug`.
       placeholder: "e.g. 1.0.0"
     validations:
       required: true
@@ -76,8 +76,8 @@ body:
   - type: textarea
     id: debug_output
     attributes:
-      label: "`/fxp debug` Output"
-      description: Run `/fxp debug` in-game and paste the chat output here (optional, but very helpful).
+      label: "`/fxp bug` Snapshot"
+      description: Run `/fxp bug` in-game, press Ctrl+C, and paste the snapshot here (optional, but very helpful).
       render: text
     validations:
       required: false
