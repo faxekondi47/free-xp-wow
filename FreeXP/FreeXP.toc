@@ -2,7 +2,8 @@
 ## Title: FreeXP - Dynamic Leveling Agent
 ## Notes: Pure in-game dynamic leveling guide agent for World of Warcraft: Forever (1-60)
 ## Author: FreeXP Team
-## Version: 1.0.0
+## Version: @project-version@
+## X-Curse-Project-ID: 1891581
 ## SavedVariables: FreeXPDB
 ## SavedVariablesPerCharacter: FreeXPCharDB
 
