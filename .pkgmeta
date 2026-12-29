@@ -1,5 +1,8 @@
 package-as: FreeXP
 
+required-dependencies:
+  - questiedb
+
 move-folders:
   FreeXP/FreeXP: FreeXP
 

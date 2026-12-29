@@ -156,6 +156,25 @@ function GoalResolver:ResolveSingleGoal(goalKey, state)
                 end
             end
         end
+        if q.prereqsAny and #q.prereqsAny > 0 then
+            local anyDone = false
+            local firstEligible = nil
+            for _, pid in ipairs(q.prereqsAny) do
+                if completedQuests[pid] then
+                    anyDone = true
+                    break
+                end
+                if not firstEligible then
+                    local pq = questsDB[pid]
+                    if pq and self:IsQuestEligibleForCharacter(pq, state) then
+                        firstEligible = pid
+                    end
+                end
+            end
+            if not anyDone and firstEligible then
+                WalkPrereqs(firstEligible, depth + 1, visiting)
+            end
+        end
 
         visiting[qid] = nil
 

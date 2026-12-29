@@ -15,7 +15,7 @@ DATA_DIR = REPO_ROOT / "FreeXP" / "Data"
 COMPILER_SCRIPT = REPO_ROOT / "tools" / "compile_db.py"
 
 EXPECTED_DATA_FILES = [
-    "QuestsDB.lua",
+    "QuestieBridge.lua",
     "HubsDB.lua",
     "TravelData.lua",
     "DungeonGoalsDB.lua",
@@ -43,11 +43,10 @@ FOREVER_DUNGEONS = [
 
 
 def _dump_lua_data_as_json() -> dict:
-    """Loads all generated FreeXP/Data/*.lua files in Lua 5.1 and exports a JSON summary for Python assertions."""
+    """Loads all generated FreeXP/Data/*.lua files and test fixture in Lua 5.1 and exports JSON."""
     lua_script = r"""
 local ns = { Data = {} }
 local files = {
-    "FreeXP/Data/QuestsDB.lua",
     "FreeXP/Data/HubsDB.lua",
     "FreeXP/Data/TravelData.lua",
     "FreeXP/Data/DungeonGoalsDB.lua",
@@ -58,6 +57,9 @@ for _, f in ipairs(files) do
     assert(chunk, "Load error in " .. f .. ": " .. tostring(err))
     chunk("FreeXP", ns)
 end
+local qchunk, qerr = loadfile("tests/questiedb_fixture.lua")
+assert(qchunk, "Load error in tests/questiedb_fixture.lua: " .. tostring(qerr))
+ns.Data.Quests = qchunk()
 
 -- Minimal JSON encoder for Lua 5.1
 local function escape_str(s)

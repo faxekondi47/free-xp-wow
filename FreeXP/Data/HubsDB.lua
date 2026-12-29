@@ -17,7 +17,7 @@ ns.Data.Hubs = {
     y = 78.2,
     isPvPZone = true,
     fpNodeId = "skyboat_dalaran",
-    questIds = { 90040, 96800, 96773, 96770, 90041, 1712, 1713, 1792 },
+    questIds = {},
   },
   ["arathi_hammerfall"] = {
     id = "arathi_hammerfall",
@@ -33,7 +33,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_hammerfall",
     innNodeId = "inn_hammerfall",
-    questIds = { 671 },
+    questIds = {},
   },
   ["arathi_refuge"] = {
     id = "arathi_refuge",
@@ -48,7 +48,7 @@ ns.Data.Hubs = {
     y = 46.1,
     isPvPZone = true,
     fpNodeId = "fp_refuge",
-    questIds = { 681 },
+    questIds = {},
   },
   ["ashenvale_astranaar"] = {
     id = "ashenvale_astranaar",
@@ -64,7 +64,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_astranaar",
     innNodeId = "inn_astranaar",
-    questIds = { 1008, 1070, 1200 },
+    questIds = {},
   },
   ["ashenvale_splintertree"] = {
     id = "ashenvale_splintertree",
@@ -80,7 +80,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_splintertree",
     innNodeId = "inn_splintertree",
-    questIds = { 6564, 6561, 6441, 6921, 6565 },
+    questIds = {},
   },
   ["badlands_kargath"] = {
     id = "badlands_kargath",
@@ -96,7 +96,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_kargath",
     innNodeId = "inn_kargath",
-    questIds = { 2418, 709, 720, 2258, 2198, 2278, 3906, 4081, 4134, 1420, 721, 2240, 2202, 3981, 3907, 1108, 722, 1137, 723, 724 },
+    questIds = {},
   },
   ["barrens_crossroads"] = {
     id = "barrens_crossroads",
@@ -112,7 +112,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_crossroads",
     innNodeId = "inn_crossroads",
-    questIds = { 871, 870, 1062, 877, 1068, 880, 1489 },
+    questIds = {},
   },
   ["barrens_ratchet"] = {
     id = "barrens_ratchet",
@@ -128,7 +128,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_ratchet",
     innNodeId = "inn_ratchet",
-    questIds = { 1486, 865, 959, 79192, 1487, 1221, 1144, 1142, 1718, 1491, 1719, 1791 },
+    questIds = {},
   },
   ["barrens_taurajo"] = {
     id = "barrens_taurajo",
@@ -144,7 +144,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_taurajo",
     innNodeId = "inn_taurajo",
-    questIds = { 79007, 6626, 6522, 3523, 3525 },
+    questIds = {},
   },
   ["blasted_nethergarde"] = {
     id = "blasted_nethergarde",
@@ -159,7 +159,7 @@ ns.Data.Hubs = {
     y = 24.4,
     isPvPZone = true,
     fpNodeId = "fp_nethergarde",
-    questIds = { 2991 },
+    questIds = {},
   },
   ["burning_steppes_morgans"] = {
     id = "burning_steppes_morgans",
@@ -174,7 +174,7 @@ ns.Data.Hubs = {
     y = 68.3,
     isPvPZone = true,
     fpNodeId = "fp_morgans",
-    questIds = { 3801, 4262, 4136, 4201, 4123, 4022, 3802, 4263, 4024, 3982, 4001, 4342, 4361, 4004 },
+    questIds = {},
   },
   ["darkshore_auberdine"] = {
     id = "darkshore_auberdine",
@@ -190,7 +190,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_auberdine",
     innNodeId = "inn_auberdine",
-    questIds = { 983, 1275 },
+    questIds = {},
   },
   ["darnassus_city"] = {
     id = "darnassus_city",
@@ -206,7 +206,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_ruttheran",
     innNodeId = "inn_darnassus",
-    questIds = { 1198, 1199 },
+    questIds = {},
   },
   ["desolace_nijel"] = {
     id = "desolace_nijel",
@@ -222,7 +222,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_nijel",
     innNodeId = "inn_nijel",
-    questIds = { 261, 7028, 7041, 7065, 1052 },
+    questIds = {},
   },
   ["desolace_shadowprey"] = {
     id = "desolace_shadowprey",
@@ -238,7 +238,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_shadowprey",
     innNodeId = "inn_shadowprey",
-    questIds = { 5763, 7067, 7029, 7044, 7064, 7046 },
+    questIds = {},
   },
   ["dun_morogh_kharanos"] = {
     id = "dun_morogh_kharanos",
@@ -254,7 +254,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_ironforge",
     innNodeId = "inn_kharanos",
-    questIds = { 179, 317, 90010, 4126 },
+    questIds = {},
   },
   ["durotar_razorhill"] = {
     id = "durotar_razorhill",
@@ -270,7 +270,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_orgrimmar",
     innNodeId = "inn_razorhill",
-    questIds = { 4641, 784, 2936 },
+    questIds = {},
   },
   ["duskwood_darkshire"] = {
     id = "duskwood_darkshire",
@@ -286,7 +286,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_darkshire",
     innNodeId = "inn_darkshire",
-    questIds = { 56, 377 },
+    questIds = {},
   },
   ["dustwallow_brackenwall"] = {
     id = "dustwallow_brackenwall",
@@ -302,7 +302,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_brackenwall",
     innNodeId = "inn_brackenwall",
-    questIds = { 90301 },
+    questIds = {},
   },
   ["dustwallow_theramore"] = {
     id = "dustwallow_theramore",
@@ -318,7 +318,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_theramore",
     innNodeId = "inn_theramore",
-    questIds = { 7070, 2846, 90300 },
+    questIds = {},
   },
   ["elwynn_northshire"] = {
     id = "elwynn_northshire",
@@ -334,7 +334,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_stormwind",
     innNodeId = "inn_goldshire",
-    questIds = { 783, 60, 62, 88, 7, 119 },
+    questIds = {},
   },
   ["epl_lights_hope"] = {
     id = "epl_lights_hope",
@@ -349,7 +349,7 @@ ns.Data.Hubs = {
     y = 59.3,
     isPvPZone = true,
     fpNodeId = "fp_lightshope",
-    questIds = { 5529, 5212, 5214, 5243, 5251, 5262, 6133, 4771, 5213, 5263, 6135, 6163, 5463, 5465 },
+    questIds = {},
   },
   ["felwood_emerald"] = {
     id = "felwood_emerald",
@@ -363,7 +363,7 @@ ns.Data.Hubs = {
     x = 51.2,
     y = 82.2,
     isPvPZone = true,
-    questIds = { 5155 },
+    questIds = {},
   },
   ["feralas_feathermoon"] = {
     id = "feralas_feathermoon",
@@ -379,7 +379,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_feathermoon",
     innNodeId = "inn_feathermoon",
-    questIds = { 2821 },
+    questIds = {},
   },
   ["feralas_mojache"] = {
     id = "feralas_mojache",
@@ -395,7 +395,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_mojache",
     innNodeId = "inn_mojache",
-    questIds = { 2822 },
+    questIds = {},
   },
   ["feralas_thalanaar"] = {
     id = "feralas_thalanaar",
@@ -410,7 +410,7 @@ ns.Data.Hubs = {
     y = 45.8,
     isPvPZone = true,
     fpNodeId = "fp_thalanaar",
-    questIds = { 1101 },
+    questIds = {},
   },
   ["hillsbrad_southshore"] = {
     id = "hillsbrad_southshore",
@@ -426,7 +426,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_southshore",
     innNodeId = "inn_southshore",
-    questIds = { 500, 1053, 79976 },
+    questIds = {},
   },
   ["hillsbrad_tarrenmill"] = {
     id = "hillsbrad_tarrenmill",
@@ -442,7 +442,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_tarrenmill",
     innNodeId = "inn_tarrenmill",
-    questIds = { 527, 2934, 2935 },
+    questIds = {},
   },
   ["hinterlands_aerie"] = {
     id = "hinterlands_aerie",
@@ -458,7 +458,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_aerie",
     innNodeId = "inn_aerie",
-    questIds = { 1446, 2988, 29990, 2989, 1450, 2990, 1451, 1452, 1469 },
+    questIds = {},
   },
   ["hinterlands_revantusk"] = {
     id = "hinterlands_revantusk",
@@ -474,7 +474,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_revantusk",
     innNodeId = "inn_revantusk",
-    questIds = { 2933, 1444 },
+    questIds = {},
   },
   ["hyjal_nordrassil"] = {
     id = "hyjal_nordrassil",
@@ -490,7 +490,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_hyjal",
     innNodeId = "inn_hyjal",
-    questIds = { 90400, 90401, 90402 },
+    questIds = {},
   },
   ["ironforge_city"] = {
     id = "ironforge_city",
@@ -506,7 +506,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_ironforge",
     innNodeId = "inn_ironforge",
-    questIds = { 971, 1050, 1453, 1360, 2398, 3702, 90011, 3701, 4341, 725, 4362, 726, 762, 1139 },
+    questIds = {},
   },
   ["loch_modan_thelsamar"] = {
     id = "loch_modan_thelsamar",
@@ -522,7 +522,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_thelsamar",
     innNodeId = "inn_thelsamar",
-    questIds = { 224, 2500, 17, 79975 },
+    questIds = {},
   },
   ["mulgore_bloodhoof"] = {
     id = "mulgore_bloodhoof",
@@ -538,7 +538,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_thunderbluff",
     innNodeId = "inn_bloodhoof",
-    questIds = { 747, 761, 97196, 96775, 96776, 97197 },
+    questIds = {},
   },
   ["orgrimmar_city"] = {
     id = "orgrimmar_city",
@@ -554,7 +554,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_orgrimmar",
     innNodeId = "inn_orgrimmar",
-    questIds = { 5726, 5761, 2283, 7068, 5727, 5728, 4002, 4003 },
+    questIds = {},
   },
   ["redridge_lakeshire"] = {
     id = "redridge_lakeshire",
@@ -570,7 +570,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_lakeshire",
     innNodeId = "inn_lakeshire",
-    questIds = { 118, 386, 132, 124 },
+    questIds = {},
   },
   ["riverglades_powderfuse"] = {
     id = "riverglades_powderfuse",
@@ -586,7 +586,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_riverglades",
     innNodeId = "inn_powderfuse",
-    questIds = { 90100, 90101 },
+    questIds = {},
   },
   ["riverglades_stronghold"] = {
     id = "riverglades_stronghold",
@@ -601,7 +601,7 @@ ns.Data.Hubs = {
     y = 24.5,
     isPvPZone = true,
     fpNodeId = "fp_riverglades",
-    questIds = { 90103, 90104, 90102, 90106, 90107, 90108, 90105 },
+    questIds = {},
   },
   ["searing_thorium"] = {
     id = "searing_thorium",
@@ -616,7 +616,7 @@ ns.Data.Hubs = {
     y = 30.8,
     isPvPZone = true,
     fpNodeId = "fp_thorium",
-    questIds = { 7723 },
+    questIds = {},
   },
   ["shendralas_sanctum"] = {
     id = "shendralas_sanctum",
@@ -632,7 +632,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_shendralas",
     innNodeId = "inn_shendralas",
-    questIds = { 90200, 90201, 90202 },
+    questIds = {},
   },
   ["silverpine_sepulcher"] = {
     id = "silverpine_sepulcher",
@@ -648,7 +648,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_sepulcher",
     innNodeId = "inn_sepulcher",
-    questIds = { 477, 1098, 1014 },
+    questIds = {},
   },
   ["stonetalon_peak"] = {
     id = "stonetalon_peak",
@@ -663,7 +663,7 @@ ns.Data.Hubs = {
     y = 7.2,
     isPvPZone = true,
     fpNodeId = "fp_stonetalon_peak",
-    questIds = { 1085, 1071 },
+    questIds = {},
   },
   ["stonetalon_sunrock"] = {
     id = "stonetalon_sunrock",
@@ -679,7 +679,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_sunrock",
     innNodeId = "inn_sunrock",
-    questIds = { 79980, 79974, 1154, 6627, 1159 },
+    questIds = {},
   },
   ["stormwind_city"] = {
     id = "stormwind_city",
@@ -695,7 +695,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_stormwind",
     innNodeId = "inn_stormwind",
-    questIds = { 168, 167, 2040, 387, 388, 1448, 3636, 389, 1449, 391, 141, 1475 },
+    questIds = {},
   },
   ["stv_bootybay"] = {
     id = "stv_bootybay",
@@ -711,7 +711,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_bootybay",
     innNodeId = "inn_bootybay",
-    questIds = { 605 },
+    questIds = {},
   },
   ["stv_gromgol"] = {
     id = "stv_gromgol",
@@ -727,7 +727,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_gromgol",
     innNodeId = "inn_gromgol",
-    questIds = { 581 },
+    questIds = {},
   },
   ["stv_nesingwary"] = {
     id = "stv_nesingwary",
@@ -741,7 +741,7 @@ ns.Data.Hubs = {
     x = 35.6,
     y = 10.6,
     isPvPZone = true,
-    questIds = { 583, 185, 190 },
+    questIds = {},
   },
   ["swamp_stonard"] = {
     id = "swamp_stonard",
@@ -757,7 +757,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_stonard",
     innNodeId = "inn_stonard",
-    questIds = { 1418, 1424, 1429, 1445 },
+    questIds = {},
   },
   ["tanaris_gadgetzan"] = {
     id = "tanaris_gadgetzan",
@@ -773,7 +773,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_gadgetzan",
     innNodeId = "inn_gadgetzan",
-    questIds = { 992, 1690, 1707, 3520, 2865, 2875, 3042, 8365, 8366, 2768, 2605, 5863, 3444, 1691, 3527, 3446, 3447, 4787, 3528 },
+    questIds = {},
   },
   ["teldrassil_dolanaar"] = {
     id = "teldrassil_dolanaar",
@@ -789,7 +789,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_ruttheran",
     innNodeId = "inn_dolanaar",
-    questIds = { 456, 997 },
+    questIds = {},
   },
   ["thousand_needles_freewind"] = {
     id = "thousand_needles_freewind",
@@ -805,7 +805,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_freewind",
     innNodeId = "inn_freewind",
-    questIds = { 1149, 4767, 1150, 1151, 1152 },
+    questIds = {},
   },
   ["thousand_needles_shimmering"] = {
     id = "thousand_needles_shimmering",
@@ -819,7 +819,7 @@ ns.Data.Hubs = {
     x = 78,
     y = 77.1,
     isPvPZone = true,
-    questIds = { 1104, 1105, 2770, 1106 },
+    questIds = {},
   },
   ["thunderbluff_city"] = {
     id = "thunderbluff_city",
@@ -835,7 +835,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_thunderbluff",
     innNodeId = "inn_thunderbluff",
-    questIds = { 5723, 5722, 962, 1049, 1102, 1490, 914 },
+    questIds = {},
   },
   ["tirisfal_brill"] = {
     id = "tirisfal_brill",
@@ -851,7 +851,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_undercity",
     innNodeId = "inn_brill",
-    questIds = { 363, 404, 90020, 1051 },
+    questIds = {},
   },
   ["tirisfal_bulwark"] = {
     id = "tirisfal_bulwark",
@@ -865,7 +865,7 @@ ns.Data.Hubs = {
     x = 83.1,
     y = 71.6,
     isPvPZone = false,
-    questIds = { 5341 },
+    questIds = {},
   },
   ["undercity_city"] = {
     id = "undercity_city",
@@ -881,7 +881,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_undercity",
     innNodeId = "inn_undercity",
-    questIds = { 5725, 1013, 1109, 1048, 2342, 3341, 90021, 6521, 1113, 1160 },
+    questIds = {},
   },
   ["ungoro_marshals"] = {
     id = "ungoro_marshals",
@@ -896,7 +896,7 @@ ns.Data.Hubs = {
     y = 5.8,
     isPvPZone = true,
     fpNodeId = "fp_marshals",
-    questIds = { 4284 },
+    questIds = {},
   },
   ["westfall_sentinel"] = {
     id = "westfall_sentinel",
@@ -912,7 +912,7 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "fp_sentinel_hill",
     innNodeId = "inn_sentinel_hill",
-    questIds = { 153, 65, 79008, 373, 135, 142, 155, 214, 166 },
+    questIds = {},
   },
   ["wetlands_excavation"] = {
     id = "wetlands_excavation",
@@ -926,7 +926,7 @@ ns.Data.Hubs = {
     x = 38.2,
     y = 51.8,
     isPvPZone = true,
-    questIds = { 90030, 90031 },
+    questIds = {},
   },
   ["wetlands_menethil"] = {
     id = "wetlands_menethil",
@@ -942,7 +942,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_menethil",
     innNodeId = "inn_menethil",
-    questIds = { 469, 303, 378 },
+    questIds = {},
   },
   ["winterspring_everlook"] = {
     id = "winterspring_everlook",
@@ -958,7 +958,7 @@ ns.Data.Hubs = {
     isPvPZone = true,
     fpNodeId = "fp_everlook",
     innNodeId = "inn_everlook",
-    questIds = { 5082, 5244, 5245 },
+    questIds = {},
   },
   ["wpl_chillwind"] = {
     id = "wpl_chillwind",
@@ -973,7 +973,7 @@ ns.Data.Hubs = {
     y = 85.1,
     isPvPZone = true,
     fpNodeId = "fp_chillwind",
-    questIds = { 5092, 5343, 5382, 5383, 5384, 5461, 5462, 5464, 5466 },
+    questIds = {},
   },
   ["zephras_valanaar"] = {
     id = "zephras_valanaar",
@@ -989,6 +989,6 @@ ns.Data.Hubs = {
     isPvPZone = false,
     fpNodeId = "skyboat_valanaar",
     innNodeId = "inn_valanaar",
-    questIds = { 90001, 90004, 90002, 90003 },
+    questIds = {},
   },
 }

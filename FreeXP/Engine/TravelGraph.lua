@@ -399,7 +399,7 @@ function TravelGraph:FindPath(fromMapId, fromX, fromY, toMapId, toX, toY, state)
         if not avoidMapIds or not node or not node.mapId then
             return false
         end
-        if node.mapId == fromMapId or node.mapId == toMapId then
+        if node.mapId == toMapId then
             return false
         end
         return avoidMapIds[node.mapId] == true

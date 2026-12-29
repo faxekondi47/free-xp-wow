@@ -1115,5 +1115,121 @@ test("/fxp bug modal and /fxp debug include addon version and full state snapsho
     bugUI:Hide()
 end)
 
+-- 23. Regression: Local Tanaris objectives & turn-ins finish before cross-continent objectives (The Ancient Egg)
+test("Tanaris local objectives & turn-ins complete before cross-continent The Ancient Egg", function()
+    -- Mark other Gadgetzan pickups as completed so we focus cleanly on the player's active quest log
+    local completed = {
+        [992] = true, [1690] = true, [1691] = true, [1707] = true,
+        [2875] = true, [8365] = true, [8366] = true, [3444] = true,
+        [3520] = true, [3527] = true, [3446] = true, [3447] = true,
+        [3528] = true, [2865] = true, [3042] = true, [2768] = true,
+    }
+    local state = makeState(ns, {
+        level = 48,
+        faction = "Horde",
+        mapId = 1446, -- Tanaris (Thistleshrub Valley)
+        x = 28.1,
+        y = 67.1,
+        completedQuests = completed,
+        activeQuests = {
+            [3362] = { -- Thistleshrub Valley (6/8, 6/8)
+                isComplete = false,
+                objectives = {
+                    { text = "6/8 Gnarled Thistleshrub slain", fulfilled = 6, required = 8, finished = false },
+                    { text = "6/8 Thistleshrub Rootshaper slain", fulfilled = 6, required = 8, finished = false },
+                },
+            },
+            [82] = { isComplete = false, objectives = { { fulfilled = 0, required = 5, finished = false } } }, -- Noxious Lair Investigation
+            [97536] = { isComplete = false, objectives = { { fulfilled = 0, required = 5, finished = false } } }, -- Gnomish Garbage
+            [2605] = { isComplete = true, objectives = {} }, -- The Thirsty Goblin
+            [5863] = { isComplete = true, objectives = {} }, -- The Dunemaul Compound
+            [97530] = { isComplete = true, objectives = {} }, -- Dunemaul Dues
+            [3161] = { isComplete = true, objectives = {} }, -- Gahz'ridian
+            [351] = { isComplete = true, objectives = {} }, -- Find OOX-17/TN!
+            [2874] = { isComplete = true, objectives = {} }, -- Deliver to MacKinley (turn-in in Booty Bay, STV 1434)
+            [4787] = { isComplete = false, objectives = { { fulfilled = 0, required = 1, finished = false } } }, -- The Ancient Egg (Hinterlands 1425)
+        },
+    })
+
+    local route = ns.RoutePlanner:PlanSync(state, {}, {
+        soloOnly = false,
+        hardcoreSafe = false,
+        avoidZones = {},
+        includeDungeons = true,
+    })
+    assert(route and route.steps and #route.steps > 0, "Expected non-empty route for Tanaris Lv48 scenario")
+
+    -- Step 1 must finish Thistleshrub Valley right where the player is standing (not cross-continent Ancient Egg!)
+    assert(route.steps[1].type == "objective" and route.steps[1].questId == 3362,
+        "Expected Step 1 to finish Thistleshrub Valley (3362), got: " .. tostring(route.steps[1].type) .. " / " .. tostring(route.steps[1].title))
+    assert(route.steps[1].mapId == 1446, "Expected Step 1 in Tanaris (1446), got mapId " .. tostring(route.steps[1].mapId))
+
+    local firstNonTanarisIdx = nil
+    local seenLocalTurnin = {}
+    for idx, step in ipairs(route.steps) do
+        if step.mapId ~= 1446 and not firstNonTanarisIdx then
+            firstNonTanarisIdx = idx
+        end
+        if step.type == "objective" and step.questId == 4787 then
+            assert(step.mapId == 1425, "The Ancient Egg objective must be on Hinterlands mapId 1425")
+            assert(step.subtitle == "The Hinterlands", "The Ancient Egg subtitle must be The Hinterlands, got: " .. tostring(step.subtitle))
+        end
+        if step.type == "turnin" then
+            for _, sub in ipairs(step.substeps or {}) do
+                if sub.questId then
+                    seenLocalTurnin[sub.questId] = { idx = idx, mapId = step.mapId }
+                end
+            end
+        end
+    end
+
+    -- All local Tanaris turn-ins must occur in Tanaris BEFORE leaving Tanaris
+    for _, qid in ipairs({ 3362, 2605, 5863, 97530, 3161, 351 }) do
+        local rec = seenLocalTurnin[qid]
+        assert(rec, "Expected Tanaris turn-in for quest " .. tostring(qid))
+        assert(rec.mapId == 1446, "Expected quest " .. tostring(qid) .. " turned in at Tanaris (1446), got " .. tostring(rec.mapId))
+        if firstNonTanarisIdx then
+            assert(rec.idx < firstNonTanarisIdx,
+                "Expected Tanaris turn-in for quest " .. tostring(qid) .. " (step " .. tostring(rec.idx) .. ") before leaving Tanaris (step " .. tostring(firstNonTanarisIdx) .. ")")
+        end
+    end
+
+    -- Deliver to MacKinley (2874) must never be turned in at Tanaris
+    if seenLocalTurnin[2874] then
+        assert(seenLocalTurnin[2874].mapId == 1434, "Deliver to MacKinley must turn in at STV (1434), got " .. tostring(seenLocalTurnin[2874].mapId))
+    end
+end)
+
+-- 24. QuestieBridge: live QuestieDB (contract 8) indexing, lazy hydration, and diagnostics
+test("QuestieBridge indexes QuestieDB quests into hubs and hydrates on demand", function()
+    assert(ns.QuestieBridge and ns.QuestieBridge:IsReady(), "Expected QuestieBridge to be initialized from GetLibQuestieDB")
+    local st = ns.QuestieBridge:GetStatus()
+    assert(st.hasLibQuestieDB == true, "Expected QuestieBridge status hasLibQuestieDB=true")
+    assert(st.indexedQuests >= 300, "Expected at least 300 indexed quests from QuestieDB, got " .. tostring(st.indexedQuests))
+
+    -- Verify Tanaris hub dynamically received QuestieDB quests (including Classic + Forever quests)
+    local tanarisHub = ns.Data.Hubs["tanaris_gadgetzan"]
+    assert(tanarisHub and tanarisHub.questIds and #tanarisHub.questIds >= 20, "Expected tanaris_gadgetzan to have dynamically indexed quests")
+
+    -- Lazy hydration of Classic & Forever quests from QuestieDB
+    local qThistle = ns.Data.Quests[3362]
+    assert(qThistle and qThistle.name == "Thistleshrub Valley" and qThistle.xp == 4850 and qThistle.zoneMapId == 1446,
+        "Expected Thistleshrub Valley (3362) hydrated from QuestieDB")
+    local qDues = ns.Data.Quests[97530]
+    assert(qDues and qDues.name == "Dunemaul Dues" and qDues.zoneMapId == 1446,
+        "Expected Forever quest Dunemaul Dues (97530) hydrated from QuestieDB")
+
+    -- Special non-quest item step (Mallet of Zul'Farrak) remains available via SpecialQuests
+    local qMallet = ns.Data.Quests[29990]
+    assert(qMallet and qMallet.activeItemId == 9241 and qMallet.completionItemId == 9240,
+        "Expected Mallet of Zul'Farrak (29990) available via SpecialQuests")
+
+    -- Bug report dump includes QuestieDB connection diagnostics
+    ns.Init:HandleSlashCommand("bug")
+    local dump = ns.UI.BugReportFrame.editBox:GetText()
+    assert(dump:find("QuestieDB: connected=true", 1, true), "Expected QuestieDB status in bug report dump: " .. dump)
+    ns.UI.BugReportFrame:Hide()
+end)
+
 print(string.format("\nPlanner & UI Test Summary: %d passed, %d failed", passed, failed))
 if failed > 0 then os.exit(1) end

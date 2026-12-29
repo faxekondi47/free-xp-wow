@@ -293,9 +293,17 @@ function PlayerState:ScanActiveQuests()
                 elseif info.isComplete ~= nil then
                     isComplete = info.isComplete and true or false
                 end
+                local rewardXP = nil
+                if type(_G.GetQuestLogRewardXP) == "function" then
+                    local rxp = SafeCall(_G.GetQuestLogRewardXP, qid)
+                    if type(rxp) == "number" and rxp > 0 then
+                        rewardXP = rxp
+                    end
+                end
                 active[qid] = {
                     objectives = objectives,
                     isComplete = isComplete,
+                    rewardXP = rewardXP,
                 }
             end
         end
@@ -304,8 +312,9 @@ function PlayerState:ScanActiveQuests()
     -- Item-tracked quests (e.g. Sacred Mallet -> Mallet of Zul'Farrak):
     -- treat as active when the intermediate item is in bags/bank and the
     -- completion item has not yet been obtained.
-    if ns.Data and type(ns.Data.Quests) == "table" then
-        for qid, q in pairs(ns.Data.Quests) do
+    local specialQuests = ns.Data and ns.Data.SpecialQuests
+    if type(specialQuests) == "table" then
+        for qid, q in pairs(specialQuests) do
             if not active[qid] and q.activeItemId and HasItem(q.activeItemId) then
                 if not (q.completionItemId and HasItem(q.completionItemId)) then
                     active[qid] = {
@@ -325,7 +334,7 @@ function PlayerState:ScanCompletedQuests()
     local completed = {}
 
     if _G.C_QuestLog then
-        -- Prefer bulk query if available on 12.x client
+        -- Prefer bulk query if available on 12.x/16001 client
         if type(_G.C_QuestLog.GetAllCompletedQuestIDs) == "function" then
             local allIds = SafeCall(_G.C_QuestLog.GetAllCompletedQuestIDs)
             if type(allIds) == "table" then
@@ -336,14 +345,17 @@ function PlayerState:ScanCompletedQuests()
                     end
                 end
             end
-        end
-
-        -- Check all known quests in ns.Data.Quests via C_QuestLog.IsQuestFlaggedCompleted
-        if type(_G.C_QuestLog.IsQuestFlaggedCompleted) == "function"
-            and ns.Data and type(ns.Data.Quests) == "table" then
-            for qid in pairs(ns.Data.Quests) do
-                if not completed[qid] and SafeCall(_G.C_QuestLog.IsQuestFlaggedCompleted, qid) then
-                    completed[qid] = true
+        elseif type(_G.C_QuestLog.IsQuestFlaggedCompleted) == "function"
+            and ns.Data and type(ns.Data.Hubs) == "table" then
+            -- Fallback when bulk query is unavailable: check indexed hub quests
+            for _, hub in pairs(ns.Data.Hubs) do
+                if type(hub.questIds) == "table" then
+                    for i = 1, #hub.questIds do
+                        local qid = hub.questIds[i]
+                        if qid and not completed[qid] and SafeCall(_G.C_QuestLog.IsQuestFlaggedCompleted, qid) then
+                            completed[qid] = true
+                        end
+                    end
                 end
             end
         end
@@ -351,9 +363,18 @@ function PlayerState:ScanCompletedQuests()
 
     -- Item-tracked completion (e.g. Mallet of Zul'Farrak, Cozy Sleeping Bag):
     -- mark completed if the player already owns the reward/crafted item in bags or bank.
-    if ns.Data and type(ns.Data.Quests) == "table" then
-        for qid, q in pairs(ns.Data.Quests) do
+    local specialQuests = ns.Data and ns.Data.SpecialQuests
+    if type(specialQuests) == "table" then
+        for qid, q in pairs(specialQuests) do
             if not completed[qid] and q.completionItemId and HasItem(q.completionItemId) then
+                completed[qid] = true
+            end
+        end
+    end
+    local itemOverrides = ns.Data and ns.Data.ItemCompletionOverrides
+    if type(itemOverrides) == "table" then
+        for qid, itemId in pairs(itemOverrides) do
+            if not completed[qid] and itemId and HasItem(itemId) then
                 completed[qid] = true
             end
         end

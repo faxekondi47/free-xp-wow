@@ -441,6 +441,16 @@ function Init:BuildDebugDump()
         table.insert(lines, "Active Route: none")
     end
 
+    if ns.QuestieBridge and type(ns.QuestieBridge.GetStatus) == "function" then
+        local qs = ns.QuestieBridge:GetStatus()
+        table.insert(lines, string.format(
+            "QuestieDB: connected=%s, indexedQuests=%d, cachedQuests=%d",
+            tostring(qs.hasLibQuestieDB == true),
+            tonumber(qs.indexedQuests) or 0,
+            tonumber(qs.cachedQuests) or 0
+        ))
+    end
+
     return table.concat(lines, "\n")
 end
 
@@ -472,6 +482,9 @@ if type(CreateFrame) == "function" then
             ns:Fire("ADDON_INITIALIZED", ns.db, ns.charDB)
         elseif event == "PLAYER_LOGIN" then
             Init:EnsureDB()
+            if ns.QuestieBridge and not ns.QuestieBridge:IsReady() then
+                ns.QuestieBridge:Initialize()
+            end
             ns:Fire("PLAYER_READY")
         elseif event == "PLAYER_ENTERING_WORLD" then
             Init:EnsureDB()

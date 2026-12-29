@@ -21,8 +21,9 @@ local string_format = string.format
 local table_insert = table.insert
 local table_sort = table.sort
 
-local MAX_MACRO_ITERATIONS = 14
+local MAX_MACRO_ITERATIONS = 16
 local MAX_TOTAL_STEPS = 56
+local MAX_GOAL_STEPS = 80
 local ASYNC_BUDGET_MS = 4.0
 
 -- Common zone abbreviation aliases for avoidZones matching
@@ -55,6 +56,61 @@ local function Dist2D(x1, y1, x2, y2)
     local dx = (x2 or 50) - (x1 or 50)
     local dy = (y2 or 50) - (y1 or 50)
     return math_sqrt(dx * dx + dy * dy)
+end
+
+local function GetQuestObjectiveMapId(q, fallbackMapId)
+    if q and q.objectives and q.objectives[1] and q.objectives[1].mapId then
+        return q.objectives[1].mapId
+    end
+    return (q and q.zoneMapId) or fallbackMapId
+end
+
+local function GetQuestTurninMapId(q, fallbackMapId)
+    if q and q.turnin and q.turnin.mapId then
+        return q.turnin.mapId
+    end
+    if q and q.pickup and q.pickup.mapId then
+        return q.pickup.mapId
+    end
+    return (q and q.zoneMapId) or fallbackMapId
+end
+
+local function GetZoneNameByMapId(mapId, hubsDB, fallback)
+    if mapId and hubsDB then
+        for _, h in pairs(hubsDB) do
+            if h.zoneMapId == mapId and h.zone and h.zone ~= "" then
+                return h.zone
+            end
+        end
+    end
+    if mapId and C_Map and C_Map.GetMapInfo then
+        local info = C_Map.GetMapInfo(mapId)
+        if info and info.name and info.name ~= "" then
+            return info.name
+        end
+    end
+    return fallback or ""
+end
+
+local function GetActiveRemainingRatio(activeInfo)
+    if not activeInfo or not activeInfo.objectives or #activeInfo.objectives == 0 then
+        return 1.0
+    end
+    local totalReq = 0
+    local totalRem = 0
+    for _, obj in ipairs(activeInfo.objectives) do
+        local req = (type(obj.required) == "number" and obj.required > 0) and obj.required or 1
+        local ful = (type(obj.fulfilled) == "number" and obj.fulfilled >= 0) and obj.fulfilled or 0
+        if obj.finished == true then
+            ful = req
+        end
+        totalReq = totalReq + req
+        totalRem = totalRem + math_max(0, req - ful)
+    end
+    if totalReq <= 0 then
+        return 1.0
+    end
+    return math_max(0.15, totalRem / totalReq)
 end
 
 -- Safe XPModel wrappers with Forever-accurate fallbacks
@@ -254,18 +310,46 @@ local function IsFactionAllowed(entityFaction, playerFaction)
     return entityFaction == playerFaction
 end
 
-local function ArePrereqsCompleted(quest, completedSet, state)
-    if not quest.prereqs or #quest.prereqs == 0 then
-        return true
-    end
+local function ArePrereqsCompleted(quest, completedSet, state, activeSet)
     local questsDB = (ns.Data and ns.Data.Quests) or {}
-    for _, pid in ipairs(quest.prereqs) do
-        if not completedSet[pid] then
+    if quest.prereqs and #quest.prereqs > 0 then
+        for _, pid in ipairs(quest.prereqs) do
+            if not completedSet[pid] then
+                local pq = questsDB[pid]
+                -- Ignore prereqs that belong to the opposite faction/race/class
+                if not pq or (ns.GoalResolver and ns.GoalResolver:IsQuestEligibleForCharacter(pq, state)) then
+                    return false
+                end
+            end
+        end
+    end
+    if quest.prereqsAny and #quest.prereqsAny > 0 then
+        local anyEligible = false
+        local anyDone = false
+        for _, pid in ipairs(quest.prereqsAny) do
+            if completedSet[pid] then
+                anyDone = true
+                break
+            end
             local pq = questsDB[pid]
-            -- Ignore prereqs that belong to the opposite faction/race/class
             if not pq or (ns.GoalResolver and ns.GoalResolver:IsQuestEligibleForCharacter(pq, state)) then
+                anyEligible = true
+            end
+        end
+        if anyEligible and not anyDone then
+            return false
+        end
+    end
+    if quest.exclusiveTo then
+        for _, exId in ipairs(quest.exclusiveTo) do
+            if completedSet[exId] or (activeSet and activeSet[exId] ~= nil) then
                 return false
             end
+        end
+    end
+    if quest.nextQuestInChain then
+        if completedSet[quest.nextQuestInChain] or (activeSet and activeSet[quest.nextQuestInChain] ~= nil) then
+            return false
         end
     end
     return true
@@ -601,8 +685,10 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
     -- Build candidate hub list (real hubs + synthetic hubs for any orphaned required goal quests)
     local visitedHubCount = {}
 
+    local stepLimit = (next(requiredQuests) ~= nil) and MAX_GOAL_STEPS or MAX_TOTAL_STEPS
+
     for _ = 1, MAX_MACRO_ITERATIONS do
-        if #steps >= MAX_TOTAL_STEPS then
+        if #steps >= stepLimit then
             break
         end
         if yieldFn then yieldFn() end
@@ -623,9 +709,64 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         local isActComplete = isAct and (simActive[qid].isComplete == true)
                         local qMin = rq.minLevel or 1
                         if not (rq.isDungeon and isAct and not isActComplete)
-                            and (isAct or (simState.level >= qMin and ArePrereqsCompleted(rq, simCompleted, simState))) then
+                            and (isAct or (simState.level >= qMin and ArePrereqsCompleted(rq, simCompleted, simState, simActive))) then
                             straightModeActive = true
                             break
+                        end
+                    end
+                end
+            end
+        end
+
+        -- Map active quests whose objective or turn-in is in a different zone than their home hub
+        -- to the nearest eligible hub in the target zone so they are routed with real travel cost.
+        local foreignActiveByHub = {}
+        local activeIds = {}
+        for qid in pairs(simActive) do
+            table_insert(activeIds, qid)
+        end
+        table_sort(activeIds)
+        for _, qid in ipairs(activeIds) do
+            local q = questsDB[qid]
+            if q and not simCompleted[qid] and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers)
+                and (not straightModeActive or requiredQuests[qid] ~= nil) then
+                local info = simActive[qid]
+                local isActComplete = info and (info.isComplete == true)
+                local targetMapId, tx, ty = nil, 50, 50
+                if isActComplete then
+                    local tLoc = q.turnin or q.pickup or {}
+                    targetMapId = GetQuestTurninMapId(q, q.zoneMapId)
+                    tx, ty = tLoc.x or 50, tLoc.y or 50
+                elseif not q.isDungeon then
+                    local oLoc = (q.objectives and q.objectives[1]) or {}
+                    targetMapId = GetQuestObjectiveMapId(q, q.zoneMapId)
+                    tx, ty = oLoc.x or 50, oLoc.y or 50
+                end
+                if targetMapId then
+                    local homeHub = q.hubId and hubsDB[q.hubId]
+                    local homeValid = homeHub and (homeHub.zoneMapId == targetMapId)
+                        and ((visitedHubCount[q.hubId] or 0) < 2)
+                        and IsFactionAllowed(homeHub.faction, simState.faction)
+                        and not IsZoneAvoided(homeHub.zone, q.hubId, homeHub.zoneMapId, avoidMatchers)
+                        and not (constraints.hardcoreSafe and homeHub.isPvPZone)
+                    if not homeValid then
+                        local bestHubId, bestDist = nil, math_huge
+                        for hid, h in pairs(hubsDB) do
+                            if h.zoneMapId == targetMapId
+                                and ((visitedHubCount[hid] or 0) < 2)
+                                and IsFactionAllowed(h.faction, simState.faction)
+                                and not IsZoneAvoided(h.zone, hid, h.zoneMapId, avoidMatchers)
+                                and not (constraints.hardcoreSafe and h.isPvPZone) then
+                                local d = Dist2D(tx, ty, h.x, h.y)
+                                if d < bestDist or (d == bestDist and (not bestHubId or hid < bestHubId)) then
+                                    bestDist = d
+                                    bestHubId = hid
+                                end
+                            end
+                        end
+                        if bestHubId then
+                            foreignActiveByHub[bestHubId] = foreignActiveByHub[bestHubId] or {}
+                            table_insert(foreignActiveByHub[bestHubId], qid)
                         end
                     end
                 end
@@ -652,73 +793,109 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 local activeBonus = 0
                 local topGoalKey = nil
                 local estPickupTime = 0
+                local estActiveTime = 0
 
+                local hubQuestList = {}
+                local seenInHub = {}
                 if hub.questIds then
                     for _, qid in ipairs(hub.questIds) do
-                        local q = questsDB[qid]
-                        if q and not simCompleted[qid] and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers)
-                            and (not straightModeActive or requiredQuests[qid] ~= nil) then
-                            local req = requiredQuests[qid]
-                            local isAct = simActive[qid] ~= nil
-                            local isActComplete = isAct and (simActive[qid].isComplete == true)
-                            local qMin = q.minLevel or 1
-                            local qLvl = q.level or simState.level
+                        if not seenInHub[qid] then
+                            seenInHub[qid] = true
+                            table_insert(hubQuestList, qid)
+                        end
+                    end
+                end
+                if foreignActiveByHub[hubId] then
+                    for _, qid in ipairs(foreignActiveByHub[hubId]) do
+                        if not seenInHub[qid] then
+                            seenInHub[qid] = true
+                            table_insert(hubQuestList, qid)
+                        end
+                    end
+                end
 
-                            local levelOk = isAct or (simState.level >= qMin and qLvl <= simState.level + 3 and simState.level <= qLvl + 10)
-                            -- Allow pinned goal prereqs & dungeon pickups as long as minLevel is met (so ZF pre-quests always route!)
-                            if req and simState.level >= qMin and (q.isDungeon or qLvl <= simState.level + 6) then
-                                levelOk = true
-                            end
+                for _, qid in ipairs(hubQuestList) do
+                    local q = questsDB[qid]
+                    if q and not simCompleted[qid] and IsQuestAllowedByConstraints(q, simState, constraints, skippedSet, avoidMatchers)
+                        and (not straightModeActive or requiredQuests[qid] ~= nil) then
+                        local req = requiredQuests[qid]
+                        local isAct = simActive[qid] ~= nil
+                        local isActComplete = isAct and (simActive[qid].isComplete == true)
+                        local qMin = q.minLevel or 1
+                        local qLvl = q.level or simState.level
 
-                            if levelOk then
-                                local addedAction = false
-                                local lvlFactor = q.isDungeon and 1.0 or GetQuestLevelFactor(q, simState.level)
+                        local levelOk = isAct or (simState.level >= qMin and qLvl <= simState.level + 3 and simState.level <= qLvl + 10)
+                        -- Allow pinned goal prereqs & dungeon pickups as long as minLevel is met (so ZF pre-quests always route!)
+                        if req and simState.level >= qMin and (q.isDungeon or qLvl <= simState.level + 6) then
+                            levelOk = true
+                        end
 
-                                if isActComplete then
+                        if levelOk then
+                            local addedAction = false
+                            local lvlFactor = q.isDungeon and 1.0 or GetQuestLevelFactor(q, simState.level)
+
+                            if isActComplete then
+                                local turninMapId = GetQuestTurninMapId(q, hub.zoneMapId)
+                                if turninMapId == hub.zoneMapId then
                                     table_insert(turnins, q)
                                     coveredQuests[qid] = true
                                     addedAction = true
                                     hubQuestXP = hubQuestXP + GetQuestEffectiveXP(q, simState.level, simState)
                                     activeBonus = activeBonus + 3500
-                                elseif isAct then
-                                    if q.isDungeon then
-                                        -- Active incomplete dungeon quest is already picked up and waiting for the dungeon run;
-                                        -- never route it as a solo outdoor objective before prep is finished.
-                                        coveredQuests[qid] = true
-                                    else
+                                end
+                            elseif isAct then
+                                if q.isDungeon then
+                                    -- Active incomplete dungeon quest is already picked up and waiting for the dungeon run;
+                                    -- never route it as a solo outdoor objective before prep is finished.
+                                    coveredQuests[qid] = true
+                                else
+                                    local objMapId = GetQuestObjectiveMapId(q, hub.zoneMapId)
+                                    if objMapId == hub.zoneMapId then
+                                        local remRatio = GetActiveRemainingRatio(simActive[qid])
                                         table_insert(actives, q)
                                         coveredQuests[qid] = true
                                         addedAction = true
+                                        estActiveTime = estActiveTime + math_max(30, math_floor(170 * remRatio))
                                         hubQuestXP = hubQuestXP + (GetQuestEffectiveXP(q, simState.level, simState) * lvlFactor)
-                                        hubKillXP = hubKillXP + (EstimateObjectiveKillXP(q, simState) * lvlFactor)
+                                        hubKillXP = hubKillXP + (EstimateObjectiveKillXP(q, simState) * lvlFactor * remRatio)
                                         activeBonus = activeBonus + (2500 * lvlFactor)
                                     end
-                                elseif ArePrereqsCompleted(q, simCompleted, simState) then
-                                    -- Never route quests picked up inside a dungeon instance as outdoor pickups,
-                                    -- and never route unpinned dungeon quests as standalone open-world pickups.
-                                    local isInsideDungeonPickup = (q.pickup and q.pickup.insideDungeon == true)
-                                    if not isInsideDungeonPickup and (not q.isDungeon or req) then
-                                        table_insert(pickups, q)
-                                        coveredQuests[qid] = true
-                                        addedAction = true
-                                        estPickupTime = estPickupTime + (q.isDungeon and 30 or 210)
+                                end
+                            elseif ArePrereqsCompleted(q, simCompleted, simState, simActive) then
+                                -- Never route quests picked up inside a dungeon instance as outdoor pickups,
+                                -- and never route unpinned dungeon quests as standalone open-world pickups.
+                                local isInsideDungeonPickup = (q.pickup and q.pickup.insideDungeon == true)
+                                local pickupMapId = (q.pickup and q.pickup.mapId) or hub.zoneMapId
+                                if not isInsideDungeonPickup and pickupMapId == hub.zoneMapId and (not q.isDungeon or req) then
+                                    local objMapId = GetQuestObjectiveMapId(q, hub.zoneMapId)
+                                    local isLocalObj = (not q.isDungeon) and (objMapId == hub.zoneMapId)
+                                    table_insert(pickups, q)
+                                    coveredQuests[qid] = true
+                                    addedAction = true
+                                    if isLocalObj then
+                                        estPickupTime = estPickupTime + 210
                                         hubQuestXP = hubQuestXP + (GetQuestEffectiveXP(q, simState.level, simState) * lvlFactor)
-                                        if not q.isDungeon then
-                                            hubKillXP = hubKillXP + (EstimateObjectiveKillXP(q, simState) * lvlFactor)
+                                        hubKillXP = hubKillXP + (EstimateObjectiveKillXP(q, simState) * lvlFactor)
+                                    else
+                                        estPickupTime = estPickupTime + 30
+                                        if q.isDungeon or req then
+                                            hubQuestXP = hubQuestXP + (GetQuestEffectiveXP(q, simState.level, simState) * lvlFactor)
+                                        else
+                                            hubQuestXP = hubQuestXP + (GetQuestEffectiveXP(q, simState.level, simState) * lvlFactor * 0.15)
                                         end
                                     end
                                 end
+                            end
 
-                                if req and addedAction then
-                                    local delta = (req.targetLevel or simState.level) - simState.level
-                                    if delta <= 6 then
-                                        goalBonus = goalBonus + 18000 + (math_max(0, 6 - math_max(0, delta)) * 3500) + ((req.depth or 0) * 2500)
-                                    else
-                                        goalBonus = goalBonus + 5000 + ((req.depth or 0) * 1200)
-                                    end
-                                    if not topGoalKey then
-                                        topGoalKey = req.goalKey
-                                    end
+                            if req and addedAction then
+                                local delta = (req.targetLevel or simState.level) - simState.level
+                                if delta <= 6 then
+                                    goalBonus = goalBonus + 18000 + (math_max(0, 6 - math_max(0, delta)) * 3500) + ((req.depth or 0) * 2500)
+                                else
+                                    goalBonus = goalBonus + 5000 + ((req.depth or 0) * 1200)
+                                end
+                                if not topGoalKey then
+                                    topGoalKey = req.goalKey
                                 end
                             end
                         end
@@ -731,7 +908,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     if ns.TravelGraph and curMapId and hub.zoneMapId then
                         travelSec = ns.TravelGraph:EstimateTravelTime(curMapId, curX, curY, hub.zoneMapId, hub.x, hub.y, simState)
                     end
-                    local estObjTime = estPickupTime + (#actives * 170) + (#turnins * 45)
+                    local estObjTime = estPickupTime + estActiveTime + (#turnins * 45)
                     -- Overlap efficiency: doing multiple quests in one hub saves walking time
                     if (#pickups + #actives) >= 3 then
                         estObjTime = estObjTime * 0.78
@@ -770,8 +947,15 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     local isInsideDungeonPickup = (q.pickup and q.pickup.insideDungeon == true)
                     if not (q.isDungeon and isAct and not isActComplete)
                         and not (not isAct and isInsideDungeonPickup)
-                        and (isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState))) then
-                        local pLoc = q.pickup or q.turnin or {}
+                        and (isAct or (simState.level >= qMin and ArePrereqsCompleted(q, simCompleted, simState, simActive))) then
+                        local pLoc
+                        if isActComplete then
+                            pLoc = q.turnin or q.pickup or {}
+                        elseif isAct then
+                            pLoc = (q.objectives and q.objectives[1]) or q.pickup or q.turnin or {}
+                        else
+                            pLoc = q.pickup or q.turnin or {}
+                        end
                         local mapId = pLoc.mapId or q.zoneMapId or curMapId
                         local hx = pLoc.x or 50
                         local hy = pLoc.y or 50
@@ -786,7 +970,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         local vHub = {
                             id = "goal_quest_" .. tostring(qid),
                             name = q.name or ("Goal Quest " .. tostring(qid)),
-                            zone = q.zone or "Goal Location",
+                            zone = GetZoneNameByMapId(mapId, hubsDB, q.zone or "Goal Location"),
                             zoneMapId = mapId,
                             x = hx,
                             y = hy,
@@ -1189,16 +1373,22 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
             end
 
             -- Micro Step 3: Objective loop ordered via Nearest-Neighbor + 2-opt TSP
+            -- Only execute objectives in this hub's zone; cross-zone objectives are deferred
+            -- to their destination zone so they are routed with accurate travel steps and timing.
             local objNodes = {}
             local questsToComplete = {}
+            local deferredPickups = {}
             for _, q in ipairs(chosen.actives) do
-                if not q.isDungeon then
+                if not q.isDungeon and GetQuestObjectiveMapId(q, hub.zoneMapId) == hub.zoneMapId then
                     table_insert(questsToComplete, q)
                 end
             end
             for _, q in ipairs(chosen.pickups) do
-                -- Dungeon-interior quests are picked up for the dungeon run, not solo-completed outside
-                if not q.isDungeon then
+                -- Dungeon-interior quests and cross-zone objectives are picked up here
+                -- and completed later when in their target zone/dungeon.
+                if q.isDungeon or GetQuestObjectiveMapId(q, hub.zoneMapId) ~= hub.zoneMapId then
+                    table_insert(deferredPickups, q)
+                else
                     table_insert(questsToComplete, q)
                 end
             end
@@ -1211,6 +1401,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     local firstObj = q.objectives[1]
                     local substeps = {}
                     local activeInfo = simActive[q.id]
+                    local remRatio = GetActiveRemainingRatio(activeInfo)
                     for idx, obj in ipairs(q.objectives) do
                         local isDone = false
                         if activeInfo and activeInfo.objectives and activeInfo.objectives[idx] then
@@ -1230,7 +1421,8 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         y = firstObj.y or hub.y or 50,
                         goalKey = gKey,
                         substeps = substeps,
-                        killXP = EstimateObjectiveKillXP(q, simState),
+                        killXP = math_floor(EstimateObjectiveKillXP(q, simState) * remRatio),
+                        estTimeSec = math_max(30, math_floor(180 * remRatio)),
                     })
                 end
             end
@@ -1251,7 +1443,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 PushStep({
                     type = "objective",
                     title = "Complete: " .. (q.name or ("Quest " .. tostring(q.id))),
-                    subtitle = hub.zone or "",
+                    subtitle = GetZoneNameByMapId(node.mapId, hubsDB, hub.zone or ""),
                     questId = q.id,
                     npcName = nil,
                     itemUse = q.itemUse,
@@ -1259,7 +1451,7 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                     x = node.x,
                     y = node.y,
                     estXP = node.killXP,
-                    estTimeSec = 180,
+                    estTimeSec = node.estTimeSec or 180,
                     goalKey = node.goalKey,
                     reason = table.concat(reasonParts, " — "),
                     substeps = node.substeps,
@@ -1268,13 +1460,20 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                 curMapId, curX, curY = node.mapId, node.x, node.y
             end
 
-            -- Micro Step 4: Turn-in batch (completed active quests + newly completed non-dungeon hub quests)
+            -- Micro Step 4: Turn-in batch (local completed active quests + newly completed quests whose turn-in is in this zone)
             local turninQuests = {}
             for _, q in ipairs(chosen.turnins) do
-                table_insert(turninQuests, q)
+                if GetQuestTurninMapId(q, hub.zoneMapId) == hub.zoneMapId then
+                    table_insert(turninQuests, q)
+                end
             end
             for _, q in ipairs(questsToComplete) do
-                table_insert(turninQuests, q)
+                if GetQuestTurninMapId(q, hub.zoneMapId) == hub.zoneMapId then
+                    table_insert(turninQuests, q)
+                else
+                    -- Objective finished here, but turn-in is in another zone; defer turn-in until visiting that zone
+                    simActive[q.id] = { isComplete = true, objectives = {} }
+                end
             end
 
             if #turninQuests > 0 then
@@ -1315,14 +1514,16 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         and ("Turn in: " .. (firstQ.name or ("Quest " .. tostring(firstQ.id))))
                         or string_format("Turn in %d quests to %s", #group.quests, npcName)
 
+                    local turninMapId = group.loc.mapId or hub.zoneMapId
+                    local turninZone = GetZoneNameByMapId(turninMapId, hubsDB, hub.zone or "")
                     PushStep({
                         type = "turnin",
                         title = title,
-                        subtitle = npcName .. (hub.zone and (" — " .. hub.zone) or ""),
+                        subtitle = npcName .. (turninZone ~= "" and (" — " .. turninZone) or ""),
                         questId = firstQ.id,
                         npcName = npcName,
                         itemUse = nil,
-                        mapId = group.loc.mapId or hub.zoneMapId,
+                        mapId = turninMapId,
                         x = group.loc.x or hub.x or 50,
                         y = group.loc.y or hub.y or 50,
                         estXP = batchXP,
@@ -1334,17 +1535,15 @@ local function PlanCore(state, pinnedGoals, constraints, yieldFn)
                         substeps = substeps,
                     })
                     AdvanceSimXP(simState, batchXP)
-                    curMapId = group.loc.mapId or curMapId
+                    curMapId = turninMapId or curMapId
                     curX = group.loc.x or curX
                     curY = group.loc.y or curY
                 end
             end
 
-            -- Mark picked-up dungeon quests as active in sim so they aren't re-picked
-            for _, q in ipairs(chosen.pickups) do
-                if q.isDungeon then
-                    simActive[q.id] = { isComplete = false, objectives = {} }
-                end
+            -- Mark picked-up dungeon and remote-objective quests as active in sim so they aren't re-picked
+            for _, q in ipairs(deferredPickups) do
+                simActive[q.id] = { isComplete = false, objectives = {} }
             end
 
             -- If simulated prep just finished all requirements for a pinned dungeon goal, emit dungeon_ready now!
