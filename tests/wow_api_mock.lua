@@ -643,6 +643,273 @@ function MockWoW.InstallGlobals()
             return ticker
         end,
     }
+
+    -- QuestieDB contract 8 mock backed by tests/questiedb_fixture.lua
+    local RACE_FILE_TO_BIT = {
+        Human = 1, Orc = 2, Dwarf = 4, NightElf = 8,
+        Scourge = 16, Tauren = 32, Gnome = 64, Troll = 128,
+        Goblin = 256, BloodElf = 512, Draenei = 1024,
+    }
+    local CLASS_FILE_TO_BIT = {
+        WARRIOR = 1, PALADIN = 2, HUNTER = 4, ROGUE = 8,
+        PRIEST = 16, SHAMAN = 64, MAGE = 128, WARLOCK = 256, DRUID = 1024,
+    }
+    local ALL_ALLIANCE = 77
+    local ALL_HORDE = 178
+
+    if not MockWoW._questieDB then
+        local fixtureChunk = loadfile("tests/questiedb_fixture.lua")
+        local fixture = fixtureChunk and fixtureChunk() or {}
+
+        local quests = {}
+        local questIds = {}
+        local npcs = {}
+        local objects = {}
+        local items = {}
+        local areaIdToUiMap = {}
+        local dungeons = {}
+        local questXp = {}
+
+        local nextNpcId = 800000
+        local nextObjId = 900000
+        local nextItemId = 950000
+
+        local function registerArea(mapId)
+            if mapId then
+                areaIdToUiMap[mapId] = mapId
+            end
+        end
+
+        local function registerDungeonArea(mapId, x, y)
+            local dArea = 500000 + (mapId or 0)
+            if not dungeons[dArea] then
+                dungeons[dArea] = {
+                    "Dungeon " .. tostring(mapId),
+                    nil,
+                    mapId,
+                    { { mapId, x or 50, y or 50 } },
+                }
+            end
+            return dArea
+        end
+
+        local function addNpc(name, mapId, x, y, level, rank, insideDungeon)
+            nextNpcId = nextNpcId + 1
+            local id = nextNpcId
+            registerArea(mapId)
+            local areaId = insideDungeon and registerDungeonArea(mapId, x, y) or mapId
+            npcs[id] = {
+                name = name or ("NPC " .. tostring(id)),
+                minLevel = level or 1,
+                maxLevel = level or 1,
+                rank = rank or 0,
+                spawns = areaId and { [areaId] = { { x or 50, y or 50 } } } or nil,
+                zoneID = areaId or 0,
+                friendlyToFaction = "AH",
+            }
+            return id
+        end
+
+        local function addObject(name, mapId, x, y, insideDungeon)
+            nextObjId = nextObjId + 1
+            local id = nextObjId
+            registerArea(mapId)
+            local areaId = insideDungeon and registerDungeonArea(mapId, x, y) or mapId
+            objects[id] = {
+                name = name or ("Object " .. tostring(id)),
+                spawns = areaId and { [areaId] = { { x or 50, y or 50 } } } or nil,
+                zoneID = areaId or 0,
+            }
+            return id
+        end
+
+        local function addItem(name, dropNpcId, dropObjId)
+            nextItemId = nextItemId + 1
+            local id = nextItemId
+            items[id] = {
+                name = name or ("Item " .. tostring(id)),
+                npcDrops = dropNpcId and { dropNpcId } or nil,
+                objectDrops = dropObjId and { dropObjId } or nil,
+            }
+            return id
+        end
+
+        for qid, q in pairs(fixture) do
+            -- Skip non-quest synthetic item step 29990 (provided by QuestieBridge.SPECIAL_QUESTS)
+            if qid ~= 29990 then
+                table.insert(questIds, qid)
+                registerArea(q.zoneMapId)
+
+                -- Race & class bitmasks
+                local reqRaces = 0
+                if q.races and #q.races > 0 then
+                    for _, r in ipairs(q.races) do
+                        reqRaces = reqRaces + (RACE_FILE_TO_BIT[r] or 0)
+                    end
+                elseif q.faction == "A" then
+                    reqRaces = ALL_ALLIANCE
+                elseif q.faction == "H" then
+                    reqRaces = ALL_HORDE
+                end
+
+                local reqClasses = 0
+                if q.classes and #q.classes > 0 then
+                    for _, c in ipairs(q.classes) do
+                        reqClasses = reqClasses + (CLASS_FILE_TO_BIT[c] or 0)
+                    end
+                end
+
+                -- Starter
+                local startedBy = { nil, nil, nil }
+                local p = q.pickup or {}
+                if p.pickupType == "object" then
+                    local oid = addObject(p.objectName or p.npcName, p.mapId or q.zoneMapId, p.x, p.y, p.insideDungeon)
+                    startedBy[2] = { oid }
+                elseif p.pickupType == "drop" then
+                    local mobId = addNpc(p.dropFrom or p.npcName, p.mapId or q.zoneMapId, p.x, p.y, q.level, q.isElite and 1 or 0, p.insideDungeon)
+                    local iid = addItem(p.dropItem or p.npcName, mobId, nil)
+                    startedBy[3] = { iid }
+                else
+                    local nid = addNpc(p.npcName, p.mapId or q.zoneMapId, p.x, p.y, q.level, 0, p.insideDungeon)
+                    startedBy[1] = { nid }
+                end
+
+                -- Finisher
+                local finishedBy = { nil, nil }
+                local t = q.turnin or p
+                local tNid = addNpc(t.npcName, t.mapId or q.zoneMapId, t.x, t.y, q.level, 0, false)
+                finishedBy[1] = { tNid }
+
+                -- Objectives
+                local creatureObjs, objectObjs, itemObjs = {}, {}, {}
+                local objRank = (q.isElite or q.isGroup) and 1 or 0
+                for _, obj in ipairs(q.objectives or {}) do
+                    registerArea(obj.mapId)
+                    if obj.type == "kill" then
+                        local nid = addNpc(obj.text, obj.mapId or q.zoneMapId, obj.x, obj.y, obj.mobLevel or q.level, objRank, false)
+                        table.insert(creatureObjs, { nid, obj.text })
+                    elseif obj.type == "collect" then
+                        local nid = addNpc(obj.text, obj.mapId or q.zoneMapId, obj.x, obj.y, obj.mobLevel or q.level, objRank, false)
+                        local iid = addItem(obj.text, nid, nil)
+                        table.insert(itemObjs, { iid, obj.text })
+                    else
+                        local oid = addObject(obj.text, obj.mapId or q.zoneMapId, obj.x, obj.y, false)
+                        table.insert(objectObjs, { oid, obj.text })
+                    end
+                end
+                local rawObjs = {
+                    (#creatureObjs > 0) and creatureObjs or nil,
+                    (#objectObjs > 0) and objectObjs or nil,
+                    (#itemObjs > 0) and itemObjs or nil,
+                }
+
+                local zoneOrSort = q.zoneMapId
+                if q.isDungeon then
+                    zoneOrSort = registerDungeonArea(q.zoneMapId, p.x, p.y)
+                end
+
+                quests[qid] = {
+                    name = q.name,
+                    startedBy = startedBy,
+                    finishedBy = finishedBy,
+                    requiredLevel = q.minLevel or 1,
+                    questLevel = q.level or 1,
+                    requiredRaces = reqRaces,
+                    requiredClasses = reqClasses,
+                    objectivesText = nil,
+                    triggerEnd = nil,
+                    objectives = rawObjs,
+                    sourceItemId = q.itemUse or 0,
+                    preQuestGroup = (q.prereqs and #q.prereqs > 0) and q.prereqs or nil,
+                    preQuestSingle = nil,
+                    exclusiveTo = nil,
+                    zoneOrSort = zoneOrSort,
+                    nextQuestInChain = 0,
+                    questFlags = 0,
+                    specialFlags = 0,
+                    requiredSkill = nil,
+                }
+                questXp[qid] = { q.level or 1, q.xp or 0 }
+            end
+        end
+        table.sort(questIds)
+
+        local function makeEntity(store, idList)
+            local entity = {}
+            function entity.Exists(id)
+                return store[id] ~= nil
+            end
+            function entity.GetAllIds(asMap)
+                if asMap then
+                    local m = {}
+                    for k in pairs(store) do m[k] = true end
+                    return m
+                end
+                return idList
+            end
+            function entity.GetAll(id, keys)
+                local row = store[id]
+                if not row then return nil end
+                local out = { n = #keys }
+                for i = 1, #keys do
+                    out[i] = row[keys[i]]
+                end
+                return out
+            end
+            setmetatable(entity, {
+                __index = function(_, field)
+                    return function(id)
+                        local row = store[id]
+                        return row and row[field] or nil
+                    end
+                end,
+            })
+            return entity
+        end
+
+        local areaParts = { "return {" }
+        for k, v in pairs(areaIdToUiMap) do
+            table.insert(areaParts, "[" .. tostring(k) .. "]=" .. tostring(v) .. ",")
+        end
+        table.insert(areaParts, "}")
+        local areaLuaStr = table.concat(areaParts, "")
+
+        MockWoW._questieDB = {
+            contractVersion = 8,
+            Quest = makeEntity(quests, questIds),
+            Npc = makeEntity(npcs, {}),
+            Object = makeEntity(objects, {}),
+            Item = makeEntity(items, {}),
+            Enum = {
+                factionRaceMasks = { Alliance = ALL_ALLIANCE, Horde = ALL_HORDE },
+            },
+            Support = {
+                Get = function(name)
+                    if name == "ZoneDB" then
+                        return {
+                            private = {
+                                areaIdToUiMapId = areaLuaStr,
+                                areaIdToUiMapIdOverride = "return {}",
+                                subZoneToParentZone = "return {}",
+                                subZoneToParentZoneOverride = "return {}",
+                            },
+                            dungeons = dungeons,
+                        }
+                    elseif name == "QuestXP" then
+                        return { db = questXp }
+                    end
+                    return nil
+                end,
+            },
+        }
+    end
+
+    _G.GetLibQuestieDB = function(contract, consumerName)
+        if type(contract) == "number" and contract >= 6 and contract <= 8 then
+            return MockWoW._questieDB
+        end
+        return nil, "Unsupported mock contract"
+    end
 end
 
 -- Load FreeXP addon in exact TOC order into a shared namespace

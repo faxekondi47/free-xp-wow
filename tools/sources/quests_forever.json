@@ -603,5 +603,45 @@
     "objectives": [
       { "type": "kill", "text": "Arch-Shaper Orinor defeated inside Shaper's Terrace", "mapId": 2482, "x": 71.2, "y": 39.5, "mobLevel": 60, "count": 1 }
     ]
+  },
+  {
+    "id": 97530,
+    "name": "Dunemaul Dues",
+    "level": 47,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 4200,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 7882, "npcName": "Security Chief Bilgewhizzle", "mapId": 1446, "x": 67.1, "y": 23.9 },
+    "turnin": { "npcId": 7882, "npcName": "Security Chief Bilgewhizzle", "mapId": 1446, "x": 67.1, "y": 23.9 },
+    "objectives": [
+      { "type": "collect", "text": "Recover the Brilliantly Polished Bangle near Dunemaul Compound", "mapId": 1446, "x": 41.5, "y": 57.5, "mobLevel": 47, "count": 1 }
+    ]
+  },
+  {
+    "id": 97536,
+    "name": "Gnomish Garbage",
+    "level": 45,
+    "minLevel": 40,
+    "faction": "B",
+    "xp": 3900,
+    "isDungeon": false,
+    "isElite": false,
+    "isGroup": false,
+    "isHardcoreRisky": false,
+    "hubId": "tanaris_gadgetzan",
+    "zoneMapId": 1446,
+    "prereqs": [],
+    "pickup": { "npcId": 14743, "npcName": "Jhordy Lapforge", "mapId": 1446, "x": 52.3, "y": 26.9 },
+    "turnin": { "npcId": 14743, "npcName": "Jhordy Lapforge", "mapId": 1446, "x": 52.3, "y": 26.9 },
+    "objectives": [
+      { "type": "interact", "text": "Experimental Refuse discarded in the Tanaris desert", "mapId": 1446, "x": 48.0, "y": 35.0, "mobLevel": 45, "count": 5 }
+    ]
   }
 ]

@@ -3,17 +3,19 @@
 ## Notes: Pure in-game dynamic leveling guide agent for World of Warcraft: Forever (1-60)
 ## Author: FreeXP Team
 ## Version: @project-version@
+## Dependencies: QuestieDB
+## X-QuestieDB-Contract: 8
 ## X-Curse-Project-ID: 1891581
 ## SavedVariables: FreeXPDB
 ## SavedVariablesPerCharacter: FreeXPCharDB
 
 Core/Init.lua
 
-Data/QuestsDB.lua
 Data/HubsDB.lua
 Data/TravelData.lua
 Data/DungeonGoalsDB.lua
 Data/GrindSpotsDB.lua
+Data/QuestieBridge.lua
 
 Core/XPModel.lua
 Core/PlayerState.lua
